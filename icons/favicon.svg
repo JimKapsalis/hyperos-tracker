@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131A29"/>
+      <stop offset="100%" stop-color="#0B0F17"/>
+    </linearGradient>
+    <linearGradient id="miGrad" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#FF8124"/>
+      <stop offset="55%" stop-color="#FF6900"/>
+      <stop offset="100%" stop-color="#E84E00"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect x="44" y="44" width="424" height="424" rx="96" fill="url(#miGrad)"/>
+  <rect x="46" y="46" width="420" height="420" rx="94" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="4"/>
+  <!-- Clean geometric H + sleek upward update arrow -->
+  <rect x="144" y="148" width="54" height="216" rx="24" fill="#FFFFFF"/>
+  <rect x="176" y="232" width="160" height="48" rx="18" fill="#FFFFFF"/>
+  <rect x="314" y="170" width="54" height="194" rx="24" fill="#FFFFFF"/>
+  <path d="M294 202 L341 144 L388 202" fill="none" stroke="#FFFFFF" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

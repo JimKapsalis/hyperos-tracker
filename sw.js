@@ -1,9 +1,12 @@
-const CACHE_NAME = "xiaomi-hub-v2.1";
+const CACHE_NAME = "xiaomi-hub-v2.2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./favicon.ico",
   "./data.js",
+  "./icons/favicon.svg",
+  "./icons/favicon-48.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png"

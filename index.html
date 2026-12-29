@@ -11,8 +11,11 @@
   <meta property="og:title" content="HyperOS Tracker — Live Xiaomi, Redmi &amp; POCO OS Updates" />
   <meta property="og:description" content="Track Stable &amp; Mi Pilot HyperOS builds, testing status, monthly security patches, system app APKs, and changelogs — installable as a web app." />
   <meta property="og:url" content="https://jimkapsalis.github.io/hyperos-tracker/" />
-  <meta property="og:image" content="https://jimkapsalis.github.io/hyperos-tracker/icons/icon-512.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://jimkapsalis.github.io/hyperos-tracker/icons/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://jimkapsalis.github.io/hyperos-tracker/icons/og-card.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -20,6 +23,7 @@
     "name": "HyperOS Tracker",
     "alternateName": "Xiaomi Updates Hub",
     "url": "https://jimkapsalis.github.io/hyperos-tracker/",
+    "image": "https://jimkapsalis.github.io/hyperos-tracker/icons/icon-512.png",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Android, iOS, Windows, macOS",
     "description": "Live HyperOS 4.1, HyperOS 4, and HyperOS 3 Stable & Mi Pilot update tracker, monthly security patches, and Xiaomi system app APKs."
@@ -28,10 +32,14 @@
   <meta name="theme-color" content="#0b0f17" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Xiaomi Hub" />
+  <meta name="apple-mobile-web-app-title" content="HyperOS Tracker" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <style>
     :root {
       --bg: #0b0f17;
@@ -94,16 +102,12 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-mark {
-      width: 28px;
-      height: 28px;
+    .brand-logo {
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
-      background: var(--orange);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.9rem;
-      display: grid;
-      place-items: center;
+      display: block;
+      flex-shrink: 0;
     }
 
     .tabs {
@@ -606,7 +610,7 @@
   <header>
     <div class="container nav-bar">
       <div class="brand">
-        <div class="brand-mark">H</div>
+        <img class="brand-logo" src="icons/favicon.svg" alt="HyperOS Tracker" width="32" height="32" />
         <span>HyperOS Tracker</span>
       </div>
       <nav class="tabs" id="navTabs">
