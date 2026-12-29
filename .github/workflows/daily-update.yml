@@ -1,15 +1,15 @@
-name: Daily HyperOS 4 Sync
+name: Hourly HyperOS 4 Sync
 
 on:
   schedule:
-    - cron: '0 9 * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: daily-hyperos-sync
+  group: hourly-hyperos-sync
   cancel-in-progress: false
 
 jobs:
@@ -24,20 +24,20 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Update HyperOS 4 firmware tracker
+      - name: Check for Ready Stable & Mi Pilot builds
         run: python scripts/update_tracker.py
 
-      - name: Update HyperOS news feed
+      - name: Check for latest HyperOS news
         run: python scripts/update_news.py
 
-      - name: Commit and push updated data
+      - name: Commit and push when updates are found
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add devices.json news.json
           if git diff --staged --quiet; then
-            echo "No changes to commit."
+            echo "No new Ready Stable/Mi Pilot updates or news to commit."
             exit 0
           fi
-          git commit -m "chore: daily HyperOS 4 tracker & news sync"
+          git commit -m "chore: hourly HyperOS 4 Stable & Mi Pilot sync"
           git push

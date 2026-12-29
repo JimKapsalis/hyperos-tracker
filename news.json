@@ -1,14 +1,6 @@
 {
-  "lastUpdated": "2026-12-29 09:41 UTC",
+  "lastUpdated": "2026-12-29 09:51 UTC",
   "articles": [
-    {
-      "title": "Xiaomi’s 8-electrode body composition scale S800 edges closer to European launch",
-      "summary": "When paired with the Xiaomi Home app, the scale can deliver up to 40 body composition metrics. These include body fat percentage, muscle mass, visceral fat, body water, basal metabolic...",
-      "source": "Gizmochina",
-      "publishedDate": "2026-12-28",
-      "url": "https://www.gizmochina.com/2026/12/28/xiaomis-8-electrode-body-composition-scale-s800-edges-closer-to-european-launch/",
-      "category": "News"
-    },
     {
       "title": "Xiaomi skips Xiaomi 18 global launch as Pro models take Europe",
       "summary": "Our new report shows us Xiaomi won’t release the standard Xiaomi 18 globally, leaving European buyers with the Xiaomi 18 Pro and Xiaomi 18 Pro Max. Now, China product lineup and global...",
@@ -23,14 +15,6 @@
       "source": "Gizmochina",
       "publishedDate": "2026-12-28",
       "url": "https://www.gizmochina.com/2026/12/28/xiaomis-next-smartphone-accessory-looks-like-a-wireless-mic-and-its-surprisingly-light/",
-      "category": "News"
-    },
-    {
-      "title": "Xiaomi’s 513L French Door Refrigerator goes on sale with dual cooling & a slim 60cm body",
-      "summary": "Xiaomi’s Mijia Large-Capacity Pro 513L French Door Refrigerator, which was unveiled earlier this month, is now up for sale in China. It is available through Xiaomi Youpin at a discounted...",
-      "source": "Gizmochina",
-      "publishedDate": "2026-12-27",
-      "url": "https://www.gizmochina.com/2026/12/27/xiaomi-mijia-large-capacity-pro-513l-french-door-goes-on-sale/",
       "category": "News"
     },
     {
@@ -122,6 +106,30 @@
       "category": "News"
     },
     {
+      "title": "HyperOS 4.1 Beta OS4.0.100.1 rolls out to 10 Xiaomi devices—full changelog",
+      "summary": "Xiaomi has started pushing the first HyperOS 4.1 Beta builds in China, arriving right on schedule a day after recruitment opened for 10 Xiaomi and REDMI devices. Every model in the first...",
+      "source": "XiaomiTime",
+      "publishedDate": "2026-12-17",
+      "url": "https://ximitimes.com/hyperos-4-1-beta-os4-0-100-1-rolls-out-to-10-xiaomi-devices-full-changelog-102306/",
+      "category": "Beta"
+    },
+    {
+      "title": "HyperOS 4.1 beta recruitment opens in China for 10 Xiaomi devices",
+      "summary": "Xiaomi has opened the second round of HyperOS beta recruitment in China, a day after HyperOS 4.1 builds surfaced. The announcement calls the program HyperOS 4 Beta and covers seven phones...",
+      "source": "XiaomiTime",
+      "publishedDate": "2026-12-16",
+      "url": "https://ximitimes.com/hyperos-4-1-beta-recruitment-opens-in-china-for-10-xiaomi-devices-102285/",
+      "category": "Beta"
+    },
+    {
+      "title": "HyperOS 4.1 testing begins on 40+ Xiaomi, REDMI, and POCO devices—full list",
+      "summary": "Xiaomi has started internal development of HyperOS 4.1, with the first test builds already showing up on the Xiaomi’s internal servers across more than 40 Xiaomi, REDMI, and POCO phones and...",
+      "source": "XiaomiTime",
+      "publishedDate": "2026-12-15",
+      "url": "https://ximitimes.com/hyperos-4-1-testing-begins-on-40-xiaomi-redmi-and-poco-devices-full-list-102254/",
+      "category": "Beta"
+    },
+    {
       "title": "POCO X8 Pro Lagging Badly? Fix Most UI Lag In 10 Minutes — Updates And Heat Need Longer",
       "summary": "POCO X8 Pro lagging badly? Fix most UI lag in 10 minutes, no factory reset, no ADB.",
       "source": "XiaomiUI",
@@ -135,14 +143,6 @@
       "source": "XiaomiUI",
       "publishedDate": "2026-12-06",
       "url": "https://xiaomiui.net/poco-x9-pro-max-leak-11000mah-battery-march-2027-75530/",
-      "category": "News"
-    },
-    {
-      "title": "Xiaomi Smart Speaker 2 Pro: A HomePod Mini That Grew A Face — And Learned To Take Hints",
-      "summary": "Xiaomi Smart Speaker 2 Pro explained properly. 2.73-inch 480×480 companion screen, 50+ faces including virtual pets, Super XiaoAi Expert Mode that understands complaints not commands, Mesh...",
-      "source": "XiaomiUI",
-      "publishedDate": "2026-12-06",
-      "url": "https://xiaomiui.net/xiaomi-smart-speaker-2-pro-virtual-pets-smart-home-75523/",
       "category": "News"
     }
   ]

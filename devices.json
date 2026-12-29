@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29 09:41 UTC",
+  "lastUpdated": "2026-12-29 09:51 UTC",
   "devices": [
     {
       "device": "Redmi Note 17 5G",
@@ -60,7 +60,7 @@
       "brand": "Redmi",
       "region": "China",
       "build": "OS4.0.100.4.XPICNXM",
-      "status": "4.1 Beta",
+      "status": "Mi Pilot (4.1)",
       "date": "2026-12-29",
       "url": "https://xmfirmwareupdater.com/firmware/athens/stable/OS4.0.100.4.XPICNXM/"
     },
@@ -69,7 +69,7 @@
       "brand": "Redmi",
       "region": "China",
       "build": "OS4.0.100.4.XGNCNXM",
-      "status": "4.1 Beta",
+      "status": "Mi Pilot (4.1)",
       "date": "2026-12-29",
       "url": "https://xmfirmwareupdater.com/firmware/songyuan/stable/OS4.0.100.4.XGNCNXM/"
     },
@@ -78,7 +78,7 @@
       "brand": "Xiaomi",
       "region": "China",
       "build": "OS4.0.100.4.XFRCNXM",
-      "status": "4.1 Beta",
+      "status": "Mi Pilot (4.1)",
       "date": "2026-12-29",
       "url": "https://xmfirmwareupdater.com/firmware/hongkong/stable/OS4.0.100.4.XFRCNXM/"
     },
@@ -87,7 +87,7 @@
       "brand": "Xiaomi",
       "region": "China",
       "build": "OS4.0.100.4.XEOCNXM",
-      "status": "4.1 Beta",
+      "status": "Mi Pilot (4.1)",
       "date": "2026-12-29",
       "url": "https://xmfirmwareupdater.com/firmware/madrid/stable/OS4.0.100.4.XEOCNXM/"
     },
@@ -591,7 +591,7 @@
       "brand": "Xiaomi",
       "region": "China",
       "build": "OS4.0.100.1.XPNCNXM",
-      "status": "4.1 Beta",
+      "status": "Mi Pilot (4.1)",
       "date": "2026-12-17",
       "url": "https://cdnorg.d.miui.com/OS4.0.100.1.XPNCNXM/lhasa-ota_full-OS4.0.100.1.XPNCNXM-user-17.0-778848b613.zip"
     },
@@ -600,16 +600,25 @@
       "brand": "Redmi",
       "region": "China",
       "build": "OS4.0.100.1.XHPCNXM",
-      "status": "4.1 Beta",
+      "status": "Mi Pilot (4.1)",
       "date": "2026-12-17",
       "url": "https://cdnorg.d.miui.com/OS4.0.100.1.XHPCNXM/warsaw-ota_full-OS4.0.100.1.XHPCNXM-user-17.0-7ccdd68836.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.100.1.XFRCNXM",
+      "status": "Mi Pilot (4.1)",
+      "date": "2026-12-17",
+      "url": "https://ximitimes.com/hyperos-4-1-beta-os4-0-100-1-rolls-out-to-10-xiaomi-devices-full-changelog-102306/"
     },
     {
       "device": "Xiaomi 18",
       "brand": "Xiaomi",
       "region": "China",
       "build": "OS4.0.100.1.XEQCNXM",
-      "status": "4.1 Beta",
+      "status": "Mi Pilot (4.1)",
       "date": "2026-12-17",
       "url": "https://cdnorg.d.miui.com/OS4.0.100.1.XEQCNXM/venice-ota_full-OS4.0.100.1.XEQCNXM-user-17.0-c454092396.zip"
     },
@@ -618,7 +627,7 @@
       "brand": "Xiaomi",
       "region": "China",
       "build": "OS4.0.100.1.XBMCNXM",
-      "status": "4.1 Beta",
+      "status": "Mi Pilot (4.1)",
       "date": "2026-12-17",
       "url": "https://cdnorg.d.miui.com/OS4.0.100.1.XBMCNXM/yingtian-ota_full-OS4.0.100.1.XBMCNXM-user-17.0-472fce4e35.zip"
     },
@@ -2756,6 +2765,78 @@
       "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XPYCNXM/piano_images_OS4.0.5.0.XPYCNXM_20261021.0000.00_17.0_cn_c0c341fc72.tgz"
     },
     {
+      "device": "Xiaomi Pad 8 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XPYCNXM",
+      "status": "Stable",
+      "date": "2026-10-17",
+      "url": "https://ximitimes.com/xiaomi-releases-october-2026-security-update-for-15-devices-101324/"
+    },
+    {
+      "device": "Redmi K90 Pro Max / POCO F8 Ultra",
+      "brand": "POCO",
+      "region": "China",
+      "build": "OS4.0.2.0.XPMCNXM",
+      "status": "Stable",
+      "date": "2026-10-17",
+      "url": "https://ximitimes.com/xiaomi-releases-october-2026-security-update-for-15-devices-101324/"
+    },
+    {
+      "device": "POCO F9 Pro",
+      "brand": "POCO",
+      "region": "China",
+      "build": "OS4.0.2.0.XPICNXM",
+      "status": "Stable",
+      "date": "2026-10-17",
+      "url": "https://ximitimes.com/xiaomi-releases-october-2026-security-update-for-15-devices-101324/"
+    },
+    {
+      "device": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XPCCNXM",
+      "status": "Stable",
+      "date": "2026-10-17",
+      "url": "https://ximitimes.com/xiaomi-releases-october-2026-security-update-for-15-devices-101324/"
+    },
+    {
+      "device": "Xiaomi 17 Pro Max",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XPBCNXM",
+      "status": "Stable",
+      "date": "2026-10-17",
+      "url": "https://ximitimes.com/xiaomi-releases-october-2026-security-update-for-15-devices-101324/"
+    },
+    {
+      "device": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XPACNXM",
+      "status": "Stable",
+      "date": "2026-10-17",
+      "url": "https://ximitimes.com/xiaomi-releases-october-2026-security-update-for-15-devices-101324/"
+    },
+    {
+      "device": "POCO F9 Ultra",
+      "brand": "POCO",
+      "region": "China",
+      "build": "OS4.0.2.0.XGNCNXM",
+      "status": "Stable",
+      "date": "2026-10-17",
+      "url": "https://ximitimes.com/xiaomi-releases-october-2026-security-update-for-15-devices-101324/"
+    },
+    {
+      "device": "Xiaomi 17 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XBLCNXM",
+      "status": "Stable",
+      "date": "2026-10-17",
+      "url": "https://ximitimes.com/xiaomi-releases-october-2026-security-update-for-15-devices-101324/"
+    },
+    {
       "device": "Xiaomi Pad 9 Pro",
       "brand": "Xiaomi",
       "region": "China",
@@ -2772,6 +2853,105 @@
       "status": "Stable",
       "date": "2026-09-22",
       "url": "https://cdnorg.d.miui.com/OS4.0.21.0.XPNCNXM/lhasa-images-OS4.0.21.0.XPNCNXM-user-20260922.0000.00-17.0-cn-d9d00ff071.tgz"
+    },
+    {
+      "device": "Xiaomi 15",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.0.9.XOCEUXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
+    },
+    {
+      "device": "Redmi K80 Pro / POCO F7 Ultra",
+      "brand": "POCO",
+      "region": "China",
+      "build": "OS4.0.0.8.XOMCNXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
+    },
+    {
+      "device": "POCO F7 Pro",
+      "brand": "POCO",
+      "region": "China",
+      "build": "OS4.0.0.8.XOKCNXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
+    },
+    {
+      "device": "POCO F9 Ultra",
+      "brand": "POCO",
+      "region": "China",
+      "build": "OS4.0.0.8.XGNCNXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
+    },
+    {
+      "device": "Xiaomi 17T",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.0.7.XPTEUXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
+    },
+    {
+      "device": "Xiaomi 15",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.0.7.XOCMIXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.0.6.XPSEUXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.0.6.XOAMIXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.0.6.XOAEUXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
+    },
+    {
+      "device": "Xiaomi Pad 7S Pro 12.5",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.0.11.XOTCNXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
+    },
+    {
+      "device": "MIX Flip 2",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.0.10.XOHCNXM",
+      "status": "Mi Pilot",
+      "date": "2026-09-22",
+      "url": "https://ximitimes.com/xiaomi-started-september-2026-security-update-rollout-changelog-100816/"
     }
   ]
 }

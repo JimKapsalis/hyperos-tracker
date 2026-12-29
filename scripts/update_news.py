@@ -2,6 +2,7 @@ import email.utils
 import html
 import json
 import re
+import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -12,6 +13,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT_DIR / "news.json"
 
 FEEDS = [
+    ("XiaomiTime Updates", "https://xiaomitime.com/category/updates/feed/"),
     ("XiaomiTime", "https://xiaomitime.com/feed/"),
     ("XiaomiUI", "https://xiaomiui.net/feed/"),
     ("Gizmochina", "https://www.gizmochina.com/feed/"),
@@ -26,7 +28,8 @@ USER_AGENT = (
 )
 
 ECOSYSTEM_KEYWORDS = ("hyperos", "xiaomi", "redmi", "poco")
-ROLLOUT_KEYWORDS = ("android 17", "update", "rollout", "os4")
+SOFTWARE_KEYWORDS = ("hyperos", "mi pilot", "android 17", "update", "rollout", "os4", "beta", "patch", "firmware")
+NON_PHONE_APPLIANCES = ("refrigerator", "body composition scale", "washing machine", "air conditioner", "rice cooker", "vacuum", "dishwasher", "toothbrush", "hair dryer")
 MAX_ARTICLES = 18
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -104,6 +107,9 @@ def parse_pub_date(raw_date: str) -> tuple:
 
 def is_relevant(title: str, summary: str) -> bool:
     haystack = f"{title} {summary}".lower()
+    has_software = any(k in haystack for k in SOFTWARE_KEYWORDS)
+    if any(a in haystack for a in NON_PHONE_APPLIANCES) and not has_software:
+        return False
     if any(k in haystack for k in ECOSYSTEM_KEYWORDS):
         return True
     if "android 17" in haystack and any(k in haystack for k in ("update", "rollout", "release", "beta")):
@@ -113,9 +119,9 @@ def is_relevant(title: str, summary: str) -> bool:
 
 def categorize(title: str, summary: str) -> str:
     t = f"{title} {summary}".lower()
-    if any(k in t for k in ("beta", "4.1", "pilot", "internal test")):
+    if any(k in t for k in ("mi pilot", "pilot", "beta", "4.1", "internal test")):
         return "Beta"
-    if any(k in t for k in ("rollout", "rolling out", "update", "stable", "os4", "hyperos 4", "android 17")):
+    if any(k in t for k in ("rollout", "rolling out", "update", "stable", "os4", "hyperos 4", "android 17", "security")):
         return "Rollout"
     return "News"
 
@@ -150,7 +156,6 @@ def fetch_feed(source: str, url: str) -> list:
     root = parse_xml_lenient(xml_bytes)
     items = root.findall(".//item")
     if not items:
-        # Atom feed fallback
         items = root.findall(".//{http://www.w3.org/2005/Atom}entry")
 
     parsed = []
@@ -187,12 +192,13 @@ def fetch_feed(source: str, url: str) -> list:
             continue
 
         ts, pub_date = parse_pub_date(pub_raw)
+        clean_source = "XiaomiTime" if source == "XiaomiTime Updates" else source
         parsed.append(
             {
                 "_ts": ts,
                 "title": title,
-                "summary": summary or f"Latest HyperOS and Xiaomi ecosystem coverage from {source}.",
-                "source": source,
+                "summary": summary or f"Latest HyperOS and Xiaomi ecosystem coverage from {clean_source}.",
+                "source": clean_source,
                 "publishedDate": pub_date,
                 "url": link,
                 "category": categorize(title, summary),
@@ -202,6 +208,8 @@ def fetch_feed(source: str, url: str) -> list:
 
 
 def main():
+    force = "--force" in sys.argv
+    existing_articles = load_existing_articles()
     collected = []
     seen_urls = set()
     seen_titles = set()
@@ -228,8 +236,14 @@ def main():
         final_articles.append(a)
 
     if not final_articles:
-        final_articles = load_existing_articles()[:MAX_ARTICLES]
+        final_articles = existing_articles[:MAX_ARTICLES]
         print("Warning: no fresh articles fetched; preserved existing articles.")
+
+    old_snap = json.dumps(existing_articles, sort_keys=True, ensure_ascii=False)
+    new_snap = json.dumps(final_articles, sort_keys=True, ensure_ascii=False)
+    if old_snap == new_snap and OUTPUT_FILE.exists() and not force:
+        print(f"No new HyperOS news articles detected ({len(final_articles)} cached). Skipping write.")
+        return
 
     payload = {
         "lastUpdated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),

@@ -1,6 +1,8 @@
 import email.utils
+import html
 import json
 import re
+import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -14,6 +16,7 @@ YML_URL = (
     "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/"
     "miui-updates-tracker/master/data/latest.yml"
 )
+PILOT_FEED_URL = "https://xiaomitime.com/category/updates/feed/"
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -45,8 +48,8 @@ REGION_SUFFIX_RE = re.compile(
     re.IGNORECASE,
 )
 
-BUILD_RE = re.compile(r"(OS4\.\d+\.\d+\.\d+\.[A-Z0-9]+)")
-REGION_CODE_RE = re.compile(r"OS4\.\d+\.\d+\.\d+\.[A-Z]{3}([A-Z]{2})[A-Z0-9]{2}")
+BUILD_RE = re.compile(r"(OS4\.(\d+)\.(\d+)\.(\d+)\.([A-Z]{3})([A-Z]{2})[A-Z0-9]{2})")
+TAG_RE = re.compile(r"<[^>]+>")
 MAX_DEVICES = 500
 
 
@@ -60,9 +63,9 @@ def detect_brand(name: str) -> str:
 
 
 def detect_region(build: str, raw_name: str = "") -> str:
-    match = REGION_CODE_RE.search(build)
+    match = BUILD_RE.search(build)
     if match:
-        code = match.group(1)
+        code = match.group(6)
         if code in REGION_MAP:
             return REGION_MAP[code]
 
@@ -73,20 +76,26 @@ def detect_region(build: str, raw_name: str = "") -> str:
     return "Global"
 
 
-def detect_status(build: str, branch: str = "") -> str:
+def detect_status(build: str, branch: str = "", is_pilot_hint: bool = False) -> str:
     b_lower = branch.lower()
-    if "OS4.0.100." in build:
-        return "4.1 Beta"
-    if build.startswith("OS4.1."):
-        return "4.1 Beta" if ("beta" in b_lower or "pilot" in b_lower or "weekly" in b_lower) else "4.1 Stable"
-    if "beta" in b_lower or "pilot" in b_lower or "weekly" in b_lower:
-        return "Beta"
+    match = BUILD_RE.search(build)
+    minor = int(match.group(2)) if match else 0
+    patch = int(match.group(3)) if match else 0
+    rev = int(match.group(4)) if match else 0
+
+    if patch >= 100:
+        return "Mi Pilot (4.1)"
+    if (patch == 0 and rev > 0) or is_pilot_hint:
+        return "Mi Pilot"
+    if any(k in b_lower for k in ("pilot", "beta", "weekly")):
+        return "Mi Pilot"
+    if minor >= 1:
+        return "4.1 Stable"
     return "Stable"
 
 
 def clean_device_name(raw_name: str) -> str:
     name = raw_name.replace("HyperOS", "").strip(" -–|:")
-    # Repeatedly strip trailing region labels (e.g. "Redmi Note 14 Pro+ 5G EEA" -> "Redmi Note 14 Pro+ 5G")
     for _ in range(2):
         cleaned = REGION_SUFFIX_RE.sub("", name).strip(" -–|:")
         if cleaned and cleaned != name:
@@ -120,6 +129,16 @@ def fetch_url(url: str, timeout: int = 25) -> bytes:
         return resp.read()
 
 
+def parse_xml_lenient(xml_bytes: bytes) -> ET.Element:
+    text = xml_bytes.decode("utf-8", errors="replace").lstrip("\ufeff \t\r\n")
+    for closing_tag in ("</rss>", "</feed>"):
+        idx = text.rfind(closing_tag)
+        if idx != -1:
+            text = text[: idx + len(closing_tag)]
+            break
+    return ET.fromstring(text.encode("utf-8"))
+
+
 def load_existing() -> dict:
     if OUTPUT_FILE.exists():
         try:
@@ -136,7 +155,7 @@ def load_existing() -> dict:
 
 def fetch_rss_builds() -> list:
     xml_data = fetch_url(RSS_URL, timeout=20)
-    root = ET.fromstring(xml_data)
+    root = parse_xml_lenient(xml_data)
     items = []
 
     for item in root.findall(".//item"):
@@ -151,7 +170,10 @@ def fetch_rss_builds() -> list:
         build = build_match.group(1)
         raw_device = title.split(build)[0].strip(" -–|:")
         device_name = clean_device_name(raw_device) or title
-        branch = "Beta" if "/beta/" in link.lower() or "beta" in title.lower() else "Stable"
+        is_pilot = any(
+            k in f"{title} {link}".lower()
+            for k in ("mi pilot", "pilot", "stable beta", "/beta/", "beta")
+        )
 
         items.append(
             {
@@ -159,7 +181,7 @@ def fetch_rss_builds() -> list:
                 "brand": detect_brand(device_name),
                 "region": detect_region(build, raw_device),
                 "build": build,
-                "status": detect_status(build, branch),
+                "status": detect_status(build, "Beta" if is_pilot else "Stable", is_pilot),
                 "date": normalize_date(pub_date),
                 "url": link,
             }
@@ -168,7 +190,6 @@ def fetch_rss_builds() -> list:
 
 
 def parse_simple_yml_entries(yml_text: str) -> list:
-    """Parse flat list-of-mappings YAML without external dependencies."""
     entries = []
     current = None
     for raw_line in yml_text.splitlines():
@@ -196,20 +217,29 @@ def parse_simple_yml_entries(yml_text: str) -> list:
     return entries
 
 
-def fetch_yml_builds() -> list:
+def fetch_yml_builds() -> tuple:
+    """Return (hyperos4_builds, device_code_to_name_map)."""
     raw = fetch_url(YML_URL, timeout=30).decode("utf-8", errors="replace")
     entries = parse_simple_yml_entries(raw)
     by_build = {}
+    code_to_device = {}
 
     for entry in entries:
         version = entry.get("version", "")
+        raw_name = entry.get("name", "")
+        device_name = clean_device_name(raw_name) or raw_name
+
+        # Build a 3-letter device-code lookup across all builds (e.g. XOC -> Xiaomi 15)
+        code_match = re.search(r"OS\d+\.\d+\.\d+\.\d+\.([A-Z]{3})[A-Z]{4}", version)
+        if code_match and device_name:
+            code_to_device.setdefault(code_match.group(1), device_name)
+
         build_match = BUILD_RE.search(version)
         if not build_match:
             continue
 
         build = build_match.group(1)
-        raw_name = entry.get("name", "")
-        device_name = clean_device_name(raw_name) or raw_name
+        code_to_device[build_match.group(5)] = device_name
         branch = entry.get("branch", "Stable")
         method = entry.get("method", "")
         date = normalize_date(entry.get("date", ""))
@@ -230,9 +260,10 @@ def fetch_yml_builds() -> list:
         if prev is None:
             by_build[build] = record
         else:
-            # Prefer Recovery OTA entries and newer dates for identical build strings
             if record["date"] > prev["date"] or (
-                record["date"] == prev["date"] and method == "Recovery" and prev.get("_method") != "Recovery"
+                record["date"] == prev["date"]
+                and method == "Recovery"
+                and prev.get("_method") != "Recovery"
             ):
                 by_build[build] = record
 
@@ -240,26 +271,112 @@ def fetch_yml_builds() -> list:
     for rec in by_build.values():
         rec.pop("_method", None)
         results.append(rec)
-    return results
+    return results, code_to_device
+
+
+def fetch_pilot_feed_builds(code_to_device: dict) -> list:
+    """Extract newly announced Mi Pilot & Stable HyperOS 4 builds from XiaomiTime updates RSS."""
+    xml_data = fetch_url(PILOT_FEED_URL, timeout=20)
+    root = parse_xml_lenient(xml_data)
+    items = []
+
+    for item in root.findall(".//item"):
+        title = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        pub_date = normalize_date(item.findtext("pubDate") or "")
+        body = (
+            (item.findtext("description") or "")
+            + "\n"
+            + (item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or "")
+        )
+        plain = html.unescape(TAG_RE.sub(" ", f"{title}\n{body}"))
+        is_pilot_article = bool(
+            re.search(r"(?i)mi pilot|pilot release|stable beta|beta tester|hyperos 4\.1 beta", plain)
+        )
+
+        seen_in_article = set()
+        for m in BUILD_RE.finditer(plain):
+            build = m.group(1)
+            if build in seen_in_article:
+                continue
+            seen_in_article.add(build)
+            dev_code = m.group(5)
+            device_name = code_to_device.get(dev_code)
+            if not device_name:
+                # Only ingest builds whose device model can be cleanly resolved
+                continue
+
+            status = detect_status(build, "Mi Pilot" if is_pilot_article else "Stable", is_pilot_article)
+            items.append(
+                {
+                    "device": device_name,
+                    "brand": detect_brand(device_name),
+                    "region": detect_region(build, device_name),
+                    "build": build,
+                    "status": status,
+                    "date": pub_date,
+                    "url": link,
+                }
+            )
+    return items
+
+
+def merge_record(existing: dict, incoming: dict) -> bool:
+    """Merge incoming info into existing build record. Returns True if anything changed."""
+    changed = False
+    if incoming["date"] > existing.get("date", ""):
+        existing["date"] = incoming["date"]
+        changed = True
+
+    # Upgrade Mi Pilot -> Stable if the exact same build goes public Stable
+    if "Pilot" in existing.get("status", "") and incoming.get("status") in ("Stable", "4.1 Stable"):
+        existing["status"] = incoming["status"]
+        changed = True
+
+    # Prefer official firmware / OTA download links over news article links
+    inc_url = incoming.get("url", "")
+    cur_url = existing.get("url", "")
+    if inc_url and inc_url != cur_url:
+        if not cur_url or (
+            "xmfirmwareupdater.com/firmware/" in inc_url
+            and "xmfirmwareupdater.com/firmware/" not in cur_url
+        ) or (
+            "miui.com/" in inc_url and "xiaomitime.com" in cur_url
+        ):
+            existing["url"] = inc_url
+            changed = True
+
+    return changed
 
 
 def main():
+    force = "--force" in sys.argv
     store = load_existing()
+    existing_devices = store.get("devices", [])
     existing_by_build = {}
 
-    for d in store.get("devices", []):
+    for d in existing_devices:
         build = (d.get("build") or "").strip()
         if not build or not BUILD_RE.search(build):
             continue
         d["device"] = clean_device_name(d.get("device", "")) or d.get("device", "")
         d["date"] = normalize_date(d.get("date", ""))
+        # Normalize legacy "4.1 Beta" label to "Mi Pilot (4.1)"
+        if d.get("status") == "4.1 Beta":
+            d["status"] = "Mi Pilot (4.1)"
         existing_by_build[build] = d
 
-    initial_count = len(existing_by_build)
+    initial_snapshot = json.dumps(
+        sorted(existing_by_build.values(), key=lambda x: (x.get("date", ""), x.get("build", "")), reverse=True)[:MAX_DEVICES],
+        sort_keys=True,
+        ensure_ascii=False,
+    )
+
     fetched = []
+    code_to_device = {}
 
     try:
-        yml_items = fetch_yml_builds()
+        yml_items, code_to_device = fetch_yml_builds()
         print(f"Fetched {len(yml_items)} HyperOS 4 builds from XiaomiFirmwareUpdater catalog.")
         fetched.extend(yml_items)
     except Exception as e:
@@ -272,29 +389,38 @@ def main():
     except Exception as e:
         print(f"RSS fetch failed: {e}")
 
+    try:
+        pilot_items = fetch_pilot_feed_builds(code_to_device)
+        print(f"Fetched {len(pilot_items)} HyperOS 4 builds from Mi Pilot/Updates RSS.")
+        fetched.extend(pilot_items)
+    except Exception as e:
+        print(f"Mi Pilot RSS fetch failed: {e}")
+
     added = 0
+    updated = 0
     for item in fetched:
         build = item["build"]
         prev = existing_by_build.get(build)
         if prev is None:
             existing_by_build[build] = item
             added += 1
-        else:
-            # Keep fresher date and prefer human-readable firmware page link when available
-            if item["date"] > prev.get("date", ""):
-                prev["date"] = item["date"]
-            if item.get("url") and (
-                not prev.get("url") or "xmfirmwareupdater.com/firmware/" in item["url"]
-            ):
-                prev["url"] = item["url"]
-            if item.get("device") and len(item["device"]) < len(prev.get("device", "")):
-                prev["device"] = item["device"]
+        elif merge_record(prev, item):
+            updated += 1
 
     merged = sorted(
         existing_by_build.values(),
         key=lambda d: (d.get("date", ""), d.get("build", "")),
         reverse=True,
     )[:MAX_DEVICES]
+
+    final_snapshot = json.dumps(merged, sort_keys=True, ensure_ascii=False)
+    changed = (final_snapshot != initial_snapshot) or (not OUTPUT_FILE.exists()) or force
+
+    if not changed:
+        print(
+            f"No new Stable or Mi Pilot builds detected (total tracked: {len(merged)}). Skipping write."
+        )
+        return
 
     payload = {
         "lastUpdated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -305,8 +431,11 @@ def main():
         json.dump(payload, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
+    pilot_count = sum(1 for d in merged if "Pilot" in d.get("status", "") or "Beta" in d.get("status", ""))
+    stable_count = len(merged) - pilot_count
     print(
-        f"Sync complete. Existing: {initial_count}, Added: {added}, Total saved: {len(merged)}."
+        f"Sync complete. Added: {added}, Updated: {updated}, Total saved: {len(merged)} "
+        f"(Stable: {stable_count}, Mi Pilot: {pilot_count})."
     )
 
 

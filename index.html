@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HyperOS 4 Tracker &amp; Daily News — Xiaomi, Redmi &amp; POCO</title>
-  <meta name="description" content="Daily auto-updating Xiaomi, Redmi, and POCO HyperOS 4 rollout tracker for Global, EEA, India, Turkey, and China builds plus latest HyperOS news." />
+  <meta name="description" content="Hourly auto-updating Xiaomi, Redmi, and POCO HyperOS 4 Ready Stable &amp; Mi Pilot rollout tracker plus latest HyperOS news." />
   <style>
     :root {
       --bg: #f6f7f9;
@@ -358,6 +358,11 @@
           <button class="pill" data-brand="POCO">POCO</button>
           <button class="pill" data-brand="Watchlist" id="watchlistPill">Watchlist</button>
         </div>
+        <div class="pills" id="statusPills">
+          <button class="pill active" data-status="All">All Status</button>
+          <button class="pill" data-status="Stable">Stable</button>
+          <button class="pill" data-status="Mi Pilot">Mi Pilot</button>
+        </div>
         <div class="pills" id="regionPills">
           <button class="pill active" data-region="All">All Regions</button>
           <button class="pill" data-region="Global">Global</button>
@@ -408,6 +413,7 @@
     let articles = [];
     let activeBrand = "All";
     let activeRegion = "All";
+    let activeStatus = "All";
     let activeNewsCategory = "All";
     let watchlist = new Set();
 
@@ -449,6 +455,8 @@
         if (activeBrand === "Watchlist" && !watchlist.has(d.device)) return false;
         if (activeBrand !== "All" && activeBrand !== "Watchlist" && d.brand !== activeBrand) return false;
         if (activeRegion !== "All" && d.region !== activeRegion) return false;
+        if (activeStatus === "Stable" && (d.status || "").toLowerCase().includes("pilot")) return false;
+        if (activeStatus === "Mi Pilot" && !((d.status || "").toLowerCase().includes("pilot") || (d.status || "").toLowerCase().includes("beta"))) return false;
         if (q && !`${d.device} ${d.build} ${d.region} ${d.brand} ${d.status}`.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -470,7 +478,8 @@
       tbody.innerHTML = filtered.map(d => {
         const isWatched = watchlist.has(d.device);
         const statusText = d.status || "Stable";
-        const statusClass = statusText.includes("Beta") ? "status-beta" : "status-stable";
+        const isPilotOrBeta = statusText.toLowerCase().includes("pilot") || statusText.toLowerCase().includes("beta");
+        const statusClass = isPilotOrBeta ? "status-beta" : "status-stable";
         const hasUrl = /^https?:\/\//i.test(d.url || "");
         const buildTag = hasUrl
           ? `<a class="build-link" href="${safeUrl(d.url)}" target="_blank" rel="noopener noreferrer" title="Open release link"><code>${esc(d.build)}</code></a>`
@@ -578,6 +587,15 @@
       document.querySelectorAll("#brandPills .pill").forEach(p => p.classList.remove("active"));
       pill.classList.add("active");
       activeBrand = pill.dataset.brand;
+      renderDevices();
+    });
+
+    document.getElementById("statusPills").addEventListener("click", e => {
+      const pill = e.target.closest("[data-status]");
+      if (!pill) return;
+      document.querySelectorAll("#statusPills .pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeStatus = pill.dataset.status;
       renderDevices();
     });
 
