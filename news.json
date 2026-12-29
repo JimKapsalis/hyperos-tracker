@@ -1,148 +1,36 @@
 {
-  "lastUpdated": "2026-12-29 09:56 UTC",
+  "lastUpdated": "2026-12-29 10:10 UTC",
   "articles": [
     {
-      "title": "Xiaomi skips Xiaomi 18 global launch as Pro models take Europe",
-      "summary": "Our new report shows us Xiaomi won’t release the standard Xiaomi 18 globally, leaving European buyers with the Xiaomi 18 Pro and Xiaomi 18 Pro Max. Now, China product lineup and global...",
-      "source": "XiaomiTime",
+      "title": "HyperOS 4 Global Rollout Status: 48 Phones & 9 Tablets Live Outside China",
+      "summary": "Public HyperOS 4 builds expand to Redmi 15 / POCO M7, Xiaomi 15T, POCO F9 Ultra, and more while HyperOS 4.1 beta testing continues in China.",
+      "source": "XiaomiFirmware",
       "publishedDate": "2026-12-28",
-      "url": "https://ximitimes.com/xiaomi-skips-xiaomi-18-global-launch-as-pro-models-take-europe-102491/",
-      "category": "News"
-    },
-    {
-      "title": "Xiaomi’s next smartphone accessory looks like a wireless mic, and it’s surprisingly light",
-      "summary": "Xiaomi is better known for making phones, earbuds, and walkie-talkies, but its next accessory could find a place in your recording setup. The company’s walkie-talkie team has teased a small...",
-      "source": "Gizmochina",
-      "publishedDate": "2026-12-28",
-      "url": "https://www.gizmochina.com/2026/12/28/xiaomis-next-smartphone-accessory-looks-like-a-wireless-mic-and-its-surprisingly-light/",
-      "category": "News"
-    },
-    {
-      "title": "REDMI Turbo 6 leak hints at a 9,000mAh-plus battery",
-      "summary": "A fresh leak describes a 6.59-inch REDMI performance phone with a Snapdragon 7 Gen 4 chip and a battery above 9,000mAh. The name hasn’t been confirmed, though commenters have guessed it...",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-27",
-      "url": "https://ximitimes.com/redmi-turbo-6-leak-hints-at-a-9000mah-plus-battery-102465/",
-      "category": "News"
-    },
-    {
-      "title": "REDMI could reach 1000 USD range in 2027 as costs climb",
-      "summary": "REDMI could enter the CNY 7,000–8,000 price tier in 2027, according to a new leak from tipster Digital Chat Station. He pointed to rising memory costs and more ambitious hardware as...",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-26",
-      "url": "https://ximitimes.com/redmi-could-reach-1000-usd-range-in-2027-as-costs-climb-102469/",
-      "category": "News"
-    },
-    {
-      "title": "Redmi Pad 3: The 10,000mAh Study Tablet With Wet-Hand Touch and One Very Slow Charger",
-      "summary": "Budget tablets usually force a choice between a good screen, a big battery and enough storage. The Redmi Pad 3 refuses to choose, then quietly makes you choose on charging speed instead.",
-      "source": "XiaomiUI",
-      "publishedDate": "2026-12-26",
-      "url": "https://xiaomiui.net/redmi-pad-3-the-10000mah-study-tablet-with-wet-hand-touch-and-one-very-slow-charger-75580/",
-      "category": "News"
-    },
-    {
-      "title": "REDMI reportedly explores a wide-screen phone with a 2K high-refresh display",
-      "summary": "REDMI is reportedly exploring a wide-screen phone with a 2K high-refresh-rate display. An early finalized version is said to have a battery in the 10,000mAh range.",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-24",
-      "url": "https://ximitimes.com/redmi-reportedly-explores-a-wide-screen-phone-with-a-2k-high-refresh-display-102456/",
-      "category": "News"
-    },
-    {
-      "title": "POCO X9 and REDMI Turbo 7 leaks: 10,000mAh+ battery, 200MP camera, higher price",
-      "summary": "The next REDMI Turbo lineup is shaping up with a new leak pointing to a 10,000mAh+ battery, a 200MP large-sensor main camera, and a 2K display. At the same time, our fresh GSMA database...",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-24",
-      "url": "https://ximitimes.com/poco-x9-and-redmi-turbo-7-leaks-10000mah-battery-200mp-camera-higher-price-102450/",
-      "category": "News"
-    },
-    {
-      "title": "Xiaomi Pad 6S Pro 12.4 now runs macOS 27.3 natively with Metal GPU support",
-      "summary": "Open-source developers behind the UniXNU-sheng project have released their first tagged release, bringing real macOS 27.3 to the Xiaomi Pad 6S Pro 12.4. This isn’t a virtual machine or a...",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-23",
-      "url": "https://ximitimes.com/xiaomi-pad-6s-pro-12-4-now-runs-macos-27-3-natively-with-metal-gpu-support-102445/",
-      "category": "News"
-    },
-    {
-      "title": "New Galaxy S23 FE One UI 9 beta builds suggest Android 17 is still on course (Update: It’s live)",
-      "summary": "Samsung still owes Galaxy S23 FE owners one major OS upgrade.",
-      "source": "Android Authority",
-      "publishedDate": "2026-12-23",
-      "url": "https://www.androidauthority.com/samsung-galaxy-s23-fe-one-ui-9-beta-builds-3749611/",
-      "category": "Beta"
-    },
-    {
-      "title": "The 55W Power Bank That Drops to 15W: Xiaomi’s Safer 10,000mAh Brick, Decoded",
-      "summary": "Xiaomi’s Power Bank 10000 55W with retractable cable is listed globally and on sale in Hong Kong for HK$369. What GB 47372-2026 really tests, what 38.32Wh delivers in practice, and why...",
-      "source": "XiaomiUI",
-      "publishedDate": "2026-12-23",
-      "url": "https://xiaomiui.net/xiaomi-power-bank-10000-55w-retractable-cable-guide-75575/",
-      "category": "News"
-    },
-    {
-      "title": "REDMI Note 18 series won’t launch globally—here’s how Xiaomi is rebranding it",
-      "summary": "If you’ve been waiting for China’s newly launched REDMI Note 18 series to reach global markets, don’t hold your breath. None of the three phones will launch globally under the REDMI Note 18...",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-22",
-      "url": "https://ximitimes.com/redmi-note-18-series-wont-launch-globally-heres-how-xiaomi-is-rebranding-it-102436/",
-      "category": "News"
-    },
-    {
-      "title": "REDMI Note 18 launches with 7-inch AMOLED and 8,888mAh battery at $207",
-      "summary": "Xiaomi has officially unveiled the standard REDMI Note 18 in China, rounding out the new Note 18 family with a giant 7-inch AMOLED screen and an 8,888mAh battery. Powered by Qualcomm’s...",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-22",
-      "url": "https://ximitimes.com/redmi-note-18-launches-with-7-inch-amoled-and-8888mah-battery-at-207-102427/",
-      "category": "News"
-    },
-    {
-      "title": "REDMI Note 18 Pro launched with 9,350mAh battery and IP69K starting at $248",
-      "summary": "Xiaomi has officially unveiled the REDMI Note 18 Pro in China, slotting directly below the new Pro Max with almost all of the same rugged hardware at a lower price. It pairs a MediaTek...",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-22",
-      "url": "https://ximitimes.com/redmi-note-18-pro-launched-with-9350mah-battery-and-ip69k-starting-at-248-102417/",
-      "category": "News"
-    },
-    {
-      "title": "HyperOS 4.1 Beta OS4.0.100.1 rolls out to 10 Xiaomi devices—full changelog",
-      "summary": "Xiaomi has started pushing the first HyperOS 4.1 Beta builds in China, arriving right on schedule a day after recruitment opened for 10 Xiaomi and REDMI devices. Every model in the first...",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-17",
-      "url": "https://ximitimes.com/hyperos-4-1-beta-os4-0-100-1-rolls-out-to-10-xiaomi-devices-full-changelog-102306/",
-      "category": "Beta"
-    },
-    {
-      "title": "HyperOS 4.1 beta recruitment opens in China for 10 Xiaomi devices",
-      "summary": "Xiaomi has opened the second round of HyperOS beta recruitment in China, a day after HyperOS 4.1 builds surfaced. The announcement calls the program HyperOS 4 Beta and covers seven phones...",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-16",
-      "url": "https://ximitimes.com/hyperos-4-1-beta-recruitment-opens-in-china-for-10-xiaomi-devices-102285/",
-      "category": "Beta"
-    },
-    {
-      "title": "HyperOS 4.1 testing begins on 40+ Xiaomi, REDMI, and POCO devices—full list",
-      "summary": "Xiaomi has started internal development of HyperOS 4.1, with the first test builds already showing up on the Xiaomi’s internal servers across more than 40 Xiaomi, REDMI, and POCO phones and...",
-      "source": "XiaomiTime",
-      "publishedDate": "2026-12-15",
-      "url": "https://ximitimes.com/hyperos-4-1-testing-begins-on-40-xiaomi-redmi-and-poco-devices-full-list-102254/",
-      "category": "Beta"
-    },
-    {
-      "title": "POCO X8 Pro Lagging Badly? Fix Most UI Lag In 10 Minutes — Updates And Heat Need Longer",
-      "summary": "POCO X8 Pro lagging badly? Fix most UI lag in 10 minutes, no factory reset, no ADB.",
-      "source": "XiaomiUI",
-      "publishedDate": "2026-12-07",
-      "url": "https://xiaomiui.net/poco-x8-pro-lagging-badly-fix-75535/",
+      "url": "https://xiaomifirmware.com/news/hyperos-4-global-rollout-status/",
       "category": "Rollout"
     },
     {
-      "title": "POCO X9 Pro Max: The 11,000mAh Battery Is Real. The Rest Of That Leak Is Not.",
-      "summary": "POCO X9 Pro Max leak corrected. Digital Chat Station leaked 11,000mAh rated 40.72Wh, 7-inch 2K 185Hz, Dimensity 9500s for Redmi Turbo 6 Max.",
-      "source": "XiaomiUI",
-      "publishedDate": "2026-12-06",
-      "url": "https://xiaomiui.net/poco-x9-pro-max-leak-11000mah-battery-march-2027-75530/",
+      "title": "Xiaomi Security Patch Status: December 2026 Rollout Tracker",
+      "summary": "27 supported Xiaomi, Redmi, and POCO devices already received the December 2026 security patch in at least one region, with 63 on November 2026.",
+      "source": "XiaomiFirmware",
+      "publishedDate": "2026-12-25",
+      "url": "https://xiaomifirmware.com/xiaomi-security-patch/",
+      "category": "Security"
+    },
+    {
+      "title": "HyperOS 4.1 (OS4.0.100.x) Internal Betas Spotted on Xiaomi Servers",
+      "summary": "New Android 17 HyperOS 4.1 internal builds surfaced for Xiaomi 18 Pro Max, REDMI K100 series, POCO F9 Pro / Ultra, Pad 9 Pro, and MIX FLIP 2.",
+      "source": "XiaomiTime Server Watch",
+      "publishedDate": "2026-12-25",
+      "url": "https://t.me/s/miui_download",
+      "category": "Beta"
+    },
+    {
+      "title": "Updater-KMP 1.7.0: Check Official HyperOS Recovery ROMs & System Apps",
+      "summary": "Open-source multiplatform tool queries Xiaomi's own update server for signed OTA links, MD5 checksums, changelogs, and system app updates.",
+      "source": "XiaomiFirmware",
+      "publishedDate": "2026-11-27",
+      "url": "https://xiaomifirmware.com/downloads/updater-kmp-download-hyperos-recovery-rom/",
       "category": "News"
     }
   ]

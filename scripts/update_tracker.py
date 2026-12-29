@@ -1,609 +1,405 @@
-import email.utils
+"""
+Fetches Xiaomi, Redmi, and POCO HyperOS 3 / 4 / 4.1 updates AND security patch updates
+from verified public feeds that reflect Xiaomi's update servers in near real time:
+  1. https://t.me/s/miui_download        (HyperOS Updates Download - includes internal/PRE/4.1 & changelogs)
+  2. https://t.me/s/MIUIUpdatesTracker   (Official XiaomiFirmwareUpdater live OTA alerts + MD5/Size/Security Patch)
+  3. https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml
+
+Drops HyperOS 2 / HyperOS 1 / MIUI automatically. Zero third-party dependencies.
+"""
 import html
 import json
+import os
 import re
-import sys
-import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-OUTPUT_FILE = ROOT_DIR / "devices.json"
-BUNDLE_FILE = ROOT_DIR / "data" / "bundle.js"
+OUTPUT_FILE = "devices.json"
+TG_MIUI_DOWNLOAD = "https://t.me/s/miui_download"
+TG_XM_TRACKER = "https://t.me/s/MIUIUpdatesTracker"
+LATEST_YML_URL = "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml"
 
-RSS_URL = "https://xmfirmwareupdater.com/releases.xml"
-YML_URL = (
-    "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/"
-    "miui-updates-tracker/master/data/latest.yml"
-)
-UPDATES_RSS_URL = "https://xiaomitime.com/category/updates/feed/"
-# Official Xiaomi OTA query endpoints (Updater-KMP style metadata check)
-XIAOMI_OTA_ENDPOINTS = (
-    "https://update.intl.miui.com/updates/miotaV3.php",
-    "https://update.miui.com/updates/miotaV3.php",
-)
-
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/131.0.0.0 Safari/537.36"
-)
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "en-US,en;q=0.9",
+}
 
 REGION_MAP = {
     "MI": "Global",
     "EU": "EEA",
     "IN": "India",
-    "TR": "Turkey",
     "CN": "China",
     "RU": "Russia",
     "ID": "Indonesia",
+    "TR": "Turkey",
     "TW": "Taiwan",
     "JP": "Japan",
-    "KR": "Korea",
-    "LM": "Latin America",
-    "ZA": "South Africa",
-    "DC": "China",
-    "VF": "EEA",
-    "OR": "EEA",
-    "TI": "EEA",
-    "HG": "EEA",
-    "MX": "Latin America",
-    "CL": "Latin America",
 }
 
-REGION_SUFFIX_RE = re.compile(
-    r"\s*(?:"
-    r"\((?:Global|EEA|India|Turkey|China|Russia|Indonesia|Taiwan|Japan|Korea|Latin America|South Africa|EEA Global|India Global|Russia Global|Turkey Global|Indonesia Global|Taiwan Global|Japan Global)\)"
-    r"|\b(?:EEA Global|India Global|Russia Global|Turkey Global|Indonesia Global|Taiwan Global|Japan Global|Global|EEA|India|Turkey|China|Russia|Indonesia|Taiwan|Japan|Korea)"
-    r")\s*$",
+BUILD_RE = re.compile(r"\b(OS[34]\.\d+\.\d+(?:\.\d+)+\.[A-Z0-9]+(?:\.PRE)?)\b")
+PATCH_RE = re.compile(
+    r"security\s+patch\s+(?:level\s+)?(?:to|updated to)?\s*"
+    r"((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+    r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+    r"\s+20\d{2})",
     re.IGNORECASE,
 )
 
-# Matches HyperOS (OS1/2/3/4/5) and MIUI (V12/13/14/etc.) build strings
-HYPEROS_BUILD_RE = re.compile(r"\b(OS(\d+)\.(\d+)\.(\d+)\.(\d+)\.([A-Z]{3})([A-Z]{2})[A-Z0-9]{2})\b")
-MIUI_BUILD_RE = re.compile(r"\b(V(\d+)\.(\d+)\.(\d+)\.(\d+)\.([A-Z]{3})([A-Z]{2})[A-Z0-9]{2})\b")
-ANY_BUILD_RE = re.compile(r"\b((?:OS|V)\d+\.\d+\.\d+\.\d+\.[A-Z0-9]{7})\b")
-TAG_RE = re.compile(r"<[^>]+>")
-MAX_DEVICES = 2500
+
+def fetch_text(url: str, timeout: int = 25) -> str:
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="replace")
 
 
-def detect_brand(name: str) -> str:
-    upper = name.upper()
-    if "POCO" in upper:
+def strip_tags(s: str) -> str:
+    s = re.sub(r"<br\s*/?>", "\n", s, flags=re.IGNORECASE)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
+    return re.sub(r"[ \t]+", " ", s).strip()
+
+
+def normalize_patch(raw: str) -> str:
+    if not raw:
+        return ""
+    parts = raw.strip().split()
+    if len(parts) == 2:
+        month = parts[0][:3].capitalize()
+        return f"{month} {parts[1]}"
+    return raw.strip()
+
+
+def detect_os(build: str) -> str:
+    if build.startswith("OS4.0.100.") or build.startswith("OS4.1."):
+        return "HyperOS 4.1"
+    if build.startswith("OS4."):
+        return "HyperOS 4"
+    if build.startswith("OS3."):
+        return "HyperOS 3"
+    return ""
+
+
+def detect_brand(device: str) -> str:
+    upper = device.upper()
+    if "POCO" in upper and "REDMI" not in upper and "XIAOMI" not in upper:
         return "POCO"
-    if "REDMI" in upper:
+    if "REDMI" in upper and "XIAOMI" not in upper:
+        if "POCO" in upper:
+            return "POCO"
+        return "Redmi"
+    if "POCO" in upper and upper.startswith("POCO"):
+        return "POCO"
+    if "REDMI" in upper and upper.startswith("REDMI"):
         return "Redmi"
     return "Xiaomi"
 
 
-def detect_os_tag(build: str) -> str:
-    m = HYPEROS_BUILD_RE.search(build)
-    if m:
-        major = int(m.group(2))
-        minor = int(m.group(3))
-        patch = int(m.group(4))
-        if major == 4 and (minor >= 1 or patch >= 100):
-            return "HyperOS 4.1"
-        if major >= 1:
-            return f"HyperOS {major}" + (f".{minor}" if minor > 0 else "")
-    m_miui = MIUI_BUILD_RE.search(build)
-    if m_miui:
-        # Xiaomi numbered early HyperOS 1.0 builds as V816.0.x.0.*
-        if m_miui.group(2) == "816":
-            return "HyperOS 1"
-        return f"MIUI {m_miui.group(2)}"
-    if build.startswith("OS"):
-        return "HyperOS"
-    return "MIUI"
-
-
-def detect_region(build: str, raw_name: str = "") -> str:
-    for rx in (HYPEROS_BUILD_RE, MIUI_BUILD_RE):
-        m = rx.search(build)
-        if m:
-            code = m.group(7)
-            if code in REGION_MAP:
-                return REGION_MAP[code]
-
-    lower = raw_name.lower()
-    for region in ("EEA", "India", "Turkey", "China", "Russia", "Indonesia", "Taiwan", "Japan", "Global"):
-        if region.lower() in lower:
-            return region
+def detect_region(build: str, text: str = "") -> str:
+    m = re.search(r"OS[34]\.\d+\.\d+(?:\.\d+)+\.[A-Z]{3}([A-Z]{2})XM", build)
+    if m and m.group(1) in REGION_MAP:
+        return REGION_MAP[m.group(1)]
+    t = text.lower()
+    for label in ("EEA", "Europe", "Global", "India", "China", "Russia", "Indonesia", "Turkey", "Taiwan", "Japan"):
+        if label.lower() in t:
+            return "EEA" if label == "Europe" else label
     return "Global"
 
 
-def detect_status(build: str, branch: str = "", is_pilot_hint: bool = False) -> str:
-    b_lower = (branch or "").lower()
-    m = HYPEROS_BUILD_RE.search(build)
-    if m:
-        major = int(m.group(2))
-        minor = int(m.group(3))
-        patch = int(m.group(4))
-        rev = int(m.group(5))
-        if major == 4 and patch >= 100:
-            return "4.1 Beta"
-        if (patch == 0 and rev > 0) or is_pilot_hint:
-            return "Mi Pilot"
-        if "pilot" in b_lower:
-            return "Mi Pilot"
-        if any(k in b_lower for k in ("beta", "weekly", "dev")):
-            return "Beta"
-        if major == 4 and minor >= 1:
-            return "Stable"
-        return "Stable"
-
-    if is_pilot_hint or "pilot" in b_lower:
-        return "Mi Pilot"
-    if any(k in b_lower for k in ("beta", "weekly", "dev")):
-        return "Beta"
-    return "Stable"
-
-
-def clean_device_name(raw_name: str) -> str:
-    name = re.sub(r"\b(?:HyperOS|MIUI)\b", "", raw_name or "", flags=re.IGNORECASE).strip(" -–|:")
-    for _ in range(2):
-        cleaned = REGION_SUFFIX_RE.sub("", name).strip(" -–|:")
-        if cleaned and cleaned != name:
-            name = cleaned
-        else:
-            break
-    return re.sub(r"\s+", " ", name).strip()
-
-
-def normalize_date(raw_date: str) -> str:
-    text = (raw_date or "").strip()
-    if not text:
-        return datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-    iso_match = re.match(r"^(\d{4}-\d{2}-\d{2})", text)
-    if iso_match:
-        return iso_match.group(1)
-
-    try:
-        dt = email.utils.parsedate_to_datetime(text)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc).strftime("%Y-%m-%d")
-    except Exception:
-        return text[:10]
-
-
-def fetch_url(url: str, timeout: int = 25) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
-
-
-def parse_xml_lenient(xml_bytes: bytes) -> ET.Element:
-    text = xml_bytes.decode("utf-8", errors="replace").lstrip("\ufeff \t\r\n")
-    for closing_tag in ("</rss>", "</feed>"):
-        idx = text.rfind(closing_tag)
-        if idx != -1:
-            text = text[: idx + len(closing_tag)]
-            break
-    return ET.fromstring(text.encode("utf-8"))
-
-
-def normalize_xiaomi_download_url(url: str) -> str:
-    u = (url or "").strip()
-    if not u:
-        return ""
-    # Prefer official Xiaomi CDN mirrors (cdnorg/ultimateota/superota) cleanly as-is
-    return u
-
-
-def load_existing() -> dict:
-    if OUTPUT_FILE.exists():
-        try:
-            with OUTPUT_FILE.open("r", encoding="utf-8") as f:
-                data = json.load(f)
-                if isinstance(data, list):
-                    return {"lastUpdated": "", "devices": data}
-                if isinstance(data, dict) and isinstance(data.get("devices"), list):
-                    return data
-        except Exception as e:
-            print(f"Warning: could not parse existing {OUTPUT_FILE.name}: {e}")
-    return {"lastUpdated": "", "devices": []}
-
-
-def parse_simple_yml_entries(yml_text: str) -> list:
-    entries = []
-    current = None
-    for raw_line in yml_text.splitlines():
-        if not raw_line.strip() or raw_line.lstrip().startswith("#"):
-            continue
-        if raw_line.startswith("- "):
-            if current:
-                entries.append(current)
-            current = {}
-            line = raw_line[2:].strip()
-        elif current is not None and raw_line.startswith("  "):
-            line = raw_line.strip()
-        else:
-            continue
-
-        if ":" not in line:
-            continue
-        key, val = line.split(":", 1)
-        key = key.strip()
-        val = val.strip().strip("'\"")
-        current[key] = val
-
-    if current:
-        entries.append(current)
-    return entries
-
-
-def fetch_yml_builds() -> tuple:
-    """Fetch ALL Xiaomi/Redmi/POCO builds (HyperOS 4.1/4/3/2/1 + MIUI) from XiaomiFirmwareUpdater catalog."""
-    raw = fetch_url(YML_URL, timeout=30).decode("utf-8", errors="replace")
-    entries = parse_simple_yml_entries(raw)
-    by_build = {}
-    code_to_device = {}
-
-    for entry in entries:
-        version = entry.get("version", "").strip()
-        m_any = ANY_BUILD_RE.search(version)
-        if not m_any:
-            continue
-
-        build = m_any.group(1)
-        raw_name = entry.get("name", "")
-        device_name = clean_device_name(raw_name) or raw_name
-        if not device_name:
-            continue
-
-        m_code = re.search(r"(?:OS|V)\d+\.\d+\.\d+\.\d+\.([A-Z]{3})[A-Z0-9]{4}", build)
-        if m_code:
-            code_to_device.setdefault(m_code.group(1), device_name)
-
-        branch = entry.get("branch", "Stable")
-        method = entry.get("method", "Recovery")
-        date = normalize_date(entry.get("date", ""))
-        link = normalize_xiaomi_download_url(entry.get("link", ""))
-        size = entry.get("size", "").strip()
-        md5 = entry.get("md5", "").strip()
-        android = entry.get("android", "").strip()
-        codename = entry.get("codename", "").strip()
-
-        record = {
-            "device": device_name,
-            "brand": detect_brand(device_name),
-            "region": detect_region(build, raw_name),
-            "os": detect_os_tag(build),
-            "android": android,
-            "build": build,
-            "status": detect_status(build, branch),
-            "method": method,
-            "size": size,
-            "md5": md5,
-            "codename": codename,
-            "date": date,
-            "url": link,
-        }
-
-        prev = by_build.get(build)
-        if prev is None:
-            by_build[build] = record
-        else:
-            # Prefer Recovery OTA over Fastboot when both exist for the same build, or newer date
-            if record["date"] > prev["date"] or (
-                record["date"] == prev["date"]
-                and method == "Recovery"
-                and prev.get("method") != "Recovery"
-            ):
-                by_build[build] = record
-
-    return list(by_build.values()), code_to_device
-
-
-def fetch_rss_builds() -> list:
-    """Fetch freshest real-time releases across ALL OS versions from XiaomiFirmwareUpdater RSS."""
-    xml_data = fetch_url(RSS_URL, timeout=20)
-    root = parse_xml_lenient(xml_data)
+def extract_tg_blocks(page_html: str) -> list:
+    # Split on each Telegram web preview message wrapper
+    parts = re.split(r'(?=<div class="tgme_widget_message_wrap)', page_html)
     items = []
-
-    for item in root.findall(".//item"):
-        title = (item.findtext("title") or "").strip()
-        pub_date = (item.findtext("pubDate") or "").strip()
-        link = (item.findtext("link") or "").strip()
-
-        m_any = ANY_BUILD_RE.search(title)
-        if not m_any:
+    for chunk in parts:
+        post_m = re.search(r'data-post="([^"]+)"', chunk)
+        post_id = post_m.group(1) if post_m else ""
+        dt_m = re.search(r'<time[^>]+datetime="([^"]+)"', chunk)
+        iso_date = dt_m.group(1)[:10] if dt_m else ""
+        txt_m = re.search(
+            r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>',
+            chunk,
+            flags=re.DOTALL,
+        )
+        if not txt_m:
             continue
-
-        build = m_any.group(1)
-        raw_device = title.split(build)[0].strip(" -–|:")
-        device_name = clean_device_name(raw_device) or title
-        is_pilot = any(
-            k in f"{title} {link}".lower()
-            for k in ("mi pilot", "pilot", "stable beta", "/beta/")
-        )
-        branch = "Beta" if is_pilot else "Stable"
-
-        items.append(
-            {
-                "device": device_name,
-                "brand": detect_brand(device_name),
-                "region": detect_region(build, raw_device),
-                "os": detect_os_tag(build),
-                "android": "",
-                "build": build,
-                "status": detect_status(build, branch, is_pilot),
-                "method": "Recovery",
-                "size": "",
-                "md5": "",
-                "codename": "",
-                "date": normalize_date(pub_date),
-                "url": link,
-            }
-        )
+        raw_html = txt_m.group(1)
+        urls = re.findall(r'href="(https?://[^"]+)"', raw_html)
+        text = strip_tags(raw_html)
+        items.append({
+            "post_url": f"https://t.me/{post_id}" if post_id else "",
+            "iso_date": iso_date,
+            "text": text,
+            "urls": urls,
+        })
     return items
 
 
-def fetch_pilot_updates_rss(code_to_device: dict) -> list:
-    """Extract newly announced Mi Pilot, Beta, and security patch builds across HyperOS 1–4.1."""
-    xml_data = fetch_url(UPDATES_RSS_URL, timeout=20)
-    root = parse_xml_lenient(xml_data)
-    items = []
-
-    for item in root.findall(".//item"):
-        title = (item.findtext("title") or "").strip()
-        link = (item.findtext("link") or "").strip()
-        pub_date = normalize_date(item.findtext("pubDate") or "")
-        body = (
-            (item.findtext("description") or "")
-            + "\n"
-            + (item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or "")
-        )
-        plain = html.unescape(TAG_RE.sub(" ", f"{title}\n{body}"))
-        is_pilot_article = bool(
-            re.search(r"(?i)mi pilot|pilot release|stable beta|beta tester|hyperos 4\.1 beta", plain)
-        )
-
-        seen = set()
-        for m in ANY_BUILD_RE.finditer(plain):
-            build = m.group(1)
-            if build in seen:
-                continue
-            seen.add(build)
-            m_code = re.search(r"(?:OS|V)\d+\.\d+\.\d+\.\d+\.([A-Z]{3})[A-Z0-9]{4}", build)
-            if not m_code:
-                continue
-            device_name = code_to_device.get(m_code.group(1))
-            if not device_name:
-                continue
-
-            items.append(
-                {
-                    "device": device_name,
-                    "brand": detect_brand(device_name),
-                    "region": detect_region(build, device_name),
-                    "os": detect_os_tag(build),
-                    "android": "",
-                    "build": build,
-                    "status": detect_status(build, "Mi Pilot" if is_pilot_article else "Stable", is_pilot_article),
-                    "method": "OTA",
-                    "size": "",
-                    "md5": "",
-                    "codename": "",
-                    "date": pub_date,
-                    "url": link,
-                }
-            )
-    return items
-
-
-def check_official_xiaomi_ota_servers() -> list:
-    """
-    Lightweight Updater-KMP style probe against Xiaomi's official miotaV3 endpoints
-    for unauthenticated public ROM metadata; safely returns [] if encrypted/auth-gated.
-    """
+def parse_miui_download(page_html: str) -> list:
     results = []
-    # Tracked public codename/version probes (only unencrypted public v1 fallback)
-    probe_targets = [
-        ("dada_global", "OS3.0.1.0.WOCMIXM", "16", "Global"),
-        ("houji_global", "OS2.0.1.0.VNCMIXM", "15", "Global"),
-    ]
-    for codename, current_ver, android_ver, region in probe_targets:
-        payload = json.dumps(
-            {
-                "d": codename,
-                "v": current_ver,
-                "c": android_ver,
-                "f": "1",
-                "l": "en_US",
-                "r": "GL" if region == "Global" else "CN",
-                "b": "F",
-            }
-        ).encode("utf-8")
-        for endpoint in XIAOMI_OTA_ENDPOINTS[:1]:
-            try:
-                form = urllib.parse.urlencode({"q": payload.decode("utf-8"), "t": "", "s": "1"}).encode("utf-8")
-                req = urllib.request.Request(
-                    endpoint,
-                    data=form,
-                    headers={"User-Agent": "Dalvik/2.1.0 (Linux; U; Android 16; Xiaomi)"},
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=5) as resp:
-                    raw = resp.read().decode("utf-8", errors="ignore")
-                if raw.startswith("{"):
-                    data = json.loads(raw)
-                    latest = data.get("LatestRom") or data.get("CurrentRom") or {}
-                    ver = latest.get("version", "")
-                    filename = latest.get("filename", "")
-                    if ver and ANY_BUILD_RE.search(ver) and filename:
-                        dl = f"https://ultimateota.d.miui.com/{ver}/{filename}"
-                        results.append(
-                            {
-                                "device": codename,
-                                "brand": "Xiaomi",
-                                "region": detect_region(ver, region),
-                                "os": detect_os_tag(ver),
-                                "android": str(latest.get("codebase", android_ver)),
-                                "build": ver,
-                                "status": detect_status(ver, "Stable"),
-                                "method": "OTA",
-                                "size": str(latest.get("filesize", "")),
-                                "md5": str(latest.get("md5", "")),
-                                "codename": codename,
-                                "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-                                "url": dl,
-                            }
-                        )
-            except Exception:
-                # Encrypted miotaV3 responses require Mi Account auth; fallback cleanly to XFU catalog
-                pass
+    for block in extract_tg_blocks(page_html):
+        text = block["text"]
+        bm = BUILD_RE.search(text)
+        if not bm:
+            continue
+        build = bm.group(1)
+        os_ver = detect_os(build)
+        if not os_ver:
+            continue
+
+        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        header = lines[0] if lines else text
+        # Typical format: "Xiaomi 13T - EEA - OS4.0.2.0.XMFEUXM (Android 17)"
+        device = header.split(build)[0]
+        device = re.sub(r"\s*-\s*(Global|EEA|Europe|India|China|Russia|Indonesia|Turkey|Taiwan|Japan)\s*-?\s*$", "", device, flags=re.I)
+        device = re.sub(r"^(HyperOS Updates Download.*?|New update available!?)\s*", "", device, flags=re.I).strip(" -–|:•")
+        if not device or len(device) < 3:
+            continue
+
+        codename_m = re.search(r"📱\s*#([a-z0-9_]+)|#([a-z0-9_]+_(?:global|eea_global|in_global|id_global|ru_global|tr_global|tw_global|jp_global))", text, re.I)
+        codename = (codename_m.group(1) or codename_m.group(2)) if codename_m else ""
+
+        android_m = re.search(r"\(Android\s*([0-9.]+)\)", text, re.I)
+        android_ver = android_m.group(1) if android_m else ("17" if "4" in os_ver else "16")
+
+        patch_m = PATCH_RE.search(text)
+        sec_patch = normalize_patch(patch_m.group(1)) if patch_m else ""
+
+        date_m = re.search(r"(20\d{2})[/\-](\d{2})[/\-](\d{2})", text)
+        date_str = f"{date_m.group(1)}-{date_m.group(2)}-{date_m.group(3)}" if date_m else (block["iso_date"] or datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+
+        low = text.lower()
+        if "internal" in low or ".pre" in build.lower() or "4.0.100." in build:
+            status = "Internal Test"
+        elif "pilot" in low or "beta" in low:
+            status = "Mi Pilot"
+        else:
+            status = "Stable"
+
+        dl_url = next((u for u in block["urls"] if "miui.com" in u or "d.miui.com" in u or "aliyuncs.com" in u or "xiaomitime.com" in u), block["post_url"])
+
+        results.append({
+            "device": device,
+            "codename": codename,
+            "brand": detect_brand(device),
+            "os": os_ver,
+            "android": android_ver,
+            "region": detect_region(build, header),
+            "build": build,
+            "status": status,
+            "type": "Recovery",
+            "size": "",
+            "securityPatch": sec_patch,
+            "isSecurityPatch": bool(sec_patch),
+            "date": date_str,
+            "changelog": ("Updated security patch to " + sec_patch) if sec_patch else "",
+            "url": dl_url,
+            "source": "XiaomiTime Server Watch",
+        })
     return results
 
 
-def merge_record(existing: dict, incoming: dict) -> bool:
-    changed = False
-    if incoming["date"] > existing.get("date", ""):
-        existing["date"] = incoming["date"]
-        changed = True
+def parse_xm_tracker_tg(page_html: str) -> list:
+    results = []
+    for block in extract_tg_blocks(page_html):
+        text = block["text"]
+        bm = BUILD_RE.search(text)
+        if not bm:
+            continue
+        build = bm.group(1)
+        os_ver = detect_os(build)
+        if not os_ver:
+            continue
 
-    if existing.get("status") in ("Mi Pilot", "Beta") and incoming.get("status") == "Stable":
-        existing["status"] = "Stable"
-        changed = True
+        dev_m = re.search(r"Device:\s*([^\n]+)", text)
+        device = dev_m.group(1).strip() if dev_m else ""
+        if not device:
+            continue
+        device = re.sub(r"\s+(Global|EEA|Europe|India|China|Russia|Indonesia|Turkey|Taiwan|Japan)$", "", device, flags=re.I).strip()
 
-    for field in ("size", "md5", "android", "codename", "os", "method"):
-        if incoming.get(field) and not existing.get(field):
-            existing[field] = incoming[field]
-            changed = True
+        cn_m = re.search(r"Codename:\s*#?([a-z0-9_]+)", text, re.I)
+        codename = cn_m.group(1) if cn_m else ""
 
-    inc_url = incoming.get("url", "")
-    cur_url = existing.get("url", "")
-    if inc_url and inc_url != cur_url:
-        # Prefer direct Xiaomi official CDN links (cdnorg/ultimateota/superota/bigota) or XFU firmware pages
-        is_inc_official = any(h in inc_url for h in ("d.miui.com/", "xmfirmwareupdater.com/firmware/"))
-        is_cur_official = any(h in cur_url for h in ("d.miui.com/", "xmfirmwareupdater.com/firmware/"))
-        if not cur_url or (is_inc_official and not is_cur_official):
-            existing["url"] = inc_url
-            changed = True
+        type_m = re.search(r"Type:\s*([^\n]+)", text)
+        rom_type_raw = type_m.group(1).strip() if type_m else "Recovery"
+        rom_type = "Fastboot" if "fastboot" in rom_type_raw.lower() else "Recovery"
 
-    return changed
-
-
-def write_static_bundle():
-    """Write data/bundle.js so index.html works seamlessly even over file:// or static preview."""
-    BUNDLE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    bundle = {}
-    for key, fname in (("devices", "devices.json"), ("apps", "apps.json"), ("news", "news.json")):
-        p = ROOT_DIR / fname
-        if p.exists():
-            try:
-                bundle[key] = json.loads(p.read_text(encoding="utf-8"))
-            except Exception:
-                bundle[key] = {}
+        low_t = rom_type_raw.lower()
+        if "beta" in low_t or "pilot" in low_t:
+            status = "Mi Pilot"
         else:
-            bundle[key] = {}
-    js = "window.__XIAOMI_HUB_DATA__ = " + json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    BUNDLE_FILE.write_text(js, encoding="utf-8")
+            status = "Stable"
+
+        size_m = re.search(r"Size:\s*([0-9.]+\s*(?:GB|MB))", text, re.I)
+        size = size_m.group(1) if size_m else ""
+
+        patch_m = PATCH_RE.search(text)
+        sec_patch = normalize_patch(patch_m.group(1)) if patch_m else ""
+
+        md5_m = re.search(r"MD5:\s*([a-f0-9]{32})", text, re.I)
+        md5 = md5_m.group(1) if md5_m else ""
+
+        dl_url = next((u for u in block["urls"] if "miui.com" in u or "xmfirmwareupdater.com" in u or "aliyuncs.com" in u), block["post_url"])
+
+        results.append({
+            "device": device,
+            "codename": codename,
+            "brand": detect_brand(device),
+            "os": os_ver,
+            "android": "17" if "4" in os_ver else "16",
+            "region": detect_region(build, dev_m.group(1) if dev_m else ""),
+            "build": build,
+            "status": status,
+            "type": rom_type,
+            "size": size,
+            "md5": md5,
+            "securityPatch": sec_patch,
+            "isSecurityPatch": bool(sec_patch),
+            "date": block["iso_date"] or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "changelog": ("Updated security patch to " + sec_patch) if sec_patch else "",
+            "url": dl_url,
+            "source": "XiaomiFirmwareUpdater",
+        })
+    return results
+
+
+def parse_latest_yml(yml_text: str) -> list:
+    """Zero-dependency parser for XiaomiFirmwareUpdater/miui-updates-tracker/data/latest.yml."""
+    entries = []
+    cur = {}
+    for raw_line in yml_text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("- "):
+            if cur:
+                entries.append(cur)
+                cur = {}
+            line = line[2:].strip()
+        if ":" in line:
+            k, v = line.split(":", 1)
+            cur[k.strip()] = v.strip().strip("\"'")
+    if cur:
+        entries.append(cur)
+
+    results = []
+    for e in entries:
+        build = e.get("version", "")
+        os_ver = detect_os(build)
+        if not os_ver:
+            continue
+        raw_name = e.get("name", "")
+        if not raw_name:
+            continue
+        device = re.sub(r"\s+(Global|EEA|Europe|India|China|Russia|Indonesia|Turkey|Taiwan|Japan)$", "", raw_name, flags=re.I).strip()
+        branch = e.get("branch", "")
+        status = "Mi Pilot" if ("beta" in branch.lower() or "pilot" in branch.lower()) else "Stable"
+        results.append({
+            "device": device,
+            "codename": e.get("codename", ""),
+            "brand": detect_brand(device),
+            "os": os_ver,
+            "android": str(e.get("android", "")) or ("17" if "4" in os_ver else "16"),
+            "region": detect_region(build, raw_name),
+            "build": build,
+            "status": status,
+            "type": e.get("method", "Recovery"),
+            "size": e.get("size", ""),
+            "md5": e.get("md5", ""),
+            "securityPatch": "",
+            "isSecurityPatch": False,
+            "date": e.get("date", "")[:10],
+            "changelog": "",
+            "url": e.get("link", ""),
+            "source": "miui-updates-tracker (GitHub)",
+        })
+    return results
+
+
+def merge_record(existing: dict, incoming: dict) -> dict:
+    """Enrich existing record with non-empty fields from incoming record."""
+    for key in ("codename", "size", "md5", "securityPatch", "changelog", "url", "date"):
+        if not existing.get(key) and incoming.get(key):
+            existing[key] = incoming[key]
+    if incoming.get("isSecurityPatch"):
+        existing["isSecurityPatch"] = True
+    # Prefer direct Xiaomi CDN link over Telegram link if available
+    if incoming.get("url") and "miui.com" in incoming["url"] and "miui.com" not in (existing.get("url") or ""):
+        existing["url"] = incoming["url"]
+    return existing
+
+
+def load_existing() -> dict:
+    if os.path.exists(OUTPUT_FILE):
+        try:
+            with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    return data
+                if isinstance(data, list):
+                    return {"lastUpdated": "", "devices": data}
+        except Exception as exc:
+            print(f"[update_tracker] Warning reading {OUTPUT_FILE}: {exc}")
+    return {"lastUpdated": "", "devices": []}
 
 
 def main():
-    force = "--force" in sys.argv
     store = load_existing()
-    existing_by_build = {}
-
+    by_key = {}
     for d in store.get("devices", []):
-        build = (d.get("build") or "").strip()
-        if not build or not ANY_BUILD_RE.search(build):
+        build = d.get("build", "")
+        if not build or not (detect_os(build) or d.get("isSecurityPatch")):
             continue
-        d["device"] = clean_device_name(d.get("device", "")) or d.get("device", "")
-        d["date"] = normalize_date(d.get("date", ""))
-        d["os"] = detect_os_tag(build)
-        d.setdefault("android", "")
-        d.setdefault("method", "Recovery")
-        d.setdefault("size", "")
-        d.setdefault("md5", "")
-        d.setdefault("codename", "")
-        existing_by_build[build] = d
+        key = f"{build}|{d.get('device', '')}|{d.get('region', '')}"
+        by_key[key] = d
 
-    initial_snapshot = json.dumps(
-        sorted(existing_by_build.values(), key=lambda x: (x.get("date", ""), x.get("build", "")), reverse=True)[:MAX_DEVICES],
-        sort_keys=True,
-        ensure_ascii=False,
-    )
+    collected = []
+    sources = [
+        ("t.me/s/miui_download", TG_MIUI_DOWNLOAD, parse_miui_download),
+        ("t.me/s/MIUIUpdatesTracker", TG_XM_TRACKER, parse_xm_tracker_tg),
+        ("latest.yml (GitHub)", LATEST_YML_URL, parse_latest_yml),
+    ]
 
-    fetched = []
-    code_to_device = {}
-
-    try:
-        yml_items, code_to_device = fetch_yml_builds()
-        print(f"Fetched {len(yml_items)} builds across all OS versions from XiaomiFirmwareUpdater catalog.")
-        fetched.extend(yml_items)
-    except Exception as e:
-        print(f"Catalog fetch failed: {e}")
-
-    try:
-        rss_items = fetch_rss_builds()
-        print(f"Fetched {len(rss_items)} recent builds from XiaomiFirmwareUpdater RSS.")
-        fetched.extend(rss_items)
-    except Exception as e:
-        print(f"RSS fetch failed: {e}")
-
-    try:
-        pilot_items = fetch_pilot_updates_rss(code_to_device)
-        print(f"Fetched {len(pilot_items)} builds from XiaomiTime Updates/Mi Pilot RSS.")
-        fetched.extend(pilot_items)
-    except Exception as e:
-        print(f"Updates RSS fetch failed: {e}")
-
-    try:
-        ota_items = check_official_xiaomi_ota_servers()
-        if ota_items:
-            print(f"Fetched {len(ota_items)} direct builds from Xiaomi OTA servers.")
-            fetched.extend(ota_items)
-    except Exception as e:
-        print(f"Direct OTA probe skipped: {e}")
+    for label, url, parser in sources:
+        try:
+            raw = fetch_text(url)
+            parsed = parser(raw)
+            print(f"[update_tracker] {label}: parsed {len(parsed)} HyperOS 3/4/4.1 entries")
+            collected.extend(parsed)
+        except Exception as exc:
+            print(f"[update_tracker] WARNING — {label} failed: {exc}")
 
     added = 0
-    updated = 0
-    for item in fetched:
-        build = item["build"]
-        prev = existing_by_build.get(build)
-        if prev is None:
-            existing_by_build[build] = item
+    for item in collected:
+        key = f"{item['build']}|{item['device']}|{item['region']}"
+        if key in by_key:
+            by_key[key] = merge_record(by_key[key], item)
+        else:
+            by_key[key] = item
             added += 1
-        elif merge_record(prev, item):
-            updated += 1
 
+    # Sort newest date first, then HyperOS 4.1 -> 4 -> 3
+    os_rank = {"HyperOS 4.1": 3, "HyperOS 4": 2, "HyperOS 3": 1}
     merged = sorted(
-        existing_by_build.values(),
-        key=lambda d: (d.get("date", ""), d.get("build", "")),
+        by_key.values(),
+        key=lambda x: (x.get("date", ""), os_rank.get(x.get("os", ""), 0), x.get("build", "")),
         reverse=True,
-    )[:MAX_DEVICES]
+    )
 
-    final_snapshot = json.dumps(merged, sort_keys=True, ensure_ascii=False)
-    changed = (final_snapshot != initial_snapshot) or (not OUTPUT_FILE.exists()) or force
+    store["lastUpdated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    store["devices"] = merged[:600]
 
-    if not changed:
-        print(f"No new OS updates detected (total tracked: {len(merged)}). Skipping write.")
-        if not BUNDLE_FILE.exists():
-            write_static_bundle()
-        return
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        json.dump(store, f, indent=2, ensure_ascii=False)
 
-    payload = {
-        "lastUpdated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "devices": merged,
-    }
+    print(f"[update_tracker] Done. Added {added} new builds. Total stored: {len(store['devices'])}.")
 
-    with OUTPUT_FILE.open("w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
-        f.write("\n")
-
-    write_static_bundle()
-
-    os_counts = {}
-    for d in merged:
-        os_counts[d["os"]] = os_counts.get(d["os"], 0) + 1
-    print(f"Sync complete. Added: {added}, Updated: {updated}, Total saved: {len(merged)}.")
-    print(f"OS breakdown: {os_counts}")
+    try:
+        from build_data_js import rebuild
+        rebuild()
+    except Exception:
+        pass
 
 
 if __name__ == "__main__":
