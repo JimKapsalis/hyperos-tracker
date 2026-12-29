@@ -17,13 +17,14 @@ def read_json(path: Path, fallback):
 
 def rebuild():
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    devices_data = read_json(ROOT_DIR / "devices.json", {"lastUpdated": now_str, "devices": []})
+    devices_data = read_json(ROOT_DIR / "devices.json", {"lastUpdated": now_str, "devices": [], "patchTracker": []})
     apps_data = read_json(ROOT_DIR / "apps.json", {"lastUpdated": now_str, "apps": []})
     news_data = read_json(ROOT_DIR / "news.json", {"lastUpdated": now_str, "articles": []})
 
     bundle = {
         "lastUpdated": devices_data.get("lastUpdated") or apps_data.get("lastUpdated") or now_str,
         "devices": devices_data.get("devices", []) if isinstance(devices_data, dict) else devices_data,
+        "patchTracker": devices_data.get("patchTracker", []) if isinstance(devices_data, dict) else [],
         "apps": apps_data.get("apps", []) if isinstance(apps_data, dict) else apps_data,
         "news": news_data.get("articles", []) if isinstance(news_data, dict) else news_data,
     }

@@ -3,8 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xiaomi Updates Hub — HyperOS 4.1, 4, 3, Security Patches &amp; App APKs</title>
-  <meta name="description" content="Live tracker for Xiaomi, Redmi, and POCO HyperOS 4.1, HyperOS 4, and HyperOS 3 builds, security patch rollouts, system app APK updates, and news." />
+  <title>HyperOS Tracker — Xiaomi, Redmi &amp; POCO Updates, Mi Pilot &amp; Security Patches</title>
+  <meta name="description" content="HyperOS Tracker: Live Xiaomi, Redmi, and POCO HyperOS 4.1, HyperOS 4, and HyperOS 3 Stable &amp; Mi Pilot builds, monthly security patch rollouts (Dec, Nov, Jan), system app APKs, and update changelogs." />
+  <meta name="keywords" content="HyperOS Tracker, Xiaomi Updates, HyperOS 4, HyperOS 4.1, HyperOS 3, Mi Pilot, Xiaomi Security Patch, Redmi Updates, POCO Updates, HyperOS APK" />
+  <link rel="canonical" href="https://jimkapsalis.github.io/hyperos-tracker/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HyperOS Tracker — Live Xiaomi, Redmi &amp; POCO OS Updates" />
+  <meta property="og:description" content="Track Stable &amp; Mi Pilot HyperOS builds, testing status, monthly security patches, system app APKs, and changelogs — installable as a web app." />
+  <meta property="og:url" content="https://jimkapsalis.github.io/hyperos-tracker/" />
+  <meta property="og:image" content="https://jimkapsalis.github.io/hyperos-tracker/icons/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "HyperOS Tracker",
+    "alternateName": "Xiaomi Updates Hub",
+    "url": "https://jimkapsalis.github.io/hyperos-tracker/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android, iOS, Windows, macOS",
+    "description": "Live HyperOS 4.1, HyperOS 4, and HyperOS 3 Stable & Mi Pilot update tracker, monthly security patches, and Xiaomi system app APKs."
+  }
+  </script>
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Xiaomi Hub" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <style>
     :root {
       --bg: #0b0f17;
@@ -107,6 +134,116 @@
       background: var(--orange);
       color: #fff;
     }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .install-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 105, 0, 0.45);
+      background: rgba(255, 105, 0, 0.14);
+      color: #ff9c59;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .install-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    .notify-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .notify-btn:hover {
+      border-color: var(--emerald);
+      color: var(--text);
+    }
+    .notify-btn.enabled {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .stage-sub {
+      font-size: 0.71rem;
+      margin-top: 4px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .st-done { color: #34d399; }
+    .st-finishing { color: #7dd3fc; }
+    .st-testing { color: #fcd34d; }
+
+    .patch-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .patch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      transition: all 0.15s ease;
+    }
+    .patch-card:hover { border-color: var(--emerald); }
+    .patch-card.active {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .patch-month { font-weight: 700; font-size: 0.92rem; color: var(--text); }
+    .patch-status { font-size: 0.73rem; color: #34d399; margin-top: 2px; font-weight: 600; }
+    .patch-status.pending { color: #fcd34d; }
+    .patch-count { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 32px;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .site-footer a {
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .site-footer a:hover { text-decoration: underline; }
 
     .sync-pill {
       display: flex;
@@ -384,6 +521,30 @@
     .news-card:hover { border-color: var(--orange); }
     .news-card h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
     .news-card p { margin: 8px 0 0; color: var(--muted); font-size: 0.87rem; }
+    .news-highlights {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .news-highlights-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+    .news-highlights ul {
+      margin: 0;
+      padding-left: 16px;
+      color: #cbd5e1;
+      font-size: 0.81rem;
+      line-height: 1.45;
+    }
+    .news-highlights li { margin-bottom: 4px; }
+    .news-highlights li:last-child { margin-bottom: 0; }
     .news-top {
       display: flex;
       justify-content: space-between;
@@ -445,8 +606,8 @@
   <header>
     <div class="container nav-bar">
       <div class="brand">
-        <div class="brand-mark">X</div>
-        <span>Xiaomi Updates Hub</span>
+        <div class="brand-mark">H</div>
+        <span>HyperOS Tracker</span>
       </div>
       <nav class="tabs" id="navTabs">
         <button class="tab active" data-view="os">OS Updates</button>
@@ -454,9 +615,13 @@
         <button class="tab" data-view="apps">App APKs</button>
         <button class="tab" data-view="news">News</button>
       </nav>
-      <div class="sync-pill">
-        <span class="pulse-dot"></span>
-        <span id="syncText">Loading...</span>
+      <div class="nav-right">
+        <button class="notify-btn" id="notifyBtn" type="button" title="Get notified when watched devices receive bug fixes or new updates">🔔 Notify Me</button>
+        <button class="install-btn" id="installAppBtn" type="button" title="Install HyperOS Tracker as an app">↓ Install App</button>
+        <div class="sync-pill">
+          <span class="pulse-dot"></span>
+          <span id="syncText">Loading...</span>
+        </div>
       </div>
     </div>
   </header>
@@ -487,6 +652,7 @@
 
     <!-- OS Updates & Security Patches share one crisp table view -->
     <section id="viewBuilds">
+      <div class="patch-strip hidden" id="patchStrip"></div>
       <div class="toolbar">
         <input class="search-box" id="buildSearch" type="search" placeholder="Search device, codename, build, patch month..." />
         <select id="osFilter">
@@ -514,9 +680,11 @@
           <option value="Japan">Japan</option>
         </select>
         <select id="statusFilter">
-          <option value="All">All Status</option>
-          <option value="Stable">Stable</option>
-          <option value="Mi Pilot">Mi Pilot</option>
+          <option value="All">All Status &amp; Testing</option>
+          <option value="Testing Finished">Stable — Testing Finished</option>
+          <option value="Finishing Testing">Stable — Finishing Testing</option>
+          <option value="Stable">All Stable</option>
+          <option value="Mi Pilot">Mi Pilot (Testing)</option>
           <option value="Internal Test">Internal Test</option>
         </select>
         <button class="btn" id="watchToggle">★ Watchlist (<span id="watchCount">0</span>)</button>
@@ -590,8 +758,31 @@
 
     <!-- News -->
     <section id="viewNews" class="hidden">
+      <div class="toolbar">
+        <input class="search-box" id="newsSearch" type="search" placeholder="Search update changelogs, new features, security patches..." />
+        <select id="newsCatFilter">
+          <option value="All">All Update News</option>
+          <option value="Changelog">What's New / Changelogs</option>
+          <option value="Security">Security Patches</option>
+          <option value="Beta">Beta / 4.1</option>
+          <option value="Rollout">Rollouts</option>
+        </select>
+      </div>
+      <div class="meta-row">
+        <span id="newsCount">Showing 0 update stories</span>
+        <span>Changelogs, new HyperOS features &amp; security patch highlights</span>
+      </div>
       <div class="news-grid" id="newsGrid"></div>
     </section>
+
+    <footer class="site-footer">
+      <span>HyperOS Tracker · Live Xiaomi, Redmi &amp; POCO OS, Mi Pilot &amp; Security Patch Tracker</span>
+      <span>
+        Bookmark &amp; Share:
+        <a href="https://jimkapsalis.github.io/hyperos-tracker/" id="shareSiteLink">jimkapsalis.github.io/hyperos-tracker</a>
+        <button class="mini-btn" type="button" id="copySiteBtn">Copy URL</button>
+      </span>
+    </footer>
   </main>
 
   <div class="toast" id="toast">Copied!</div>
@@ -627,10 +818,12 @@
     let state = {
       view: "os",
       devices: [],
+      patchTracker: [],
       apps: [],
       news: [],
       lastUpdated: "",
       watchOnly: false,
+      activePatchMonth: "All",
       visibleLimit: PAGE_SIZE,
       watchlist: safeGetWatchlist()
     };
@@ -689,27 +882,66 @@
       if (names.includes(current)) sel.value = current;
     }
 
+    function renderPatchStrip() {
+      const strip = document.getElementById("patchStrip");
+      if (!strip) return;
+      if (state.view !== "security") {
+        strip.classList.add("hidden");
+        return;
+      }
+      strip.classList.remove("hidden");
+      const summary = state.patchTracker && state.patchTracker.length
+        ? state.patchTracker
+        : ["Jan 2027", "Dec 2026", "Nov 2026", "Oct 2026", "Sep 2026"].map(m => {
+            const cnt = state.devices.filter(d => d.securityPatch === m).length;
+            return {
+              month: m,
+              count: cnt,
+              status: m === "Jan 2027" ? (cnt > 0 ? "Rolling Out" : "Expected Early Jan 2027") : (cnt > 0 ? "Rolling Out" : "Completed")
+            };
+          });
+
+      strip.innerHTML = summary.map(p => {
+        const isActive = state.activePatchMonth === p.month;
+        const isPending = p.count === 0 && p.month === "Jan 2027";
+        return `
+          <button class="patch-card ${isActive ? "active" : ""}" type="button" data-patch-month="${esc(p.month)}">
+            <div class="patch-month">🛡 ${esc(p.month)} Patch</div>
+            <div class="patch-status ${isPending ? "pending" : ""}">${esc(p.status)}</div>
+            <div class="patch-count">${p.count} ${p.count === 1 ? "build" : "builds"} tracked</div>
+          </button>`;
+      }).join("");
+    }
+
     function renderBuilds() {
+      renderPatchStrip();
       const q = document.getElementById("buildSearch").value.trim().toLowerCase();
       const osF = document.getElementById("osFilter").value;
       const brF = document.getElementById("brandFilter").value;
       const rgF = document.getElementById("regionFilter").value;
       const stF = document.getElementById("statusFilter").value;
 
-      const hasFilter = q || osF !== "All" || brF !== "All" || rgF !== "All" || stF !== "All" || state.watchOnly;
+      const hasFilter = q || osF !== "All" || brF !== "All" || rgF !== "All" || stF !== "All" || state.watchOnly || state.activePatchMonth !== "All";
       document.getElementById("resetFilters").classList.toggle("hidden", !hasFilter);
 
       const list = state.devices.filter(d => {
-        if (state.view === "security" && !(d.isSecurityPatch || d.securityPatch || d.type === "Security Patch")) {
-          return false;
+        if (state.view === "security") {
+          if (!(d.isSecurityPatch || d.securityPatch || d.type === "Security Patch")) return false;
+          if (state.activePatchMonth !== "All" && d.securityPatch !== state.activePatchMonth) return false;
         }
         if (state.watchOnly && !state.watchlist.has(d.device)) return false;
         if (osF !== "All" && d.os !== osF) return false;
-        if (brF !== "All" && d.brand !== brF) return false;
+        if (brF !== "All" && d.brand !== brF && !d.device.toUpperCase().includes(brF.toUpperCase())) return false;
         if (rgF !== "All" && d.region !== rgF) return false;
-        if (stF !== "All" && d.status !== stF) return false;
+        if (stF !== "All") {
+          if (stF === "Testing Finished" || stF === "Finishing Testing") {
+            if (d.testingStage !== stF) return false;
+          } else if (d.status !== stF) {
+            return false;
+          }
+        }
         if (q) {
-          const hay = `${d.device} ${d.codename} ${d.build} ${d.region} ${d.os} ${d.securityPatch} ${d.changelog}`.toLowerCase();
+          const hay = `${d.device} ${d.codename} ${d.build} ${d.region} ${d.os} ${d.securityPatch} ${d.testingStage || ""} ${d.changelog}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -731,6 +963,9 @@
       tbody.innerHTML = list.slice(0, state.visibleLimit).map(d => {
         const osCls = d.os === "HyperOS 4.1" ? "b-41" : (d.os === "HyperOS 4" ? "b-4" : "b-3");
         const stCls = d.status === "Stable" ? "b-stable" : "b-pilot";
+        const stage = d.testingStage || (d.status === "Stable" ? "Finishing Testing" : (d.status === "Mi Pilot" ? "Mi Pilot Testing" : "Internal Testing"));
+        const stageCls = stage === "Testing Finished" ? "st-done" : (stage === "Finishing Testing" ? "st-finishing" : "st-testing");
+        const stageIcon = stage === "Testing Finished" ? "✓" : (stage === "Finishing Testing" ? "◐" : "◷");
         const bCol = BRAND_COLOR[d.brand] || "#ff6900";
         const rCode = REGION_CODE[d.region] || "GL";
         const watched = state.watchlist.has(d.device);
@@ -757,7 +992,10 @@
             <td>
               ${d.securityPatch ? `<span class="badge b-patch">🛡 ${esc(d.securityPatch)}</span>` : `<span style="color:var(--dim);">—</span>`}
             </td>
-            <td><span class="badge ${stCls}">${esc(d.status || "Stable")}</span></td>
+            <td>
+              <span class="badge ${stCls}">${esc(d.status || "Stable")}</span>
+              <div class="stage-sub ${stageCls}">${stageIcon} ${esc(stage)}</div>
+            </td>
             <td style="color:var(--muted);white-space:nowrap;">${esc(d.date)}</td>
             <td style="white-space:nowrap;">
               ${d.url ? `<a class="mini-btn dl" href="${esc(d.url)}" target="_blank" rel="noopener">Open</a>` : ""}
@@ -809,12 +1047,32 @@
     }
 
     function renderNews() {
+      const q = (document.getElementById("newsSearch")?.value || "").trim().toLowerCase();
+      const catF = document.getElementById("newsCatFilter")?.value || "All";
+      const list = state.news.filter(n => {
+        if (catF !== "All" && n.category !== catF) return false;
+        if (q) {
+          const hay = `${n.title} ${n.summary} ${(n.highlights || []).join(" ")} ${n.source} ${n.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const cntEl = document.getElementById("newsCount");
+      if (cntEl) cntEl.textContent = `Showing ${list.length} of ${state.news.length} update stories`;
+
       const grid = document.getElementById("newsGrid");
-      if (!state.news.length) {
-        grid.innerHTML = `<div class="empty-state">No news loaded yet.</div>`;
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No matching update news found.</div>`;
         return;
       }
-      grid.innerHTML = state.news.map(n => `
+      grid.innerHTML = list.map(n => {
+        const hl = Array.isArray(n.highlights) && n.highlights.length
+          ? `<div class="news-highlights">
+              <div class="news-highlights-title">What's in this update</div>
+              <ul>${n.highlights.map(item => `<li>${esc(item)}</li>`).join("")}</ul>
+            </div>`
+          : "";
+        return `
         <article class="news-card">
           <div>
             <div class="news-top">
@@ -823,9 +1081,11 @@
             </div>
             <h3>${esc(n.title)}</h3>
             <p>${esc(n.summary)}</p>
+            ${hl}
           </div>
-          <a class="news-link" href="${esc(n.url)}" target="_blank" rel="noopener">Read full story →</a>
-        </article>`).join("");
+          <a class="news-link" href="${esc(n.url)}" target="_blank" rel="noopener">Read full changelog &amp; details →</a>
+        </article>`;
+      }).join("");
     }
 
     function switchView(v) {
@@ -842,6 +1102,7 @@
     function applyBundle(bundle) {
       if (!bundle) return;
       if (Array.isArray(bundle.devices) && bundle.devices.length) state.devices = bundle.devices;
+      if (Array.isArray(bundle.patchTracker) && bundle.patchTracker.length) state.patchTracker = bundle.patchTracker;
       if (Array.isArray(bundle.apps) && bundle.apps.length) state.apps = bundle.apps;
       if (Array.isArray(bundle.news) && bundle.news.length) state.news = bundle.news;
       if (bundle.lastUpdated) state.lastUpdated = bundle.lastUpdated;
@@ -858,6 +1119,17 @@
       if (copyBtn) { copyBuild(copyBtn.dataset.copy); return; }
       const watchBtn = e.target.closest("[data-watch]");
       if (watchBtn) { toggleWatch(watchBtn.dataset.watch); return; }
+      const patchBtn = e.target.closest("[data-patch-month]");
+      if (patchBtn) {
+        const m = patchBtn.dataset.patchMonth;
+        state.activePatchMonth = state.activePatchMonth === m ? "All" : m;
+        state.visibleLimit = PAGE_SIZE;
+        renderBuilds();
+        return;
+      }
+    });
+    document.getElementById("copySiteBtn")?.addEventListener("click", () => {
+      copyBuild("https://jimkapsalis.github.io/hyperos-tracker/");
     });
     document.getElementById("navTabs").addEventListener("click", e => {
       if (e.target.dataset.view) {
@@ -887,6 +1159,7 @@
       document.getElementById("regionFilter").value = "All";
       document.getElementById("statusFilter").value = "All";
       state.watchOnly = false;
+      state.activePatchMonth = "All";
       state.visibleLimit = PAGE_SIZE;
       document.getElementById("watchToggle").classList.remove("active");
       renderBuilds();
@@ -895,6 +1168,148 @@
       document.getElementById(id).addEventListener("input", renderApps);
       document.getElementById(id).addEventListener("change", renderApps);
     });
+    ["newsSearch", "newsCatFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderNews);
+      document.getElementById(id).addEventListener("change", renderNews);
+    });
+
+    // Opt-in Update & Bug-Fix Notifications
+    const notifyBtn = document.getElementById("notifyBtn");
+    function getNotifyEnabled() {
+      try { return localStorage.getItem("xm_notify_enabled") === "1"; } catch (_) { return false; }
+    }
+    function setNotifyEnabled(on) {
+      try { localStorage.setItem("xm_notify_enabled", on ? "1" : "0"); } catch (_) {}
+      if (notifyBtn) {
+        notifyBtn.classList.toggle("enabled", on);
+        notifyBtn.textContent = on ? "🔔 Alerts On" : "🔔 Notify Me";
+      }
+    }
+    function snapshotSeenBuilds(list) {
+      try {
+        const map = {};
+        list.slice(0, 400).forEach(d => {
+          if (d.build) map[d.build] = `${d.status || ""}|${d.securityPatch || ""}`;
+        });
+        localStorage.setItem("xm_seen_builds_v2", JSON.stringify(map));
+      } catch (_) {}
+    }
+    async function dispatchUpdateAlert(title, body) {
+      showToast(title + ": " + body);
+      if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+      try {
+        const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+        if (reg && reg.showNotification) {
+          reg.showNotification(title, {
+            body,
+            icon: "./icons/icon-192.png",
+            badge: "./icons/icon-192.png",
+            tag: "hyperos-update-alert"
+          });
+        } else {
+          new Notification(title, { body, icon: "./icons/icon-192.png" });
+        }
+      } catch (_) {}
+    }
+    function checkAndNotifyNewBuilds(freshDevices) {
+      if (!Array.isArray(freshDevices) || !freshDevices.length) return;
+      let prev = null;
+      try {
+        const raw = localStorage.getItem("xm_seen_builds_v2");
+        if (raw) prev = JSON.parse(raw);
+      } catch (_) {}
+      if (!prev) {
+        snapshotSeenBuilds(freshDevices);
+        return;
+      }
+      const newlyFound = freshDevices.filter(d => {
+        if (!d.build) return false;
+        const sig = `${d.status || ""}|${d.securityPatch || ""}`;
+        const isNewOrUpgraded = !prev[d.build] || prev[d.build] !== sig;
+        if (!isNewOrUpgraded) return false;
+        return state.watchlist.size ? state.watchlist.has(d.device) : true;
+      });
+      snapshotSeenBuilds(freshDevices);
+      if (newlyFound.length && getNotifyEnabled()) {
+        const top = newlyFound[0];
+        const detail = top.securityPatch
+          ? `${top.device} (${top.region}) — ${top.build} + ${top.securityPatch} patch`
+          : `${top.device} (${top.region}) — ${top.build} (${top.status})`;
+        const extra = newlyFound.length > 1 ? ` (+${newlyFound.length - 1} more)` : "";
+        dispatchUpdateAlert("New HyperOS Update / Fix", detail + extra);
+      }
+    }
+
+    setNotifyEnabled(getNotifyEnabled() && typeof Notification !== "undefined" && Notification.permission === "granted");
+    if (notifyBtn) {
+      notifyBtn.addEventListener("click", async () => {
+        if (getNotifyEnabled()) {
+          setNotifyEnabled(false);
+          showToast("Update notifications paused");
+          return;
+        }
+        if (typeof Notification === "undefined") {
+          showToast("Browser notifications aren't supported here — install the PWA in Chrome/Edge.");
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        if (perm === "granted") {
+          setNotifyEnabled(true);
+          snapshotSeenBuilds(state.devices);
+          const scopeText = state.watchlist.size
+            ? `Watching ${state.watchlist.size} starred device(s) for updates & bug fixes.`
+            : "Alerts enabled for new HyperOS updates & security patches. Star (☆) your phone to filter!";
+          dispatchUpdateAlert("HyperOS Tracker Alerts Active", scopeText);
+        } else {
+          setNotifyEnabled(false);
+          showToast("Notification permission blocked in browser settings");
+        }
+      });
+    }
+
+    // PWA Install Prompt & Service Worker registration
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("installAppBtn");
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone && installBtn) installBtn.classList.add("hidden");
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) installBtn.classList.remove("hidden");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      if (installBtn) installBtn.classList.add("hidden");
+      showToast("Xiaomi Updates Hub installed!");
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          if (choice && choice.outcome === "accepted") {
+            installBtn.classList.add("hidden");
+          }
+          return;
+        }
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        showToast(
+          isIOS
+            ? "On iOS: Tap Share (↑) → Add to Home Screen"
+            : "Open browser menu (⋮) → Install app / Add to Home Screen"
+        );
+      });
+    }
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
     async function fetchJsonWithTimeout(url, timeoutMs = 6000) {
       const ctrl = new AbortController();
@@ -919,6 +1334,7 @@
       const fresh = {};
       if (dVal) {
         fresh.devices = Array.isArray(dVal) ? dVal : dVal.devices;
+        fresh.patchTracker = Array.isArray(dVal.patchTracker) ? dVal.patchTracker : undefined;
         fresh.lastUpdated = dVal.lastUpdated || fresh.lastUpdated;
       }
       if (aVal) {
@@ -942,18 +1358,25 @@
     }
 
     // 2. Refresh live JSON with hard 6s timeout (falls back to GitHub Pages if local Preview blocks files)
-    (async () => {
+    async function syncLiveNow() {
       const isHttp = location.protocol === "http:" || location.protocol === "https:";
       let fresh = isHttp ? await loadFreshFrom("") : {};
       if (!fresh.devices && !state.devices.length) {
         fresh = await loadFreshFrom(REMOTE_FALLBACK_BASE);
       }
       if (fresh.devices || fresh.apps || fresh.news) {
+        if (fresh.devices) checkAndNotifyNewBuilds(fresh.devices);
         applyBundle(fresh);
       } else if (!state.lastUpdated) {
         document.getElementById("syncText").textContent = "Live data ready";
       }
-    })();
+    }
+    syncLiveNow();
+    // Auto-poll every 15 minutes while open so opt-in alerts fire when new bug fixes / updates drop
+    setInterval(syncLiveNow, 15 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncLiveNow();
+    });
   </script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 """
-Fetches Xiaomi, Redmi, POCO, HyperOS & Security Patch news from public RSS feeds.
+Fetches Xiaomi, Redmi, POCO HyperOS software update news, changelogs,
+security patch details, and "What's new" feature highlights from public RSS feeds.
 Zero third-party dependencies.
 """
 import email.utils
@@ -17,25 +18,69 @@ OUTPUT_FILE = ROOT_DIR / "news.json"
 
 FEEDS = [
     ("XiaomiTime", "https://xiaomitime.com/category/updates/feed/"),
+    ("XiaomiUI", "https://xiaomiui.net/category/hyperos/feed/"),
     ("XiaomiTime", "https://xiaomitime.com/feed/"),
     ("XiaomiUI", "https://xiaomiui.net/feed/"),
     ("GSMArena", "https://www.gsmarena.com/rss-news-reviews.php3"),
     ("Gizmochina", "https://www.gizmochina.com/feed/"),
 ]
-KEYWORDS = ("hyperos", "xiaomi", "redmi", "poco", "security patch", "android 17", "android 16")
+
+ECOSYSTEM_KEYWORDS = ("hyperos", "xiaomi", "redmi", "poco", "miui")
+UPDATE_KEYWORDS = (
+    "hyperos",
+    "update",
+    "rollout",
+    "changelog",
+    "security patch",
+    "security update",
+    "beta",
+    "mi pilot",
+    "android 17",
+    "android 16",
+    "os4",
+    "os3",
+    "eol",
+    "eos",
+    "bug",
+    "fix",
+    "feature",
+    "firmware",
+    "ota",
+    "system app",
+    "launcher",
+    "updater",
+)
+EXCLUDED_KEYWORDS = (
+    "harmonyos",
+    "one ui",
+    "coloros",
+    "oxygenos",
+    "refrigerator",
+    "body composition scale",
+    "wireless mic",
+    "power bank",
+    "smart speaker",
+    "vacuum",
+    "air fryer",
+    "washing machine",
+    "could reach 1000 usd",
+    "runs macos",
+)
+
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
 
-def clean_text(raw: str, max_len: int = 190) -> str:
-    text = re.sub(r"<[^>]+>", " ", raw or "")
+def clean_text(raw: str, max_len: int = 210) -> str:
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw or "", flags=re.I | re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
     text = re.sub(r"\bThe post\b.*?\bappeared first on\b.*$", "", text, flags=re.I)
     text = re.sub(r"\s+", " ", text).strip()
     if len(text) > max_len:
-        text = text[:max_len].rsplit(" ", 1)[0] + "..."
+        text = text[:max_len].rsplit(" ", 1)[0].rstrip(" ,;:-") + "..."
     return text
 
 
@@ -63,32 +108,71 @@ def parse_xml_lenient(xml_bytes: bytes) -> ET.Element:
     return ET.fromstring(text.encode("utf-8"))
 
 
+def is_update_article(title: str, desc: str) -> bool:
+    hay = f"{title} {desc}".lower()
+    if any(ex in hay for ex in EXCLUDED_KEYWORDS):
+        return False
+    has_brand = any(k in hay for k in ECOSYSTEM_KEYWORDS)
+    has_update = any(k in hay for k in UPDATE_KEYWORDS)
+    return has_brand and has_update
+
+
 def categorize(title: str, desc: str) -> str:
     t = f"{title} {desc}".lower()
-    if "security patch" in t or "security update" in t:
+    if "changelog" in t or "what's new" in t or "new features" in t or "soft light glass" in t:
+        return "Changelog"
+    if "security patch" in t or "security update" in t or "rce" in t or "cve" in t:
         return "Security"
-    if "beta" in t or "4.1" in t or "pilot" in t:
+    if "beta" in t or "4.1" in t or "pilot" in t or "testing" in t:
         return "Beta"
-    if "rollout" in t or "update" in t or "stable" in t:
+    if "rollout" in t or "update" in t or "stable" in t or "eol" in t or "eos" in t:
         return "Rollout"
-    return "News"
+    return "Update"
 
 
-def load_existing() -> dict:
-    if OUTPUT_FILE.exists():
-        try:
-            data = json.loads(OUTPUT_FILE.read_text(encoding="utf-8"))
-            if isinstance(data, dict):
-                return data
-        except Exception:
-            pass
-    return {"lastUpdated": "", "articles": []}
+def extract_highlights(content_html: str, desc_html: str) -> list:
+    """Extract 2–3 concise 'What this update brings' bullet points from article HTML."""
+    highlights = []
+    seen = set()
+
+    # 1. Prefer substantive <li> changelog / feature items
+    for raw_li in re.findall(r"<li[^>]*>(.*?)</li>", content_html or "", flags=re.I | re.S):
+        txt = clean_text(raw_li, 175)
+        if len(txt) < 35:
+            continue
+        # Skip plain device name lists or boilerplate navigation items
+        if txt.count(" ") < 5:
+            continue
+        if re.match(r"^(?:Table of Contents|Related|Read also|Source|Image|Credit)", txt, re.I):
+            continue
+        key = txt.lower()[:45]
+        if key not in seen:
+            seen.add(key)
+            highlights.append(txt)
+        if len(highlights) >= 3:
+            return highlights
+
+    # 2. Fallback to informative <h2> / <h3> section headings describing what's included
+    for raw_h in re.findall(r"<h[23][^>]*>(.*?)</h[23]>", content_html or "", flags=re.I | re.S):
+        txt = clean_text(raw_h, 130)
+        if len(txt) < 18 or len(txt) > 120:
+            continue
+        if re.search(r"(?i)table of contents|full list|30 second|conclusion|faq|comments|leave a reply", txt):
+            continue
+        txt = re.sub(r"^\d+\.\s*", "", txt)
+        key = txt.lower()[:40]
+        if key not in seen:
+            seen.add(key)
+            highlights.append(txt)
+        if len(highlights) >= 3:
+            return highlights
+
+    return highlights
 
 
 def main():
-    store = load_existing()
-    by_url = {a.get("url"): a for a in store.get("articles", []) if a.get("url")}
-    added = 0
+    by_url = {}
+    seen_titles = set()
 
     for source, url in FEEDS:
         try:
@@ -97,38 +181,52 @@ def main():
                 root = parse_xml_lenient(resp.read())
 
             for item in root.findall(".//item"):
-                title = clean_text(item.findtext("title") or "", 140)
+                title = clean_text(item.findtext("title") or "", 145)
                 link = (item.findtext("link") or "").strip()
-                desc = clean_text(item.findtext("description") or "", 190)
+                desc_raw = item.findtext("description") or ""
+                content_raw = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
+                desc = clean_text(desc_raw, 210)
                 pub = normalize_date(item.findtext("pubDate") or "")
-                hay = f"{title} {desc}".lower()
-                if not any(k in hay for k in KEYWORDS):
+
+                if not title or not link:
                     continue
-                if not link or link in by_url:
+                if pub < "2026-01-01":
                     continue
+                if not is_update_article(title, desc):
+                    continue
+
+                norm_title = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+                if link in by_url or norm_title in seen_titles:
+                    continue
+
+                highlights = extract_highlights(content_raw, desc_raw)
+                seen_titles.add(norm_title)
                 by_url[link] = {
                     "title": title,
                     "summary": desc,
+                    "highlights": highlights,
                     "source": source,
                     "publishedDate": pub,
                     "url": link,
                     "category": categorize(title, desc),
                 }
-                added += 1
         except Exception as exc:
             print(f"[update_news] WARNING — skipping {source}: {exc}")
 
     sorted_articles = sorted(
         by_url.values(),
-        key=lambda a: a.get("publishedDate", ""),
+        key=lambda a: (a.get("publishedDate", ""), 1 if a.get("highlights") else 0),
         reverse=True,
     )
 
-    store["lastUpdated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    store["articles"] = sorted_articles[:24]
+    payload = {
+        "lastUpdated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "articles": sorted_articles[:20],
+    }
 
-    OUTPUT_FILE.write_text(json.dumps(store, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"[update_news] Done. Added {added} new articles. Total stored: {len(store['articles'])}.")
+    OUTPUT_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    with_hl = sum(1 for a in payload["articles"] if a.get("highlights"))
+    print(f"[update_news] Done. Saved {len(payload['articles'])} update-focused articles ({with_hl} with What's New highlights).")
 
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
