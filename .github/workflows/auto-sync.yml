@@ -2,8 +2,8 @@ name: Xiaomi Server Auto-Sync
 
 on:
   schedule:
-    # Checks Xiaomi feeds every 10 minutes, 24/7
-    - cron: '*/10 * * * *'
+    # Off-peak 30-min cadence (avoids :00/:30 GitHub queue drops); frontend also live-syncs every 10 min directly
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 
 permissions:

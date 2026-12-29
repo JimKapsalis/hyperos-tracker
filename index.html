@@ -1086,10 +1086,10 @@
       <div class="nav-right">
         <button class="notify-btn" id="notifyBtn" type="button" title="Get notified when watched devices receive bug fixes or new updates">🔔 Notify Me</button>
         <button class="install-btn" id="installAppBtn" type="button" title="Install HyperOS Tracker as an app">↓ Install App</button>
-        <div class="sync-pill">
+        <button class="sync-pill" id="syncPillBtn" type="button" title="Click to sync live builds now" style="cursor:pointer;">
           <span class="pulse-dot"></span>
           <span id="syncText">Loading...</span>
-        </div>
+        </button>
       </div>
     </div>
   </header>
@@ -1172,7 +1172,7 @@
       <div class="meta-row">
         <span id="resultsCount">Showing 0 updates</span>
         <span class="mobile-sync-inline"><span class="pulse-dot"></span><span id="mobileSyncText">Synced</span></span>
-        <span class="meta-desktop-note">Auto-refreshes every 10 min via GitHub Actions</span>
+        <span class="meta-desktop-note">Live direct-sync every 10 min + automatic GitHub Actions updates</span>
       </div>
 
       <div class="table-wrap">
@@ -1300,6 +1300,166 @@
 
     const PAGE_SIZE = 100;
     const REMOTE_FALLBACK_BASE = "https://jimkapsalis.github.io/hyperos-tracker/";
+    const LIVE_UPSTREAM_YML = "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml";
+    const LIVE_REGION_MAP = {
+      MI: "Global", EU: "EEA", IN: "India", CN: "China",
+      RU: "Russia", ID: "Indonesia", TR: "Turkey", TW: "Taiwan", JP: "Japan"
+    };
+    const LIVE_BUILD_RE = /^(OS[34]\.\d+\.\d+\.\d+\.[A-Z]{3}([A-Z]{2})XM)$/;
+
+    function formatUtcNow() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`;
+    }
+
+    function cleanLiveDeviceName(raw) {
+      let name = String(raw || "").replace(/HyperOS/gi, "").trim();
+      const rx = /\s*(?:\((?:Global|EEA|Europe|India|Turkey|China|Russia|Indonesia|Taiwan|Japan|EEA Global|India Global|Russia Global|Turkey Global|Indonesia Global|Taiwan Global|Japan Global)\)|\b(?:EEA Global|India Global|Russia Global|Turkey Global|Indonesia Global|Taiwan Global|Japan Global|Global|EEA|Europe|India|Turkey|China|Russia|Indonesia|Taiwan|Japan))\s*$/i;
+      for (let i = 0; i < 2; i++) {
+        const c = name.replace(rx, "").trim();
+        if (c && c !== name) name = c;
+      }
+      return name.replace(/\bREDMI\b/g, "Redmi").replace(/^MIX Flip\b/, "Xiaomi MIX Flip").trim();
+    }
+
+    function parseLiveYmlToDevices(ymlText) {
+      const entries = [];
+      let cur = {};
+      for (const rawLine of ymlText.split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith("#")) continue;
+        let part = line;
+        if (part.startsWith("- ")) {
+          if (cur.version) entries.push(cur);
+          cur = {};
+          part = part.slice(2).trim();
+        }
+        const idx = part.indexOf(":");
+        if (idx > 0) {
+          const k = part.slice(0, idx).trim();
+          const v = part.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
+          cur[k] = v;
+        }
+      }
+      if (cur.version) entries.push(cur);
+
+      const byBuild = new Map();
+      const methods = new Map();
+      for (const e of entries) {
+        const build = (e.version || "").trim();
+        const m = LIVE_BUILD_RE.exec(build);
+        if (!m) continue;
+        const device = cleanLiveDeviceName(e.name);
+        if (!device) continue;
+        const os = (build.startsWith("OS4.1.") || build.startsWith("OS4.0.100.")) ? "HyperOS 4.1" : (build.startsWith("OS4.") ? "HyperOS 4" : "HyperOS 3");
+        const region = LIVE_REGION_MAP[m[2]] || "Global";
+        const upper = device.toUpperCase();
+        const brand = upper.startsWith("POCO") ? "POCO" : (upper.startsWith("REDMI") ? "Redmi" : "Xiaomi");
+        const method = e.method || "Recovery";
+        if (!methods.has(build)) methods.set(build, new Set());
+        methods.get(build).add(method);
+
+        const rec = {
+          device,
+          codename: e.codename || "",
+          brand,
+          os,
+          android: String(e.android || (os.startsWith("HyperOS 4") ? "17" : "16")),
+          region,
+          build,
+          type: method,
+          size: e.size || "",
+          md5: e.md5 || "",
+          securityPatch: "",
+          isSecurityPatch: false,
+          date: (e.date || "").slice(0, 10),
+          changelog: "",
+          url: e.link || "",
+          source: "Live XiaomiFirmwareUpdater"
+        };
+        const prev = byBuild.get(build);
+        if (!prev || rec.date > prev.date || (rec.date === prev.date && method === "Recovery" && prev.type !== "Recovery")) {
+          byBuild.set(build, rec);
+        }
+      }
+
+      const out = [];
+      for (const [build, rec] of byBuild.entries()) {
+        const mset = methods.get(build);
+        const hasFb = mset && mset.has("Fastboot");
+        if (mset && mset.size === 2) rec.type = "Recovery + Fastboot";
+        rec.hasFastboot = Boolean(hasFb);
+        if (build.startsWith("OS4.0.100.")) {
+          rec.status = "Internal Test";
+          rec.testingStage = "Internal Testing";
+        } else if (/^OS[34]\.0\.0\.[1-9]/.test(build)) {
+          rec.status = "Mi Pilot";
+          rec.testingStage = "Finishing Testing";
+        } else if (hasFb) {
+          rec.status = "Stable Public";
+          rec.testingStage = "Testing Finished";
+        } else {
+          rec.status = "Mi Pilot";
+          rec.testingStage = "Finishing Testing";
+        }
+        out.push(rec);
+      }
+      return out;
+    }
+
+    function mergeLiveUpstreamDevices(existing, liveList) {
+      const byBuild = new Map();
+      for (const d of existing) {
+        if (d.build) byBuild.set(d.build, { ...d });
+      }
+      let added = 0;
+      for (const inc of liveList) {
+        const prev = byBuild.get(inc.build);
+        if (!prev) {
+          byBuild.set(inc.build, inc);
+          added++;
+        } else {
+          if (inc.date > (prev.date || "")) prev.date = inc.date;
+          if (inc.hasFastboot && !prev.hasFastboot) {
+            prev.hasFastboot = true;
+            prev.type = prev.type === "Recovery" ? "Recovery + Fastboot" : inc.type;
+            if (prev.status === "Mi Pilot") {
+              prev.status = "Stable Public";
+              prev.testingStage = "Testing Finished";
+            }
+          }
+          if (!prev.size && inc.size) prev.size = inc.size;
+          if (!prev.codename && inc.codename) prev.codename = inc.codename;
+          if (!prev.url && inc.url) prev.url = inc.url;
+        }
+      }
+      const osRank = { "HyperOS 4.1": 3, "HyperOS 4": 2, "HyperOS 3": 1 };
+      const merged = [...byBuild.values()].sort((a, b) => {
+        const dt = (b.date || "").localeCompare(a.date || "");
+        if (dt !== 0) return dt;
+        const os = (osRank[b.os] || 0) - (osRank[a.os] || 0);
+        if (os !== 0) return os;
+        return (b.build || "").localeCompare(a.build || "");
+      });
+      return { devices: merged.slice(0, 950), added };
+    }
+
+    async function fetchLiveUpstreamYml(timeoutMs = 10000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(LIVE_UPSTREAM_YML + "?t=" + Math.floor(Date.now() / 60000), {
+          cache: "no-store",
+          signal: ctrl.signal
+        });
+        if (res.ok) return await res.text();
+      } catch (_) {
+      } finally {
+        clearTimeout(timer);
+      }
+      return null;
+    }
 
     function safeGetWatchlist() {
       try {
@@ -2112,25 +2272,52 @@
       renderNews();
     }
 
-    // 2. Refresh live JSON with hard 6s timeout (falls back to GitHub Pages if local Preview blocks files)
-    async function syncLiveNow() {
-      const isHttp = location.protocol === "http:" || location.protocol === "https:";
-      let fresh = isHttp ? await loadFreshFrom("") : {};
-      if (!fresh.devices && !state.devices.length) {
-        fresh = await loadFreshFrom(REMOTE_FALLBACK_BASE);
-      }
-      if (fresh.devices || fresh.apps || fresh.news) {
-        if (fresh.devices) checkAndNotifyNewBuilds(fresh.devices);
-        applyBundle(fresh);
-      } else if (!state.lastUpdated) {
-        document.getElementById("syncText").textContent = "Live data ready";
+    // 2. Refresh live JSON + direct XiaomiFirmwareUpdater feed every 10 minutes (zero dependency on GitHub cron!)
+    let syncInFlight = false;
+    async function syncLiveNow(manual = false) {
+      if (syncInFlight) return;
+      syncInFlight = true;
+      if (manual) document.getElementById("syncText").textContent = "Checking live...";
+      try {
+        const isHttp = location.protocol === "http:" || location.protocol === "https:";
+        let fresh = isHttp ? await loadFreshFrom("") : {};
+        if (!fresh.devices && !state.devices.length) {
+          fresh = await loadFreshFrom(REMOTE_FALLBACK_BASE);
+        }
+
+        // Also pull directly from XiaomiFirmwareUpdater latest.yml over CORS for instant live updates
+        const ymlText = await fetchLiveUpstreamYml();
+        if (ymlText) {
+          const liveBuilds = parseLiveYmlToDevices(ymlText);
+          if (liveBuilds.length) {
+            const baseList = (fresh.devices && fresh.devices.length) ? fresh.devices : state.devices;
+            const { devices: merged, added } = mergeLiveUpstreamDevices(baseList, liveBuilds);
+            fresh.devices = merged;
+            fresh.lastUpdated = formatUtcNow();
+            if (manual) {
+              showToast(added ? `Synced live: ${added} new build(s) found!` : "Checked live Xiaomi feeds — already up to date");
+            }
+          }
+        } else if (manual) {
+          showToast("Synced from tracker JSON");
+        }
+
+        if (fresh.devices || fresh.apps || fresh.news) {
+          if (fresh.devices) checkAndNotifyNewBuilds(fresh.devices);
+          applyBundle(fresh);
+        } else if (!state.lastUpdated) {
+          document.getElementById("syncText").textContent = "Live data ready";
+        }
+      } finally {
+        syncInFlight = false;
       }
     }
-    syncLiveNow();
+    document.getElementById("syncPillBtn")?.addEventListener("click", () => syncLiveNow(true));
+    syncLiveNow(false);
     // Auto-refresh live data every 10 minutes + on tab focus so new builds appear automatically
-    setInterval(syncLiveNow, 10 * 60 * 1000);
+    setInterval(() => syncLiveNow(false), 10 * 60 * 1000);
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") syncLiveNow();
+      if (document.visibilityState === "visible") syncLiveNow(false);
     });
   </script>
 </body>
