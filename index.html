@@ -1136,6 +1136,7 @@
         <div class="filter-drawer" id="filterDrawer">
           <select id="osFilter">
             <option value="All">All OS</option>
+            <option value="HyperOS 4.1">HyperOS 4.1</option>
             <option value="HyperOS 4">HyperOS 4</option>
             <option value="HyperOS 3">HyperOS 3</option>
           </select>
@@ -1349,10 +1350,25 @@
       }
     }
 
+    function watchKey(d) {
+      return `${d.device}|${d.region || "Global"}`;
+    }
+
+    function isWatchedBuild(d) {
+      return state.watchlist.has(watchKey(d)) || state.watchlist.has(d.device);
+    }
+
     function toggleWatch(key) {
+      const devOnly = key.includes("|") ? key.split("|")[0] : key;
+      const label = key.includes("|") ? `${key.split("|")[0]} (${key.split("|")[1]})` : key;
       let added = false;
       if (state.watchlist.has(key)) {
         state.watchlist.delete(key);
+        // Clean up any legacy bare-name duplicate too
+        if (key.includes("|") && state.watchlist.has(devOnly)) state.watchlist.delete(devOnly);
+      } else if (key.includes("|") && state.watchlist.has(devOnly)) {
+        // Migrate legacy bare-name favorite to exact device|region toggle-off
+        state.watchlist.delete(devOnly);
       } else {
         state.watchlist.add(key);
         added = true;
@@ -1360,7 +1376,19 @@
       safeSaveWatchlist(state.watchlist);
       document.getElementById("watchCount").textContent = state.watchlist.size;
       renderBuilds();
-      showToast(added ? `Added ${key} to Watchlist` : `Removed ${key} from Watchlist`);
+      showToast(added ? `Added ${label} to Watchlist` : `Removed ${label} from Watchlist`);
+    }
+
+    function pickBestBuild(matches) {
+      const osRank = { "HyperOS 4.1": 3, "HyperOS 4": 2, "HyperOS 3": 1 };
+      const stRank = { "Stable Public": 3, "Mi Pilot": 2, "Internal Test": 1 };
+      return [...matches].sort((a, b) => {
+        const osDiff = (osRank[b.os] || 0) - (osRank[a.os] || 0);
+        if (osDiff !== 0) return osDiff;
+        const dtDiff = (b.date || "").localeCompare(a.date || "");
+        if (dtDiff !== 0) return dtDiff;
+        return (stRank[b.status] || 0) - (stRank[a.status] || 0);
+      })[0];
     }
 
     function renderWatchlistPanel() {
@@ -1374,38 +1402,43 @@
         return;
       }
 
-      // Show latest tracked build per favorited device automatically
-      const latestPerFav = [];
-      const seen = new Set();
-      for (const d of state.devices) {
-        if (state.watchlist.has(d.device) && !seen.has(d.device)) {
-          seen.add(d.device);
-          latestPerFav.push(d);
-        }
-      }
-      // Include favorited devices even if temporarily filtered out
-      for (const name of state.watchlist) {
-        if (!seen.has(name)) {
-          latestPerFav.push({ device: name, os: "HyperOS", region: "Global", build: "Tracking...", status: "Mi Pilot", testingStage: "Finishing Testing", date: "" });
+      const items = [];
+      for (const rawKey of state.watchlist) {
+        if (rawKey.includes("|")) {
+          const [dev, reg] = rawKey.split("|");
+          const matches = state.devices.filter(d => d.device === dev && d.region === reg);
+          const best = matches.length
+            ? pickBestBuild(matches)
+            : { device: dev, os: "HyperOS", region: reg, build: "Tracking...", status: "Mi Pilot", testingStage: "Finishing Testing", date: "" };
+          items.push({ key: rawKey, rec: best });
+        } else {
+          // Legacy bare-device favorite: prefer Stable Public on highest OS so it matches what user expects
+          const matches = state.devices.filter(d => d.device === rawKey);
+          const stableMatches = matches.filter(d => d.status === "Stable Public");
+          const best = stableMatches.length
+            ? pickBestBuild(stableMatches)
+            : (matches.length ? pickBestBuild(matches) : { device: rawKey, os: "HyperOS", region: "Global", build: "Tracking...", status: "Mi Pilot", testingStage: "Finishing Testing", date: "" });
+          items.push({ key: rawKey, rec: best });
         }
       }
 
-      if (cntEl) cntEl.textContent = latestPerFav.length;
+      if (cntEl) cntEl.textContent = items.length;
       panel.classList.remove("hidden");
-      grid.innerHTML = latestPerFav.map(d => {
-        const isPub = (d.status || "").includes("Stable");
+      grid.innerHTML = items.map(({ key, rec: d }) => {
+        const statusText = d.status === "Stable" ? "Stable Public" : (d.status || "Mi Pilot");
+        const isPub = statusText === "Stable Public";
         const stCls = isPub ? "b-stable" : "b-pilot";
         const rCode = REGION_CODE[d.region] || "GL";
         return `
           <div class="fav-item">
             <div class="fav-item-top">
               <span>${esc(d.device)}</span>
-              <button class="mini-btn starred" type="button" style="margin:0;" title="Remove favorite" data-watch="${esc(d.device)}">★</button>
+              <button class="mini-btn starred" type="button" style="margin:0;" title="Remove favorite" data-watch="${esc(key)}">★</button>
             </div>
             <div class="fav-item-meta">
               <span class="badge ${d.os === "HyperOS 4.1" ? "b-41" : (d.os === "HyperOS 4" ? "b-4" : "b-3")}">${esc(d.os)}</span>
-              <span class="badge b-region">${rCode}</span>
-              <span class="badge ${stCls}">${esc(d.status)}</span>
+              <span class="badge b-region">${rCode} · ${esc(d.region)}</span>
+              <span class="badge ${stCls}">${esc(statusText)}</span>
               ${d.securityPatch ? `<span class="badge b-patch">🛡 ${esc(d.securityPatch)}</span>` : ""}
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
@@ -1417,16 +1450,18 @@
     }
 
     function syncOsFilterOptions() {
-      const hasH41 = state.devices.some(d => d.os === "HyperOS 4.1");
       const sel = document.getElementById("osFilter");
       const cur = sel.value;
-      const opts = hasH41
-        ? [["All", "All OS"], ["HyperOS 4.1", "HyperOS 4.1 (EU/Global)"], ["HyperOS 4", "HyperOS 4"], ["HyperOS 3", "HyperOS 3"]]
-        : [["All", "All OS"], ["HyperOS 4", "HyperOS 4"], ["HyperOS 3", "HyperOS 3"]];
+      const opts = [
+        ["All", "All OS"],
+        ["HyperOS 4.1", "HyperOS 4.1"],
+        ["HyperOS 4", "HyperOS 4"],
+        ["HyperOS 3", "HyperOS 3"],
+      ];
       sel.innerHTML = opts.map(([v, lbl]) => `<option value="${v}">${lbl}</option>`).join("");
       if (opts.some(([v]) => v === cur)) sel.value = cur;
       const h4Lbl = document.getElementById("statH4Label");
-      if (h4Lbl) h4Lbl.textContent = hasH41 ? "HyperOS 4 / 4.1" : "HyperOS 4";
+      if (h4Lbl) h4Lbl.textContent = "HyperOS 4 / 4.1";
     }
 
     function updateStats() {
@@ -1503,16 +1538,8 @@
           if (!(d.isSecurityPatch || d.securityPatch || d.type === "Security Patch")) return false;
           if (state.activePatchMonth !== "All" && d.securityPatch !== state.activePatchMonth) return false;
         }
-        if (state.watchOnly && !state.watchlist.has(d.device)) return false;
-        if (osF !== "All") {
-          if (osF === "HyperOS 4.1") {
-            if (d.os !== "HyperOS 4.1") return false;
-          } else if (osF === "HyperOS 4") {
-            if (!(d.os || "").startsWith("HyperOS 4")) return false;
-          } else if (d.os !== osF) {
-            return false;
-          }
-        }
+        if (state.watchOnly && !isWatchedBuild(d)) return false;
+        if (osF !== "All" && d.os !== osF) return false;
         if (brF !== "All" && d.brand !== brF && !d.device.toUpperCase().includes(brF.toUpperCase())) return false;
         if (rgF !== "All" && d.region !== rgF) return false;
         if (stF !== "All") {
@@ -1562,7 +1589,8 @@
         const stageIcon = stage === "Testing Finished" ? "✓" : (stage === "Finishing Testing" ? "◐" : "◷");
         const bCol = BRAND_COLOR[d.brand] || "#ff6900";
         const rCode = REGION_CODE[d.region] || "GL";
-        const watched = state.watchlist.has(d.device);
+        const wKey = watchKey(d);
+        const watched = isWatchedBuild(d);
         const canCopy = d.build && d.build !== "Security Patch";
         const clHtml = d.changelog
           ? `<details class="cl-box"><summary>Changelog</summary><div class="cl-body">${esc(d.changelog)}</div></details>`
@@ -1597,7 +1625,7 @@
             <td style="color:var(--muted);white-space:nowrap;">${esc(d.date)}</td>
             <td style="white-space:nowrap;">
               ${d.url ? `<a class="mini-btn dl" href="${esc(d.url)}" target="_blank" rel="noopener">Open</a>` : ""}
-              <button class="mini-btn ${watched ? "starred" : ""}" type="button" title="${watched ? "In Watchlist (click to remove)" : "Add to Favorite Watchlist"}" data-watch="${esc(d.device)}">${watched ? "★ Saved" : "☆ Favorite"}</button>
+              <button class="mini-btn ${watched ? "starred" : ""}" type="button" title="${watched ? "In Watchlist (click to remove)" : "Add to Favorite Watchlist"}" data-watch="${esc(wKey)}">${watched ? "★ Saved" : "☆ Favorite"}</button>
             </td>
           </tr>`;
       }).join("");
@@ -1613,7 +1641,8 @@
           const stageIcon = stage === "Testing Finished" ? "✓" : (stage === "Finishing Testing" ? "◐" : "◷");
           const bCol = BRAND_COLOR[d.brand] || "#ff6900";
           const rCode = REGION_CODE[d.region] || "GL";
-          const watched = state.watchlist.has(d.device);
+          const wKey = watchKey(d);
+          const watched = isWatchedBuild(d);
           const clHtml = d.changelog
             ? `<details class="cl-box"><summary>Changelog</summary><div class="cl-body">${esc(d.changelog)}</div></details>`
             : "";
@@ -1628,7 +1657,7 @@
                     ${d.codename ? `<div class="m-codename">${esc(d.codename)}${d.android ? " · Android " + esc(d.android) : ""}</div>` : ""}
                   </div>
                 </div>
-                <button class="mini-btn ${watched ? "starred" : ""}" type="button" style="margin:0;" title="${watched ? "In Watchlist" : "Add to Favorites"}" data-watch="${esc(d.device)}">${watched ? "★ Saved" : "☆ Fav"}</button>
+                <button class="mini-btn ${watched ? "starred" : ""}" type="button" style="margin:0;" title="${watched ? "In Watchlist" : "Add to Favorites"}" data-watch="${esc(wKey)}">${watched ? "★ Saved" : "☆ Fav"}</button>
               </div>
               <div class="m-pills">
                 <span class="badge ${osCls}">${esc(osLabel)}</span>
@@ -1926,7 +1955,7 @@
         const sig = `${d.status || ""}|${d.securityPatch || ""}`;
         const isNewOrUpgraded = !prev[d.build] || prev[d.build] !== sig;
         if (!isNewOrUpgraded) return false;
-        return state.watchlist.size ? state.watchlist.has(d.device) : true;
+        return state.watchlist.size ? isWatchedBuild(d) : true;
       });
       snapshotSeenBuilds(freshDevices);
       if (newlyFound.length && getNotifyEnabled()) {

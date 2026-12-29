@@ -73,9 +73,9 @@ REGION_SUFFIX_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Strict consumer HyperOS 3 / 4 / 4.1 build pattern (excludes .EP.STDEE enterprise builds)
-BUILD_RE = re.compile(r"\b(OS[34]\.\d+\.\d+\.\d+\.[A-Z]{3}[A-Z]{2}[A-Z0-9]{2}(?:\.PRE)?)\b")
-CODE_RE = re.compile(r"OS[34]\.\d+\.\d+\.\d+\.([A-Z]{3})([A-Z]{2})[A-Z0-9]{2}")
+# Strict official retail HyperOS 3 / 4 / 4.1 build pattern (excludes enterprise .EP.STDEE and carrier LMCR/MXTC builds)
+BUILD_RE = re.compile(r"\b(OS[34]\.\d+\.\d+\.\d+\.[A-Z]{3}[A-Z]{2}XM(?:\.PRE)?)\b")
+CODE_RE = re.compile(r"OS[34]\.\d+\.\d+\.\d+\.([A-Z]{3})([A-Z]{2})XM")
 PATCH_RE = re.compile(
     r"security\s+(?:patch|update)\s+(?:level\s+)?(?:to|updated to|for)?\s*"
     r"((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
@@ -154,10 +154,7 @@ def normalize_patch(raw: str) -> str:
 
 
 def detect_os(build: str, region: str = "") -> str:
-    # Auto-promote to HyperOS 4.1 as soon as OS4.1.* lands OR OS4.0.100.* appears on EEA/Global
-    if build.startswith("OS4.1."):
-        return "HyperOS 4.1"
-    if build.startswith("OS4.0.100.") and region in ("EEA", "Global"):
+    if build.startswith("OS4.1.") or build.startswith("OS4.0.100."):
         return "HyperOS 4.1"
     if build.startswith("OS4."):
         return "HyperOS 4"
