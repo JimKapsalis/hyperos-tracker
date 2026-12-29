@@ -1,6 +1,61 @@
 {
-  "lastUpdated": "2026-12-29 13:38 UTC",
+  "lastUpdated": "2026-12-29 13:43 UTC",
   "apps": [
+    {
+      "appName": "Smart App Assistant",
+      "version": "6.4-global",
+      "fileName": "Smart app assistant_6.4-global.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "7 MB",
+      "date": "2026-12-29",
+      "url": "https://t.me/MiuiSystemUpdater/9910",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "POCO Launcher",
+      "version": "RELEASE-8.01.03.1383-261207-12101349-R",
+      "fileName": "POCO Launcher_RELEASE-8.01.03.1383-261207-12101349-R.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "60.8 MB",
+      "date": "2026-12-29",
+      "url": "https://t.me/MiuiSystemUpdater/9911",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "Gallery",
+      "version": "5.4.4.7-1214-global",
+      "fileName": "Gallery_5.4.4.7-1214-global.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "111.7 MB",
+      "date": "2026-12-29",
+      "url": "https://t.me/MiuiSystemUpdater/9912",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "Screenshot",
+      "version": "1_6_3_60_12151552",
+      "fileName": "Screenshot_RELEASE_1_6_3_60_12151552.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "21.2 MB",
+      "date": "2026-12-28",
+      "url": "https://t.me/MiuiSystemUpdater/9905",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "Interconnectivity",
+      "version": "18.2.5.0.2612081744-global",
+      "fileName": "Interconnectivity_18.2.5.0.2612081744-global.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "74.4 MB",
+      "date": "2026-12-28",
+      "url": "https://t.me/MiuiSystemUpdater/9909",
+      "source": "@MiuiSystemUpdater"
+    },
     {
       "appName": "Xiaomi Security",
       "version": "25.0",
@@ -57,6 +112,72 @@
       "source": "APKMirror"
     },
     {
+      "appName": "Xiaomi Account",
+      "version": "26.10.10.06",
+      "fileName": "Xiaomi Account_RG-26.10.10.06.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "28.8 MB",
+      "date": "2026-12-26",
+      "url": "https://t.me/MiuiSystemUpdater/9903",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "File Manager",
+      "version": "1-260320",
+      "fileName": "File Manager_V1-260320.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "25.3 MB",
+      "date": "2026-12-25",
+      "url": "https://t.me/MiuiSystemUpdater/9902",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "Downloads",
+      "version": "26.11.01.101",
+      "fileName": "Downloads_26.11.01.101.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "15.8 MB",
+      "date": "2026-12-25",
+      "url": "https://t.me/MiuiSystemUpdater/9901",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "GetApps",
+      "version": "602-17.6.0.2",
+      "fileName": "GetApps_602-17.6.0.2_.apk",
+      "osTarget": "HyperOS",
+      "branch": "Global",
+      "size": "63.4 MB",
+      "date": "2026-12-24",
+      "url": "https://t.me/MiuiSystemUpdater/9899",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "POCO Launcher",
+      "version": "RELEASE-8.01.03.346-261102-12111725-R",
+      "fileName": "POCO Launcher_RELEASE-8.01.03.346-261102-12111725-R.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "58.7 MB",
+      "date": "2026-12-23",
+      "url": "https://t.me/MiuiSystemUpdater/9897",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "App Vault",
+      "version": "13.78.0",
+      "fileName": "App vault_13.78.0.apk",
+      "osTarget": "HyperOS",
+      "branch": "Global",
+      "size": "55.4 MB",
+      "date": "2026-12-23",
+      "url": "https://t.me/MiuiSystemUpdater/9895",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
       "appName": "Xiaomi Notes",
       "version": "3.4.4.1",
       "fileName": "",
@@ -110,6 +231,50 @@
       "date": "2026-12-22",
       "url": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-17-5-0-release/",
       "source": "APKMirror"
+    },
+    {
+      "appName": "Notifications",
+      "version": "4.2.3.84.0",
+      "fileName": "Notification_4.2.3.84.0.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "11.9 MB",
+      "date": "2026-12-21",
+      "url": "https://t.me/MiuiSystemUpdater/9888",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "Joyose",
+      "version": "2.5.49",
+      "fileName": "Joyose_2.5.49.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "2.3 MB",
+      "date": "2026-12-21",
+      "url": "https://t.me/MiuiSystemUpdater/9892",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "App Vault",
+      "version": "13.77.0",
+      "fileName": "App vault_13.77.0.apk",
+      "osTarget": "HyperOS",
+      "branch": "Global",
+      "size": "50.4 MB",
+      "date": "2026-12-21",
+      "url": "https://t.me/MiuiSystemUpdater/9890",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "App Finder",
+      "version": "1.34.1",
+      "fileName": "App finder_1.34.1.apk",
+      "osTarget": "HyperOS",
+      "branch": "Global",
+      "size": "52.5 MB",
+      "date": "2026-12-21",
+      "url": "https://t.me/MiuiSystemUpdater/9891",
+      "source": "@MiuiSystemUpdater"
     },
     {
       "appName": "MiWallpaper",
@@ -1484,149 +1649,6 @@
       "size": "",
       "date": "2025-12-16",
       "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-5-39-40-11718-11261901-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "POCO Launcher 2.0 - Customize,",
-      "version": "RELEASE-6.01.02.1864-11221203",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2025-12-10",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-02-1864-11221203-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "POCO Launcher 2.0 - Customize,",
-      "version": "RELEASE-6.01.02.1772-11071516",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2025-11-19",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-02-1772-11071516-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "POCO Launcher 2.0 - Customize,",
-      "version": "RELEASE-6.01.02.1727-11050957",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2025-11-17",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-02-1727-11050957-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi App vault",
-      "version": "12.4.1",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2020-07-15",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-12-4-1-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi App vault",
-      "version": "12.4.0",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2020-07-15",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-12-4-0-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi App vault",
-      "version": "2.14.28",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2020-05-04",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-28-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi App vault",
-      "version": "2.14.27",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2020-01-29",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-27-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi App vault",
-      "version": "2.14.25",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2019-11-23",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-25-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi App vault",
-      "version": "2.14.24",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2019-11-03",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-24-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi App vault",
-      "version": "2.14.23",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2019-10-30",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-23-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi App vault",
-      "version": "2.14.21",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2019-10-24",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-21-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi App vault",
-      "version": "2.14.19",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2019-09-27",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-19-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi App vault",
-      "version": "2.14.18",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2019-09-20",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-18-release/",
       "source": "APKMirror"
     }
   ]
