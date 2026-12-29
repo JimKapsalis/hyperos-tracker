@@ -10,6 +10,7 @@ security patch builds from live official-mirror sources (zero guessed/placeholde
 Only keeps HyperOS 3, HyperOS 4, and HyperOS 4.1 consumer builds. Zero third-party dependencies.
 """
 import calendar
+import concurrent.futures
 import email.utils
 import html
 import json
@@ -152,8 +153,11 @@ def normalize_patch(raw: str) -> str:
     return raw.strip()
 
 
-def detect_os(build: str) -> str:
-    if build.startswith("OS4.0.100.") or build.startswith("OS4.1."):
+def detect_os(build: str, region: str = "") -> str:
+    # Auto-promote to HyperOS 4.1 as soon as OS4.1.* lands OR OS4.0.100.* appears on EEA/Global
+    if build.startswith("OS4.1."):
+        return "HyperOS 4.1"
+    if build.startswith("OS4.0.100.") and region in ("EEA", "Global"):
         return "HyperOS 4.1"
     if build.startswith("OS4."):
         return "HyperOS 4"
@@ -560,6 +564,7 @@ def apply_canonical_model(record: dict, canon_region: dict, canon_code: dict) ->
                 record["codename"] = canon_cn
     record["device"] = clean_device_name(record.get("device", ""))
     record["brand"] = detect_brand(record["device"])
+    record["os"] = detect_os(build, record.get("region", "")) or record.get("os", "HyperOS 4")
 
     if "OS4.0.100." in build or ".PRE" in build.upper():
         record["status"] = "Internal Test"
@@ -639,8 +644,58 @@ def build_patch_tracker(devices: list, now_utc: datetime) -> list:
     return summary
 
 
+def fetch_official_changelog(record: dict) -> tuple:
+    """Fetch official Xiaomi changelog text from xmfirmwareupdater.com firmware page."""
+    build = record.get("build", "")
+    codename = (record.get("codename") or "").strip()
+    if not build or not codename:
+        return build, "", ""
+    base_cn = codename.split("_")[0]
+    branch_slug = "beta" if record.get("status") == "Mi Pilot" else "stable"
+    url = f"https://xmfirmwareupdater.com/hyperos/{base_cn}/{branch_slug}/{build}/"
+    try:
+        page = fetch_text(url, timeout=10)
+        m = re.search(r"Changelog</h3>\s*<p[^>]*>(.*?)</p>", page, re.S | re.I)
+        if not m:
+            return build, "", ""
+        raw_cl = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+        # Normalize blank lines cleanly and cap at a clean line boundary
+        lines = [ln.strip() for ln in raw_cl.splitlines() if ln.strip()]
+        kept = []
+        total_len = 0
+        for ln in lines:
+            if total_len + len(ln) > 950 and kept:
+                break
+            kept.append(ln)
+            total_len += len(ln) + 1
+        clean_cl = "\n".join(kept)
+        patch_m = PATCH_RE.search(clean_cl)
+        patch = normalize_patch(patch_m.group(1)) if patch_m else ""
+        return build, clean_cl, patch
+    except Exception:
+        return build, "", ""
+
+
+def load_cached_changelogs() -> dict:
+    if not OUTPUT_FILE.exists():
+        return {}
+    try:
+        data = json.loads(OUTPUT_FILE.read_text(encoding="utf-8"))
+        out = {}
+        for d in data.get("devices", []):
+            b = d.get("build", "")
+            cl = (d.get("changelog") or "").strip()
+            # Only cache substantive official changelogs (multi-line or starting with '[')
+            if b and cl and ("[" in cl or len(cl) > 45):
+                out[b] = cl
+        return out
+    except Exception:
+        return {}
+
+
 def main():
     now_utc = datetime.now(timezone.utc)
+    cached_changelogs = load_cached_changelogs()
     canon_region = {}
     canon_code = {}
     by_build = {}
@@ -719,11 +774,33 @@ def main():
             print(f"[update_tracker] Info — {label} skipped: {exc}")
 
     os_rank = {"HyperOS 4.1": 3, "HyperOS 4": 2, "HyperOS 3": 1}
+    for rec in by_build.values():
+        rec["os"] = detect_os(rec["build"], rec.get("region", "")) or rec["os"]
+        if rec["build"] in cached_changelogs and not ("[" in (rec.get("changelog") or "")):
+            rec["changelog"] = cached_changelogs[rec["build"]]
+
     merged = sorted(
         by_build.values(),
         key=lambda x: (x.get("date", ""), os_rank.get(x.get("os", ""), 0), x.get("build", "")),
         reverse=True,
     )
+
+    # Fetch real official Xiaomi changelogs for the top 60 newest builds that don't have one yet
+    to_enrich = [
+        d for d in merged[:60]
+        if d.get("codename") and not ("[" in (d.get("changelog") or ""))
+    ]
+    if to_enrich:
+        fetched_cl = 0
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            for build, cl_text, cl_patch in pool.map(fetch_official_changelog, to_enrich):
+                if cl_text and build in by_build:
+                    by_build[build]["changelog"] = cl_text
+                    fetched_cl += 1
+                    if cl_patch and not by_build[build].get("securityPatch"):
+                        by_build[build]["securityPatch"] = cl_patch
+                        by_build[build]["isSecurityPatch"] = True
+        print(f"[update_tracker] Enriched {fetched_cl}/{len(to_enrich)} newest builds with official Xiaomi changelogs.")
 
     # Keep all verified builds (up to 1000 so no current/previous month security patches get truncated!)
     final_devices = merged[:1000]
