@@ -1171,7 +1171,7 @@
       <div class="meta-row">
         <span id="resultsCount">Showing 0 updates</span>
         <span class="mobile-sync-inline"><span class="pulse-dot"></span><span id="mobileSyncText">Synced</span></span>
-        <span class="meta-desktop-note">Auto-syncs every hour via GitHub Actions</span>
+        <span class="meta-desktop-note">Auto-refreshes every 10 min via GitHub Actions</span>
       </div>
 
       <div class="table-wrap">
@@ -2098,8 +2098,8 @@
       }
     }
     syncLiveNow();
-    // Auto-poll every 15 minutes while open so opt-in alerts fire when new bug fixes / updates drop
-    setInterval(syncLiveNow, 15 * 60 * 1000);
+    // Auto-refresh live data every 10 minutes + on tab focus so new builds appear automatically
+    setInterval(syncLiveNow, 10 * 60 * 1000);
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") syncLiveNow();
     });

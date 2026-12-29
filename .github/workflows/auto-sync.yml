@@ -2,8 +2,8 @@ name: Xiaomi Server Auto-Sync
 
 on:
   schedule:
-    # Runs reliably every hour at :17 past the hour (off the :00 GitHub queue spike)
-    - cron: '17 * * * *'
+    # Checks every 10 minutes, 24/7, and publishes automatically when any new build arrives
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,12 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Snapshot existing data before sync
+        run: |
+          cp devices.json /tmp/prev_devices.json || true
+          cp apps.json /tmp/prev_apps.json || true
+          cp news.json /tmp/prev_news.json || true
+
       - name: Sync OS builds, security patches, APKs & news
         run: |
           python scripts/update_tracker.py
@@ -34,15 +40,35 @@ jobs:
           python scripts/update_news.py
           python scripts/build_data_js.py
 
-      - name: Commit and push updated data
+      - name: Commit and push instantly when new builds, patches, APKs or news arrive
         run: |
+          if python - <<'PY'
+          import json, pathlib, sys
+          def load_core(path, keys):
+              p = pathlib.Path(path)
+              if not p.exists():
+                  return None
+              d = json.loads(p.read_text(encoding="utf-8"))
+              return {k: d.get(k) for k in keys}
+          changed = False
+          checks = [
+              ("/tmp/prev_devices.json", "devices.json", ("devices", "patchTracker")),
+              ("/tmp/prev_apps.json", "apps.json", ("apps",)),
+              ("/tmp/prev_news.json", "news.json", ("articles",)),
+          ]
+          for old_p, new_p, keys in checks:
+              if load_core(old_p, keys) != load_core(new_p, keys):
+                  print(f"Real update detected in {new_p}!")
+                  changed = True
+          sys.exit(1 if changed else 0)
+          PY
+          then
+            echo "No new builds, patches, APKs, or news yet — skipping empty commit."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add devices.json apps.json news.json data.js
-          if git diff --staged --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-          git commit -m "chore: auto-sync Xiaomi builds, security patches, APKs & news"
+          git commit -m "chore: auto-sync new Xiaomi builds, patches, APKs & news"
           git pull --rebase origin main || true
           git push origin main
