@@ -201,15 +201,21 @@ def extract_build_code(build: str) -> tuple:
     return m.group(1), REGION_MAP.get(m.group(2), "Global")
 
 
-def compute_testing_stage(build: str, status: str, has_fastboot: bool = False) -> str:
-    st = (status or "Stable").lower()
+def classify_release(build: str, raw_status: str, has_fastboot: bool = False) -> tuple:
+    """
+    Return (status, testingStage):
+      - Internal / OS4.0.100.* / .PRE -> ("Internal Test", "Internal Testing")
+      - Finished full release (Recovery + Fastboot / Fastboot) -> ("Stable Public", "Testing Finished")
+      - Staged / Recovery-only / Mi Pilot -> ("Mi Pilot", "Finishing Testing")
+    """
+    st = (raw_status or "").lower()
     if "internal" in st or ".pre" in (build or "").lower() or "OS4.0.100." in (build or ""):
-        return "Internal Testing"
+        return "Internal Test", "Internal Testing"
     if "pilot" in st or "beta" in st or re.match(r"^OS[34]\.0\.0\.[1-9]", build or ""):
-        return "Mi Pilot Testing"
+        return "Mi Pilot", "Finishing Testing"
     if has_fastboot:
-        return "Testing Finished"
-    return "Finishing Testing"
+        return "Stable Public", "Testing Finished"
+    return "Mi Pilot", "Finishing Testing"
 
 
 def month_shift(year: int, month: int, delta: int) -> tuple:
@@ -301,7 +307,7 @@ def parse_latest_yml(yml_text: str) -> tuple:
         if len(mset) == 2:
             rec["type"] = "Recovery + Fastboot"
         rec["hasFastboot"] = has_fb
-        rec["testingStage"] = compute_testing_stage(build, rec["status"], has_fb)
+        rec["status"], rec["testingStage"] = classify_release(build, rec["status"], has_fb)
 
     return list(by_build.values()), canon_region, canon_code
 
@@ -566,14 +572,9 @@ def apply_canonical_model(record: dict, canon_region: dict, canon_code: dict) ->
     record["brand"] = detect_brand(record["device"])
     record["os"] = detect_os(build, record.get("region", "")) or record.get("os", "HyperOS 4")
 
-    if "OS4.0.100." in build or ".PRE" in build.upper():
-        record["status"] = "Internal Test"
-    elif re.match(r"^OS[34]\.0\.0\.[1-9]", build):
-        record["status"] = "Mi Pilot"
-
     has_fb = bool(record.get("hasFastboot")) or ("fastboot" in (record.get("type") or "").lower())
     record["hasFastboot"] = has_fb
-    record["testingStage"] = compute_testing_stage(build, record.get("status", "Stable"), has_fb)
+    record["status"], record["testingStage"] = classify_release(build, record.get("status", ""), has_fb)
     return record
 
 
@@ -599,9 +600,9 @@ def merge_record(existing: dict, incoming: dict) -> dict:
     cur_url = existing.get("url", "")
     if inc_url and (not cur_url or ("d.miui.com" in inc_url and "d.miui.com" not in cur_url)):
         existing["url"] = inc_url
-    existing["testingStage"] = compute_testing_stage(
+    existing["status"], existing["testingStage"] = classify_release(
         existing.get("build", ""),
-        existing.get("status", "Stable"),
+        existing.get("status", ""),
         bool(existing.get("hasFastboot")),
     )
     return existing

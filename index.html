@@ -767,6 +767,59 @@
       max-width: 420px;
     }
 
+    .fav-panel {
+      background: var(--surface);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .fav-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .fav-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .fav-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+    }
+    .fav-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .fav-item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .fav-item-meta .badge { padding: 2px 6px; font-size: 0.7rem; }
+
     .mobile-sync-inline {
       display: none;
       align-items: center;
@@ -846,6 +899,59 @@
       white-space: pre-line;
       max-width: 420px;
     }
+
+    .fav-panel {
+      background: var(--surface);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .fav-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .fav-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .fav-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+    }
+    .fav-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .fav-item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .fav-item-meta .badge { padding: 2px 6px; font-size: 0.7rem; }
 
     .mobile-sync-inline { display: inline-flex; }
       .tabs {
@@ -943,6 +1049,9 @@
       }
       .meta-desktop-note { display: none; }
 
+      .fav-panel { padding: 10px; margin-bottom: 10px; border-radius: 10px; }
+      .fav-grid { grid-template-columns: 1fr; gap: 7px; }
+
       /* Swap wide 820px table for stacked mobile cards */
       .table-wrap { display: none; }
       .mobile-cards { display: flex; }
@@ -1012,6 +1121,13 @@
     <!-- OS Updates & Security Patches share one crisp table view (desktop) + stacked cards (mobile) -->
     <section id="viewBuilds">
       <div class="patch-strip hidden" id="patchStrip"></div>
+      <div class="fav-panel hidden" id="favPanel">
+        <div class="fav-head">
+          <div class="fav-title">★ Your Watchlist (<span id="favPanelCount">0</span>)</div>
+          <button class="mini-btn" type="button" id="viewAllWatchBtn">Filter table</button>
+        </div>
+        <div class="fav-grid" id="favGrid"></div>
+      </div>
       <div class="toolbar">
         <div class="toolbar-top">
           <input class="search-box" id="buildSearch" type="search" placeholder="Search device, codename, build..." />
@@ -1042,11 +1158,9 @@
             <option value="Japan">Japan</option>
           </select>
           <select id="statusFilter">
-            <option value="All">All Status &amp; Testing</option>
-            <option value="Testing Finished">Stable — Testing Finished</option>
-            <option value="Finishing Testing">Stable — Finishing Testing</option>
-            <option value="Stable">All Stable</option>
-            <option value="Mi Pilot">Mi Pilot (Testing)</option>
+            <option value="All">All Status</option>
+            <option value="Stable Public">Stable Public (Testing Finished)</option>
+            <option value="Mi Pilot">Mi Pilot (Finishing Testing)</option>
             <option value="Internal Test">Internal Test</option>
           </select>
           <button class="btn" id="watchToggle" type="button">★ Watchlist (<span id="watchCount">0</span>)</button>
@@ -1236,11 +1350,70 @@
     }
 
     function toggleWatch(key) {
-      if (state.watchlist.has(key)) state.watchlist.delete(key);
-      else state.watchlist.add(key);
+      let added = false;
+      if (state.watchlist.has(key)) {
+        state.watchlist.delete(key);
+      } else {
+        state.watchlist.add(key);
+        added = true;
+      }
       safeSaveWatchlist(state.watchlist);
       document.getElementById("watchCount").textContent = state.watchlist.size;
       renderBuilds();
+      showToast(added ? `Added ${key} to Watchlist` : `Removed ${key} from Watchlist`);
+    }
+
+    function renderWatchlistPanel() {
+      const panel = document.getElementById("favPanel");
+      const grid = document.getElementById("favGrid");
+      const cntEl = document.getElementById("favPanelCount");
+      if (!panel || !grid) return;
+
+      if (state.view !== "os" || !state.watchlist.size) {
+        panel.classList.add("hidden");
+        return;
+      }
+
+      // Show latest tracked build per favorited device automatically
+      const latestPerFav = [];
+      const seen = new Set();
+      for (const d of state.devices) {
+        if (state.watchlist.has(d.device) && !seen.has(d.device)) {
+          seen.add(d.device);
+          latestPerFav.push(d);
+        }
+      }
+      // Include favorited devices even if temporarily filtered out
+      for (const name of state.watchlist) {
+        if (!seen.has(name)) {
+          latestPerFav.push({ device: name, os: "HyperOS", region: "Global", build: "Tracking...", status: "Mi Pilot", testingStage: "Finishing Testing", date: "" });
+        }
+      }
+
+      if (cntEl) cntEl.textContent = latestPerFav.length;
+      panel.classList.remove("hidden");
+      grid.innerHTML = latestPerFav.map(d => {
+        const isPub = (d.status || "").includes("Stable");
+        const stCls = isPub ? "b-stable" : "b-pilot";
+        const rCode = REGION_CODE[d.region] || "GL";
+        return `
+          <div class="fav-item">
+            <div class="fav-item-top">
+              <span>${esc(d.device)}</span>
+              <button class="mini-btn starred" type="button" style="margin:0;" title="Remove favorite" data-watch="${esc(d.device)}">★</button>
+            </div>
+            <div class="fav-item-meta">
+              <span class="badge ${d.os === "HyperOS 4.1" ? "b-41" : (d.os === "HyperOS 4" ? "b-4" : "b-3")}">${esc(d.os)}</span>
+              <span class="badge b-region">${rCode}</span>
+              <span class="badge ${stCls}">${esc(d.status)}</span>
+              ${d.securityPatch ? `<span class="badge b-patch">🛡 ${esc(d.securityPatch)}</span>` : ""}
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <code class="build" style="font-size:0.74rem;">${esc(d.build)}</code>
+              ${d.url ? `<a class="mini-btn dl" href="${esc(d.url)}" target="_blank" rel="noopener">Open</a>` : ""}
+            </div>
+          </div>`;
+      }).join("");
     }
 
     function syncOsFilterOptions() {
@@ -1315,6 +1488,7 @@
 
     function renderBuilds() {
       renderPatchStrip();
+      renderWatchlistPanel();
       const q = document.getElementById("buildSearch").value.trim().toLowerCase();
       const osF = document.getElementById("osFilter").value;
       const brF = document.getElementById("brandFilter").value;
@@ -1342,8 +1516,8 @@
         if (brF !== "All" && d.brand !== brF && !d.device.toUpperCase().includes(brF.toUpperCase())) return false;
         if (rgF !== "All" && d.region !== rgF) return false;
         if (stF !== "All") {
-          if (stF === "Testing Finished" || stF === "Finishing Testing") {
-            if (d.testingStage !== stF) return false;
+          if (stF === "Stable Public") {
+            if (d.status !== "Stable Public" && d.status !== "Stable") return false;
           } else if (d.status !== stF) {
             return false;
           }
@@ -1381,8 +1555,9 @@
       tbody.innerHTML = slice.map(d => {
         const osLabel = d.os || "HyperOS";
         const osCls = osLabel === "HyperOS 4.1" ? "b-41" : (osLabel === "HyperOS 4" ? "b-4" : "b-3");
-        const stCls = d.status === "Stable" ? "b-stable" : "b-pilot";
-        const stage = d.testingStage || (d.status === "Stable" ? "Finishing Testing" : (d.status === "Mi Pilot" ? "Mi Pilot Testing" : "Internal Testing"));
+        const statusText = d.status === "Stable" ? "Stable Public" : (d.status || "Mi Pilot");
+        const stCls = statusText === "Stable Public" ? "b-stable" : "b-pilot";
+        const stage = d.testingStage || (statusText === "Stable Public" ? "Testing Finished" : (statusText === "Mi Pilot" ? "Finishing Testing" : "Internal Testing"));
         const stageCls = stage === "Testing Finished" ? "st-done" : (stage === "Finishing Testing" ? "st-finishing" : "st-testing");
         const stageIcon = stage === "Testing Finished" ? "✓" : (stage === "Finishing Testing" ? "◐" : "◷");
         const bCol = BRAND_COLOR[d.brand] || "#ff6900";
@@ -1416,13 +1591,13 @@
               ${d.securityPatch ? `<span class="badge b-patch">🛡 ${esc(d.securityPatch)}</span>` : `<span style="color:var(--dim);">—</span>`}
             </td>
             <td>
-              <span class="badge ${stCls}">${esc(d.status || "Stable")}</span>
+              <span class="badge ${stCls}">${esc(statusText)}</span>
               <div class="stage-sub ${stageCls}">${stageIcon} ${esc(stage)}</div>
             </td>
             <td style="color:var(--muted);white-space:nowrap;">${esc(d.date)}</td>
             <td style="white-space:nowrap;">
               ${d.url ? `<a class="mini-btn dl" href="${esc(d.url)}" target="_blank" rel="noopener">Open</a>` : ""}
-              <button class="mini-btn ${watched ? "starred" : ""}" type="button" title="Watchlist" data-watch="${esc(d.device)}">${watched ? "★" : "☆"}</button>
+              <button class="mini-btn ${watched ? "starred" : ""}" type="button" title="${watched ? "In Watchlist (click to remove)" : "Add to Favorite Watchlist"}" data-watch="${esc(d.device)}">${watched ? "★ Saved" : "☆ Favorite"}</button>
             </td>
           </tr>`;
       }).join("");
@@ -1431,8 +1606,9 @@
         cardsEl.innerHTML = slice.map(d => {
           const osLabel = d.os || "HyperOS";
           const osCls = osLabel === "HyperOS 4.1" ? "b-41" : (osLabel === "HyperOS 4" ? "b-4" : "b-3");
-          const stCls = d.status === "Stable" ? "b-stable" : "b-pilot";
-          const stage = d.testingStage || (d.status === "Stable" ? "Finishing Testing" : "Mi Pilot Testing");
+          const statusText = d.status === "Stable" ? "Stable Public" : (d.status || "Mi Pilot");
+          const stCls = statusText === "Stable Public" ? "b-stable" : "b-pilot";
+          const stage = d.testingStage || (statusText === "Stable Public" ? "Testing Finished" : (statusText === "Mi Pilot" ? "Finishing Testing" : "Internal Testing"));
           const stageCls = stage === "Testing Finished" ? "st-done" : (stage === "Finishing Testing" ? "st-finishing" : "st-testing");
           const stageIcon = stage === "Testing Finished" ? "✓" : (stage === "Finishing Testing" ? "◐" : "◷");
           const bCol = BRAND_COLOR[d.brand] || "#ff6900";
@@ -1452,12 +1628,12 @@
                     ${d.codename ? `<div class="m-codename">${esc(d.codename)}${d.android ? " · Android " + esc(d.android) : ""}</div>` : ""}
                   </div>
                 </div>
-                <button class="mini-btn ${watched ? "starred" : ""}" type="button" style="margin:0;" title="Watchlist" data-watch="${esc(d.device)}">${watched ? "★" : "☆"}</button>
+                <button class="mini-btn ${watched ? "starred" : ""}" type="button" style="margin:0;" title="${watched ? "In Watchlist" : "Add to Favorites"}" data-watch="${esc(d.device)}">${watched ? "★ Saved" : "☆ Fav"}</button>
               </div>
               <div class="m-pills">
                 <span class="badge ${osCls}">${esc(osLabel)}</span>
                 <span class="badge b-region">${rCode} · ${esc(d.region)}</span>
-                <span class="badge ${stCls}">${esc(d.status || "Stable")}</span>
+                <span class="badge ${stCls}">${esc(statusText)}</span>
                 ${d.securityPatch ? `<span class="badge b-patch">🛡 ${esc(d.securityPatch)}</span>` : ""}
               </div>
               <div class="m-build-row">
@@ -1651,6 +1827,14 @@
       state.watchOnly = !state.watchOnly;
       state.visibleLimit = PAGE_SIZE;
       e.currentTarget.classList.toggle("active", state.watchOnly);
+      renderBuilds();
+    });
+    document.getElementById("viewAllWatchBtn")?.addEventListener("click", () => {
+      state.watchOnly = !state.watchOnly;
+      state.visibleLimit = PAGE_SIZE;
+      document.getElementById("watchToggle")?.classList.toggle("active", state.watchOnly);
+      const btn = document.getElementById("viewAllWatchBtn");
+      if (btn) btn.textContent = state.watchOnly ? "Show all" : "Filter table";
       renderBuilds();
     });
     document.getElementById("resetFilters").addEventListener("click", () => {
