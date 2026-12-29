@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29 15:50 UTC",
+  "lastUpdated": "2026-12-29 20:40 UTC",
   "apps": [
     {
       "appName": "Smart App Assistant",
@@ -32,6 +32,17 @@
       "size": "111.7 MB",
       "date": "2026-12-29",
       "url": "https://t.me/MiuiSystemUpdater/9912",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "File Manager",
+      "version": "1-260323",
+      "fileName": "File Manager_V1-260323.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "25.3 MB",
+      "date": "2026-12-29",
+      "url": "https://t.me/MiuiSystemUpdater/9913",
       "source": "@MiuiSystemUpdater"
     },
     {
@@ -274,6 +285,17 @@
       "size": "52.5 MB",
       "date": "2026-12-21",
       "url": "https://t.me/MiuiSystemUpdater/9891",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "System UI Plugin",
+      "version": "18.4.3.26.0",
+      "fileName": "System_UI_Plug-in_18.4.3.26.0.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "24.4 MB",
+      "date": "2026-12-20",
+      "url": "https://t.me/MiuiSystemUpdater/9886",
       "source": "@MiuiSystemUpdater"
     },
     {
@@ -1627,28 +1649,6 @@
       "size": "",
       "date": "2025-12-28",
       "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-03-1916-12131139-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "POCO Launcher 2.0 - Customize,",
-      "version": "RELEASE-6.01.03.1901-12061926",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2025-12-23",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-03-1901-12061926-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "POCO Launcher 2.0 - Customize,",
-      "version": "RELEASE-5.39.40.11718-11261901",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2025-12-16",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-5-39-40-11718-11261901-release/",
       "source": "APKMirror"
     }
   ]
