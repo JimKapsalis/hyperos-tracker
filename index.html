@@ -8,14 +8,17 @@
   <style>
     :root {
       --bg: #f6f7f9;
-      --surface: rgba(255, 255, 255, 0.85);
+      --surface: rgba(255, 255, 255, 0.88);
       --border: #e5e7eb;
+      --border-hover: #cbd5e1;
       --text: #111827;
       --muted: #6b7280;
       --accent: #111827;
       --pill-bg: #eef0f4;
       --stable: #047857;
+      --stable-bg: #ecfdf5;
       --beta: #b45309;
+      --beta-bg: #fffbeb;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,17 +27,19 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(246, 247, 249, 0.82);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(246, 247, 249, 0.84);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap, main {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -42,17 +47,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
-      gap: 16px;
+      min-height: 64px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      padding-bottom: 8px;
     }
     .brand {
       font-weight: 700;
       font-size: 1.05rem;
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--stable);
+      display: inline-block;
     }
     .tabs {
       display: flex;
-      gap: 6px;
+      gap: 4px;
       background: var(--pill-bg);
       padding: 4px;
       border-radius: 999px;
@@ -66,24 +84,29 @@
       font-weight: 500;
       color: var(--muted);
       cursor: pointer;
+      transition: background 0.15s, color 0.15s;
     }
     .tab.active {
       background: #fff;
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
     .sync {
       font-size: 0.78rem;
       color: var(--muted);
       white-space: nowrap;
     }
-    main { padding-top: 24px; padding-bottom: 64px; }
+    main {
+      padding-top: 22px;
+      padding-bottom: 64px;
+    }
     .strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
+    .strip:empty { display: none; }
     .strip-card, .news-card, .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -94,11 +117,14 @@
       text-decoration: none;
       color: inherit;
       display: block;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, transform 0.15s;
     }
-    .strip-card:hover { border-color: #9ca3af; }
+    .strip-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
     .meta {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -108,12 +134,13 @@
       font-size: 0.92rem;
       font-weight: 600;
       margin: 0;
+      line-height: 1.35;
     }
     .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       align-items: center;
     }
     input[type="search"] {
@@ -123,22 +150,45 @@
       border: 1px solid var(--border);
       background: #fff;
       font-size: 0.92rem;
+      color: var(--text);
       outline: none;
+      transition: border-color 0.15s;
     }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    input[type="search"]:focus {
+      border-color: var(--accent);
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
     .pill {
       border: 1px solid var(--border);
       background: #fff;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
+      font-weight: 500;
       cursor: pointer;
       color: var(--muted);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
     }
     .pill.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+    }
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
     .table-wrap { overflow-x: auto; }
     table {
@@ -150,32 +200,82 @@
       text-align: left;
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
+      vertical-align: middle;
     }
     th {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      background: rgba(249, 250, 251, 0.8);
+      background: rgba(249, 250, 251, 0.85);
+      white-space: nowrap;
     }
+    tbody tr:hover { background: rgba(249, 250, 251, 0.7); }
     tr:last-child td { border-bottom: 0; }
+    .build-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.83rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
       background: var(--pill-bg);
       padding: 3px 7px;
       border-radius: 6px;
+      color: var(--text);
     }
-    .status-stable { color: var(--stable); font-weight: 600; font-size: 0.82rem; }
-    .status-beta { color: var(--beta); font-weight: 600; font-size: 0.82rem; }
+    .build-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    .build-link:hover code {
+      background: #e2e8f0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .status-stable {
+      color: var(--stable);
+      background: var(--stable-bg);
+    }
+    .status-beta {
+      color: var(--beta);
+      background: var(--beta-bg);
+    }
     .btn-mini {
       border: 1px solid var(--border);
       background: #fff;
       border-radius: 6px;
-      padding: 4px 8px;
+      padding: 4px 9px;
       font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text);
       cursor: pointer;
-      margin-left: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-mini:hover {
+      background: var(--pill-bg);
+      border-color: var(--border-hover);
+    }
+    .btn-mini.saved {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .news-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
     }
     .news-grid {
       display: grid;
@@ -187,29 +287,54 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      transition: border-color 0.15s, transform 0.15s;
     }
-    .news-card h3 { margin: 0; font-size: 1rem; line-height: 1.35; }
-    .news-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .news-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+    .news-card h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.38;
+    }
+    .news-card p {
+      margin: 8px 0 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
     .news-card a {
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--text);
       text-decoration: none;
     }
+    .news-card a:hover { text-decoration: underline; }
+    .empty-state {
+      color: var(--muted);
+      text-align: center;
+      padding: 36px 16px;
+      font-size: 0.92rem;
+    }
     .hidden { display: none; }
     @media (max-width: 640px) {
-      .sync { display: none; }
+      .nav-wrap { gap: 8px; }
+      .sync { width: 100%; font-size: 0.74rem; }
+      th, td { padding: 10px 12px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-wrap">
-      <div class="brand">HyperOS 4 Tracker</div>
-      <div class="tabs">
-        <button class="tab active" data-view="tracker">Tracker</button>
-        <button class="tab" data-view="news">News</button>
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        HyperOS 4 Tracker
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-view="tracker" role="tab" aria-selected="true">Tracker</button>
+        <button class="tab" data-view="news" role="tab" aria-selected="false">News</button>
       </div>
       <div class="sync" id="syncTime">Syncing...</div>
     </div>
@@ -220,13 +345,18 @@
       <div class="strip" id="headlineStrip"></div>
 
       <div class="controls">
-        <input type="search" id="searchInput" placeholder="Search device or build (e.g. Redmi Note 15 Pro, POCO F6)..." />
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search device, build, or region (e.g. Xiaomi 15, Redmi Note 14, POCO F7)..."
+          autocomplete="off"
+        />
         <div class="pills" id="brandPills">
           <button class="pill active" data-brand="All">All</button>
           <button class="pill" data-brand="Xiaomi">Xiaomi</button>
           <button class="pill" data-brand="Redmi">Redmi</button>
           <button class="pill" data-brand="POCO">POCO</button>
-          <button class="pill" data-brand="Watchlist">Watchlist</button>
+          <button class="pill" data-brand="Watchlist" id="watchlistPill">Watchlist</button>
         </div>
         <div class="pills" id="regionPills">
           <button class="pill active" data-region="All">All Regions</button>
@@ -236,6 +366,10 @@
           <button class="pill" data-region="Turkey">Turkey</button>
           <button class="pill" data-region="China">China</button>
         </div>
+      </div>
+
+      <div class="summary-bar">
+        <span id="buildCount">Loading HyperOS 4 builds...</span>
       </div>
 
       <div class="table-wrap">
@@ -256,6 +390,15 @@
     </section>
 
     <section id="newsView" class="hidden">
+      <div class="news-controls">
+        <div class="pills" id="newsCategoryPills">
+          <button class="pill active" data-category="All">All</button>
+          <button class="pill" data-category="Rollout">Rollout</button>
+          <button class="pill" data-category="Beta">Beta</button>
+          <button class="pill" data-category="News">News</button>
+        </div>
+        <span class="sync" id="newsCount"></span>
+      </div>
       <div class="news-grid" id="newsGrid"></div>
     </section>
   </main>
@@ -265,10 +408,39 @@
     let articles = [];
     let activeBrand = "All";
     let activeRegion = "All";
-    let watchlist = new Set(JSON.parse(localStorage.getItem("hyperos_watchlist") || "[]"));
+    let activeNewsCategory = "All";
+    let watchlist = new Set();
+
+    try {
+      watchlist = new Set(JSON.parse(localStorage.getItem("hyperos_watchlist") || "[]"));
+    } catch (_) {
+      watchlist = new Set();
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const s = String(url ?? "").trim();
+      return /^https?:\/\//i.test(s) ? esc(s) : "#";
+    }
 
     function saveWatchlist() {
-      localStorage.setItem("hyperos_watchlist", JSON.stringify([...watchlist]));
+      try {
+        localStorage.setItem("hyperos_watchlist", JSON.stringify([...watchlist]));
+      } catch (_) {}
+      updateWatchlistPill();
+    }
+
+    function updateWatchlistPill() {
+      const pill = document.getElementById("watchlistPill");
+      pill.textContent = watchlist.size ? `Watchlist (${watchlist.size})` : "Watchlist";
     }
 
     function renderDevices() {
@@ -277,31 +449,47 @@
         if (activeBrand === "Watchlist" && !watchlist.has(d.device)) return false;
         if (activeBrand !== "All" && activeBrand !== "Watchlist" && d.brand !== activeBrand) return false;
         if (activeRegion !== "All" && d.region !== activeRegion) return false;
-        if (q && !`${d.device} ${d.build} ${d.region}`.toLowerCase().includes(q)) return false;
+        if (q && !`${d.device} ${d.build} ${d.region} ${d.brand} ${d.status}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
+      const countEl = document.getElementById("buildCount");
+      countEl.textContent = filtered.length === devices.length
+        ? `${devices.length} HyperOS 4 builds tracked`
+        : `Showing ${filtered.length} of ${devices.length} builds`;
+
       const tbody = document.getElementById("deviceRows");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="color:#6b7280;text-align:center;padding:28px;">No matching builds found.</td></tr>`;
+        const msg = activeBrand === "Watchlist" && !watchlist.size
+          ? "Your watchlist is empty. Click Save on any device to track it here."
+          : "No matching HyperOS 4 builds found.";
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">${msg}</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(d => {
         const isWatched = watchlist.has(d.device);
-        const statusClass = (d.status || "").includes("Beta") ? "status-beta" : "status-stable";
+        const statusText = d.status || "Stable";
+        const statusClass = statusText.includes("Beta") ? "status-beta" : "status-stable";
+        const hasUrl = /^https?:\/\//i.test(d.url || "");
+        const buildTag = hasUrl
+          ? `<a class="build-link" href="${safeUrl(d.url)}" target="_blank" rel="noopener noreferrer" title="Open release link"><code>${esc(d.build)}</code></a>`
+          : `<code>${esc(d.build)}</code>`;
+
         return `
           <tr>
-            <td><strong>${d.device}</strong></td>
-            <td>${d.region}</td>
+            <td><strong>${esc(d.device)}</strong></td>
+            <td>${esc(d.region)}</td>
             <td>
-              <code>${d.build}</code>
-              <button class="btn-mini" onclick="navigator.clipboard.writeText('${d.build}')">Copy</button>
+              <div class="build-cell">
+                ${buildTag}
+                <button class="btn-mini" data-copy="${esc(d.build)}">Copy</button>
+              </div>
             </td>
-            <td class="${statusClass}">${d.status || "Stable"}</td>
-            <td style="color:#6b7280;">${d.date || ""}</td>
+            <td><span class="badge ${statusClass}">${esc(statusText)}</span></td>
+            <td style="color:#6b7280;white-space:nowrap;">${esc(d.date)}</td>
             <td>
-              <button class="btn-mini" onclick="toggleWatch('${d.device.replace(/'/g, "\\'")}')">
+              <button class="btn-mini ${isWatched ? "saved" : ""}" data-watch="${esc(d.device)}">
                 ${isWatched ? "Saved" : "Save"}
               </button>
             </td>
@@ -309,39 +497,75 @@
       }).join("");
     }
 
-    function toggleWatch(name) {
-      if (watchlist.has(name)) watchlist.delete(name);
-      else watchlist.add(name);
-      saveWatchlist();
-      renderDevices();
-    }
-
     function renderNews() {
       const strip = document.getElementById("headlineStrip");
       strip.innerHTML = articles.slice(0, 3).map(a => `
-        <a class="strip-card" href="${a.url}" target="_blank" rel="noopener">
-          <div class="meta">${a.source} · ${a.category}</div>
-          <p class="strip-title">${a.title}</p>
+        <a class="strip-card" href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="meta">${esc(a.source)} &middot; ${esc(a.category || "News")}</div>
+          <p class="strip-title">${esc(a.title)}</p>
         </a>
       `).join("");
 
+      const filtered = activeNewsCategory === "All"
+        ? articles
+        : articles.filter(a => (a.category || "News") === activeNewsCategory);
+
+      document.getElementById("newsCount").textContent = `${filtered.length} articles`;
       const grid = document.getElementById("newsGrid");
-      grid.innerHTML = articles.map(a => `
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No articles in this category yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
         <article class="news-card">
           <div>
-            <div class="meta">${a.source} · ${a.publishedDate}</div>
-            <h3>${a.title}</h3>
-            <p style="margin-top:8px;">${a.summary}</p>
+            <div class="meta">${esc(a.source)} &middot; ${esc(a.category || "News")} &middot; ${esc(a.publishedDate)}</div>
+            <h3>${esc(a.title)}</h3>
+            <p>${esc(a.summary)}</p>
           </div>
-          <a href="${a.url}" target="_blank" rel="noopener">Read article →</a>
+          <a href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer">Read article &rarr;</a>
         </article>
       `).join("");
     }
 
+    document.getElementById("deviceRows").addEventListener("click", async e => {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const val = copyBtn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(val);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = val;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
+        return;
+      }
+
+      const watchBtn = e.target.closest("[data-watch]");
+      if (watchBtn) {
+        const name = watchBtn.dataset.watch;
+        if (watchlist.has(name)) watchlist.delete(name);
+        else watchlist.add(name);
+        saveWatchlist();
+        renderDevices();
+      }
+    });
+
     document.querySelectorAll(".tab").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
         btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
         const view = btn.dataset.view;
         document.getElementById("trackerView").classList.toggle("hidden", view !== "tracker");
         document.getElementById("newsView").classList.toggle("hidden", view !== "news");
@@ -349,24 +573,37 @@
     });
 
     document.getElementById("brandPills").addEventListener("click", e => {
-      if (!e.target.dataset.brand) return;
+      const pill = e.target.closest("[data-brand]");
+      if (!pill) return;
       document.querySelectorAll("#brandPills .pill").forEach(p => p.classList.remove("active"));
-      e.target.classList.add("active");
-      activeBrand = e.target.dataset.brand;
+      pill.classList.add("active");
+      activeBrand = pill.dataset.brand;
       renderDevices();
     });
 
     document.getElementById("regionPills").addEventListener("click", e => {
-      if (!e.target.dataset.region) return;
+      const pill = e.target.closest("[data-region]");
+      if (!pill) return;
       document.querySelectorAll("#regionPills .pill").forEach(p => p.classList.remove("active"));
-      e.target.classList.add("active");
-      activeRegion = e.target.dataset.region;
+      pill.classList.add("active");
+      activeRegion = pill.dataset.region;
       renderDevices();
+    });
+
+    document.getElementById("newsCategoryPills").addEventListener("click", e => {
+      const pill = e.target.closest("[data-category]");
+      if (!pill) return;
+      document.querySelectorAll("#newsCategoryPills .pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeNewsCategory = pill.dataset.category;
+      renderNews();
     });
 
     document.getElementById("searchInput").addEventListener("input", renderDevices);
 
     async function init() {
+      updateWatchlistPill();
+      let syncLabel = "";
       try {
         const [devRes, newsRes] = await Promise.all([
           fetch("devices.json?v=" + Date.now()),
@@ -375,15 +612,19 @@
         if (devRes.ok) {
           const d = await devRes.json();
           devices = Array.isArray(d) ? d : (d.devices || []);
-          if (d.lastUpdated) document.getElementById("syncTime").textContent = "Synced: " + d.lastUpdated;
+          if (d.lastUpdated) syncLabel = d.lastUpdated;
         }
         if (newsRes.ok) {
           const n = await newsRes.json();
           articles = n.articles || [];
+          if (!syncLabel && n.lastUpdated) syncLabel = n.lastUpdated;
         }
       } catch (e) {
         console.error(e);
       }
+      document.getElementById("syncTime").textContent = syncLabel
+        ? "Synced: " + syncLabel
+        : "Updated daily";
       renderDevices();
       renderNews();
     }

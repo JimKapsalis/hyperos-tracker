@@ -1,0 +1,2777 @@
+{
+  "lastUpdated": "2026-12-29 09:41 UTC",
+  "devices": [
+    {
+      "device": "Redmi Note 17 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.8.0.XPUCNXM",
+      "status": "Stable",
+      "date": "2026-12-29",
+      "url": "https://xmfirmwareupdater.com/firmware/mist/stable/OS4.0.8.0.XPUCNXM/"
+    },
+    {
+      "device": "Redmi 17 5G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.7.0.XAVMIXM",
+      "status": "Stable",
+      "date": "2026-12-29",
+      "url": "https://xmfirmwareupdater.com/firmware/steppe/stable/OS4.0.7.0.XAVMIXM/"
+    },
+    {
+      "device": "Redmi K Pad 2",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.6.0.XAKCNXM",
+      "status": "Stable",
+      "date": "2026-12-29",
+      "url": "https://xmfirmwareupdater.com/firmware/yili/stable/OS4.0.6.0.XAKCNXM/"
+    },
+    {
+      "device": "Redmi 15 5G / M7 Plus / M8s 5G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.2.0.XOUMIXM",
+      "status": "Stable",
+      "date": "2026-12-29",
+      "url": "https://xmfirmwareupdater.com/firmware/spring/stable/OS4.0.2.0.XOUMIXM/"
+    },
+    {
+      "device": "Xiaomi 14T Pro",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XNNEUXM",
+      "status": "Stable",
+      "date": "2026-12-29",
+      "url": "https://xmfirmwareupdater.com/firmware/rothko/stable/OS4.0.2.0.XNNEUXM/"
+    },
+    {
+      "device": "Xiaomi 13T",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XMFEUXM",
+      "status": "Stable",
+      "date": "2026-12-29",
+      "url": "https://xmfirmwareupdater.com/firmware/aristotle/stable/OS4.0.2.0.XMFEUXM/"
+    },
+    {
+      "device": "Redmi K100 Pro",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.100.4.XPICNXM",
+      "status": "4.1 Beta",
+      "date": "2026-12-29",
+      "url": "https://xmfirmwareupdater.com/firmware/athens/stable/OS4.0.100.4.XPICNXM/"
+    },
+    {
+      "device": "Redmi K100 Pro Max",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.100.4.XGNCNXM",
+      "status": "4.1 Beta",
+      "date": "2026-12-29",
+      "url": "https://xmfirmwareupdater.com/firmware/songyuan/stable/OS4.0.100.4.XGNCNXM/"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.100.4.XFRCNXM",
+      "status": "4.1 Beta",
+      "date": "2026-12-29",
+      "url": "https://xmfirmwareupdater.com/firmware/hongkong/stable/OS4.0.100.4.XFRCNXM/"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.100.4.XEOCNXM",
+      "status": "4.1 Beta",
+      "date": "2026-12-29",
+      "url": "https://xmfirmwareupdater.com/firmware/madrid/stable/OS4.0.100.4.XEOCNXM/"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.9.0.XOAEUXM",
+      "status": "Stable",
+      "date": "2026-12-28",
+      "url": "https://xmfirmwareupdater.com/firmware/xuanyuan/stable/OS4.0.9.0.XOAEUXM/"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.9.0.XEOEUXM",
+      "status": "Stable",
+      "date": "2026-12-28",
+      "url": "https://xmfirmwareupdater.com/firmware/madrid/stable/OS4.0.9.0.XEOEUXM/"
+    },
+    {
+      "device": "Redmi K70 Pro",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.4.0.XNMCNXM",
+      "status": "Stable",
+      "date": "2026-12-28",
+      "url": "https://xmfirmwareupdater.com/firmware/manet/stable/OS4.0.4.0.XNMCNXM/"
+    },
+    {
+      "device": "Xiaomi 15T",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.3.0.XOEMIXM",
+      "status": "Stable",
+      "date": "2026-12-28",
+      "url": "https://xmfirmwareupdater.com/firmware/goya/stable/OS4.0.3.0.XOEMIXM/"
+    },
+    {
+      "device": "Redmi Note 14 Pro+ 5G",
+      "brand": "Redmi",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XOPEUXM",
+      "status": "Stable",
+      "date": "2026-12-28",
+      "url": "https://xmfirmwareupdater.com/firmware/amethyst/stable/OS4.0.2.0.XOPEUXM/"
+    },
+    {
+      "device": "Redmi Note 15 / 15 SE 5G",
+      "brand": "Redmi",
+      "region": "India",
+      "build": "OS4.0.1.0.XPQINXM",
+      "status": "Stable",
+      "date": "2026-12-28",
+      "url": "https://xmfirmwareupdater.com/firmware/kunzite/stable/OS4.0.1.0.XPQINXM/"
+    },
+    {
+      "device": "Redmi Note 15 Pro 5G",
+      "brand": "Redmi",
+      "region": "India",
+      "build": "OS4.0.1.0.XPPINXM",
+      "status": "Stable",
+      "date": "2026-12-28",
+      "url": "https://xmfirmwareupdater.com/firmware/lapis/stable/OS4.0.1.0.XPPINXM/"
+    },
+    {
+      "device": "Redmi Note 15 4G",
+      "brand": "Redmi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XPGEUXM",
+      "status": "Stable",
+      "date": "2026-12-28",
+      "url": "https://xmfirmwareupdater.com/firmware/spinel/stable/OS4.0.1.0.XPGEUXM/"
+    },
+    {
+      "device": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "region": "India",
+      "build": "OS4.0.1.0.XPCINXM",
+      "status": "Stable",
+      "date": "2026-12-28",
+      "url": "https://xmfirmwareupdater.com/firmware/pudding/stable/OS4.0.1.0.XPCINXM/"
+    },
+    {
+      "device": "Redmi 15 / POCO M7",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.1.0.XBOMIXM",
+      "status": "Stable",
+      "date": "2026-12-28",
+      "url": "https://xmfirmwareupdater.com/firmware/creek/stable/OS4.0.1.0.XBOMIXM/"
+    },
+    {
+      "device": "Xiaomi 13",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.3.0.XMCCNXM",
+      "status": "Stable",
+      "date": "2026-12-27",
+      "url": "https://xmfirmwareupdater.com/firmware/fuxi/stable/OS4.0.3.0.XMCCNXM/"
+    },
+    {
+      "device": "Redmi M100",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.2.0.XAVCNXM",
+      "status": "Stable",
+      "date": "2026-12-25",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XAVCNXM/steppe-ota_full-OS4.0.2.0.XAVCNXM-user-17.0-d333d2427e.zip"
+    },
+    {
+      "device": "Redmi 17 / POCO C95 Pro",
+      "brand": "POCO",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XDTRUXM",
+      "status": "Stable",
+      "date": "2026-12-25",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XDTRUXM/leedsa_ru_global-ota_full-OS4.0.1.0.XDTRUXM-user-17.0-c128c06bb8.zip"
+    },
+    {
+      "device": "POCO X8 Pro Max",
+      "brand": "POCO",
+      "region": "Turkey",
+      "build": "OS4.0.1.0.XPLTRXM",
+      "status": "Stable",
+      "date": "2026-12-24",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPLTRXM/dash_tr_global-ota_full-OS4.0.1.0.XPLTRXM-user-17.0-b3caaef2a2.zip"
+    },
+    {
+      "device": "POCO F9 Ultra",
+      "brand": "POCO",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XGNTWXM",
+      "status": "Stable",
+      "date": "2026-12-24",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XGNTWXM/songyuan_tw_global-ota_full-OS4.0.1.0.XGNTWXM-user-17.0-2940c60dc7.zip"
+    },
+    {
+      "device": "POCO F9 Ultra",
+      "brand": "POCO",
+      "region": "Turkey",
+      "build": "OS4.0.1.0.XGNTRXM",
+      "status": "Stable",
+      "date": "2026-12-24",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XGNTRXM/songyuan_tr_global-ota_full-OS4.0.1.0.XGNTRXM-user-17.0-49a3378c6c.zip"
+    },
+    {
+      "device": "POCO F9 Ultra",
+      "brand": "POCO",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XGNRUXM",
+      "status": "Stable",
+      "date": "2026-12-24",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XGNRUXM/songyuan_ru_global-ota_full-OS4.0.1.0.XGNRUXM-user-17.0-48de23a4e5.zip"
+    },
+    {
+      "device": "POCO F9 Ultra",
+      "brand": "POCO",
+      "region": "Japan",
+      "build": "OS4.0.1.0.XGNJPXM",
+      "status": "Stable",
+      "date": "2026-12-24",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XGNJPXM/songyuan_jp_global-ota_full-OS4.0.1.0.XGNJPXM-user-17.0-4ad6cb5bb4.zip"
+    },
+    {
+      "device": "POCO F9 Ultra",
+      "brand": "POCO",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XGNIDXM",
+      "status": "Stable",
+      "date": "2026-12-24",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XGNIDXM/songyuan_id_global-ota_full-OS4.0.1.0.XGNIDXM-user-17.0-87c48945ba.zip"
+    },
+    {
+      "device": "Xiaomi Pad 8 Pro",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XPYTWXM",
+      "status": "Stable",
+      "date": "2026-12-23",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPYTWXM/piano_tw_global-ota_full-OS4.0.1.0.XPYTWXM-user-17.0-f12b96f393.zip"
+    },
+    {
+      "device": "Xiaomi Pad 8 Pro",
+      "brand": "Xiaomi",
+      "region": "Turkey",
+      "build": "OS4.0.1.0.XPYTRXM",
+      "status": "Stable",
+      "date": "2026-12-23",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPYTRXM/piano_tr_global-ota_full-OS4.0.1.0.XPYTRXM-user-17.0-f596be2346.zip"
+    },
+    {
+      "device": "Redmi Note 15 4G",
+      "brand": "Redmi",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XPGRUXM",
+      "status": "Stable",
+      "date": "2026-12-23",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPGRUXM/spinel_ru_global-ota_full-OS4.0.1.0.XPGRUXM-user-17.0-58151bbd58.zip"
+    },
+    {
+      "device": "Redmi Note 15 Pro 4G",
+      "brand": "Redmi",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XPFRUXM",
+      "status": "Stable",
+      "date": "2026-12-23",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPFRUXM/charoite_ru_global-ota_full-OS4.0.1.0.XPFRUXM-user-17.0-db22d692fc.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.9.0.XFREUXM",
+      "status": "Stable",
+      "date": "2026-12-22",
+      "url": "https://cdnorg.d.miui.com/OS4.0.9.0.XFREUXM/hongkong_eea_global-ota_full-OS4.0.9.0.XFREUXM-user-17.0-c61846b750.zip"
+    },
+    {
+      "device": "Redmi Note 18 Pro 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.4.0.XHUCNXM",
+      "status": "Stable",
+      "date": "2026-12-22",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XHUCNXM/zadar-ota_full-OS4.0.4.0.XHUCNXM-user-17.0-9ce22a46c2.zip"
+    },
+    {
+      "device": "MIX Fold 3",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.3.0.XMVCNXM",
+      "status": "Stable",
+      "date": "2026-12-22",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XMVCNXM/babylon-ota_full-OS4.0.3.0.XMVCNXM-user-17.0-7870aef5f1.zip"
+    },
+    {
+      "device": "Redmi Note 18 Pro Max 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.3.0.XDUCNXM",
+      "status": "Stable",
+      "date": "2026-12-22",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XDUCNXM/canberra-ota_full-OS4.0.3.0.XDUCNXM-user-17.0-213dc2334f.zip"
+    },
+    {
+      "device": "Redmi 15R 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.3.0.XOUCNXM",
+      "status": "Stable",
+      "date": "2026-12-21",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XOUCNXM/spring-ota_full-OS4.0.3.0.XOUCNXM-user-17.0-a691da5b1d.zip"
+    },
+    {
+      "device": "Redmi Note 14 Pro 5G / POCO X7",
+      "brand": "POCO",
+      "region": "China",
+      "build": "OS4.0.3.0.XOOCNXM",
+      "status": "Stable",
+      "date": "2026-12-21",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XOOCNXM/malachite-ota_full-OS4.0.3.0.XOOCNXM-user-17.0-f5b57ffe58.zip"
+    },
+    {
+      "device": "Redmi Pad 2 SE / Pad 2 9.7 / POCO Pad C1",
+      "brand": "POCO",
+      "region": "China",
+      "build": "OS4.0.3.0.XDNCNXM",
+      "status": "Stable",
+      "date": "2026-12-21",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XDNCNXM/guitar-ota_full-OS4.0.3.0.XDNCNXM-user-17.0-996b5f3ab9.zip"
+    },
+    {
+      "device": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.2.0.XPAIDXM",
+      "status": "Stable",
+      "date": "2026-12-21",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPAIDXM/nezha_id_global-ota_full-OS4.0.2.0.XPAIDXM-user-17.0-edbf5c4830.zip"
+    },
+    {
+      "device": "Redmi Pad 2 SE 4G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.2.0.XDOCNXM",
+      "status": "Stable",
+      "date": "2026-12-21",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XDOCNXM/erhu-ota_full-OS4.0.2.0.XDOCNXM-user-17.0-1492a376e5.zip"
+    },
+    {
+      "device": "Redmi 17 5G / R70 5G / R70m 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.2.0.XBWCNXM",
+      "status": "Stable",
+      "date": "2026-12-21",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XBWCNXM/somalia-ota_full-OS4.0.2.0.XBWCNXM-user-17.0-09dd42719d.zip"
+    },
+    {
+      "device": "Redmi Note 15 Pro+ 5G / POCO M8 Pro 5G",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.1.0.XPRMIXM",
+      "status": "Stable",
+      "date": "2026-12-21",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPRMIXM/flourite_global-ota_full-OS4.0.1.0.XPRMIXM-user-17.0-3160c1d376.zip"
+    },
+    {
+      "device": "Redmi Pad 2",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.1.0.XOVCNXM",
+      "status": "Stable",
+      "date": "2026-12-21",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOVCNXM/taiko-ota_full-OS4.0.1.0.XOVCNXM-user-17.0-e01c7353b6.zip"
+    },
+    {
+      "device": "Redmi Note 14 Pro+ 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.1.0.XOPCNXM",
+      "status": "Stable",
+      "date": "2026-12-21",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOPCNXM/amethyst-ota_full-OS4.0.1.0.XOPCNXM-user-17.0-7fe4a81d8e.zip"
+    },
+    {
+      "device": "Redmi 15C 5G / 15R 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.3.0.XPOCNXM",
+      "status": "Stable",
+      "date": "2026-12-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XPOCNXM/tornado-ota_full-OS4.0.3.0.XPOCNXM-user-17.0-8e587df4cd.zip"
+    },
+    {
+      "device": "Xiaomi 17T",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.7.0.XPTCNXM",
+      "status": "Stable",
+      "date": "2026-12-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XPTCNXM/chagall-ota_full-OS4.0.7.0.XPTCNXM-user-17.0-765040b126.zip"
+    },
+    {
+      "device": "Xiaomi Pad 7 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.6.0.XOYCNXM",
+      "status": "Stable",
+      "date": "2026-12-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XOYCNXM/muyu-ota_full-OS4.0.6.0.XOYCNXM-user-17.0-7e6a58e7a0.zip"
+    },
+    {
+      "device": "Xiaomi Pad 7",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XOZCNXM",
+      "status": "Stable",
+      "date": "2026-12-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XOZCNXM/uke-ota_full-OS4.0.5.0.XOZCNXM-user-17.0-47f71185a5.zip"
+    },
+    {
+      "device": "Xiaomi Pad 8 / Xiaomi Pad 9",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.3.0.XPZMIXM",
+      "status": "Stable",
+      "date": "2026-12-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XPZMIXM/yupei_global-ota_full-OS4.0.3.0.XPZMIXM-user-17.0-980a4a1b5c.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.3.0.XFRIDXM",
+      "status": "Stable",
+      "date": "2026-12-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XFRIDXM/hongkong_id_global-ota_full-OS4.0.3.0.XFRIDXM-user-17.0-1928fccbd5.zip"
+    },
+    {
+      "device": "Xiaomi Pad 6S Pro 12.4",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.2.0.XNXMIXM",
+      "status": "Stable",
+      "date": "2026-12-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNXMIXM/sheng_global-ota_full-OS4.0.2.0.XNXMIXM-user-17.0-0a6433f336.zip"
+    },
+    {
+      "device": "Xiaomi 13",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XMCEUXM",
+      "status": "Stable",
+      "date": "2026-12-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XMCEUXM/fuxi_eea_global-ota_full-OS4.0.1.0.XMCEUXM-user-17.0-4debddd688.zip"
+    },
+    {
+      "device": "Xiaomi 13 Pro",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XMBEUXM",
+      "status": "Stable",
+      "date": "2026-12-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XMBEUXM/nuwa_eea_global-ota_full-OS4.0.1.0.XMBEUXM-user-17.0-81f7287113.zip"
+    },
+    {
+      "device": "Xiaomi 13 Ultra",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.1.0.XMAMIXM",
+      "status": "Stable",
+      "date": "2026-12-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XMAMIXM/ishtar_global-ota_full-OS4.0.1.0.XMAMIXM-user-17.0-f2b1115d07.zip"
+    },
+    {
+      "device": "Xiaomi 13 Ultra",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XMAEUXM",
+      "status": "Stable",
+      "date": "2026-12-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XMAEUXM/ishtar_eea_global-ota_full-OS4.0.1.0.XMAEUXM-user-17.0-7482760edb.zip"
+    },
+    {
+      "device": "Redmi 15C / POCO C85",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.9.0.XBNMIXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.9.0.XBNMIXM/dew_global-ota_full-OS4.0.9.0.XBNMIXM-user-17.0-2c53a02328.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.3.0.XEOIDXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XEOIDXM/madrid_id_global-ota_full-OS4.0.3.0.XEOIDXM-user-17.0-75c392d3e4.zip"
+    },
+    {
+      "device": "Redmi A7 Pro / POCO C81 / C81 Pro",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.3.0.XBVMIXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XBVMIXM/arctic_global-ota_full-OS4.0.3.0.XBVMIXM-user-17.0-908f6953b5.zip"
+    },
+    {
+      "device": "Xiaomi Pad 8 / Xiaomi Pad 9",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.2.0.XPZIDXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPZIDXM/yupei_id_global-ota_full-OS4.0.2.0.XPZIDXM-user-17.0-aeb394bd05.zip"
+    },
+    {
+      "device": "Xiaomi 17T",
+      "brand": "Xiaomi",
+      "region": "India",
+      "build": "OS4.0.2.0.XPTINXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPTINXM/chagall_in_global-ota_full-OS4.0.2.0.XPTINXM-user-17.0-ec4b96fe0a.zip"
+    },
+    {
+      "device": "POCO X8 Pro",
+      "brand": "POCO",
+      "region": "Russia",
+      "build": "OS4.0.2.0.XPJRUXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPJRUXM/klee_ru_global-ota_full-OS4.0.2.0.XPJRUXM-user-17.0-39890ca662.zip"
+    },
+    {
+      "device": "POCO X8 Pro",
+      "brand": "POCO",
+      "region": "India",
+      "build": "OS4.0.2.0.XPJINXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPJINXM/klee_in_global-ota_full-OS4.0.2.0.XPJINXM-user-17.0-bf83150ccc.zip"
+    },
+    {
+      "device": "MIX Flip",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XNIEUXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNIEUXM/ruyi_eea_global-ota_full-OS4.0.2.0.XNIEUXM-user-17.0-a111b25df5.zip"
+    },
+    {
+      "device": "Xiaomi 18 Fold",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.100.1.XPNCNXM",
+      "status": "4.1 Beta",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.100.1.XPNCNXM/lhasa-ota_full-OS4.0.100.1.XPNCNXM-user-17.0-778848b613.zip"
+    },
+    {
+      "device": "Redmi K90 Ultra",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.100.1.XHPCNXM",
+      "status": "4.1 Beta",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.100.1.XHPCNXM/warsaw-ota_full-OS4.0.100.1.XHPCNXM-user-17.0-7ccdd68836.zip"
+    },
+    {
+      "device": "Xiaomi 18",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.100.1.XEQCNXM",
+      "status": "4.1 Beta",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.100.1.XEQCNXM/venice-ota_full-OS4.0.100.1.XEQCNXM-user-17.0-c454092396.zip"
+    },
+    {
+      "device": "Xiaomi Pad 9 Pro Max",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.100.1.XBMCNXM",
+      "status": "4.1 Beta",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.100.1.XBMCNXM/yingtian-ota_full-OS4.0.100.1.XBMCNXM-user-17.0-472fce4e35.zip"
+    },
+    {
+      "device": "Xiaomi Pad 8 Pro",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.1.0.XPYMIXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPYMIXM/piano_global-ota_full-OS4.0.1.0.XPYMIXM-user-17.0-c8bfb5c4fc.zip"
+    },
+    {
+      "device": "Xiaomi Pad 8 Pro",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XPYIDXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPYIDXM/piano_id_global-ota_full-OS4.0.1.0.XPYIDXM-user-17.0-0de206b190.zip"
+    },
+    {
+      "device": "Xiaomi 17T",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XPTTWXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPTTWXM/chagall_tw_global-ota_full-OS4.0.1.0.XPTTWXM-user-17.0-5a58e40f69.zip"
+    },
+    {
+      "device": "Xiaomi 17T",
+      "brand": "Xiaomi",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XPTRUXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPTRUXM/chagall_ru_global-ota_full-OS4.0.1.0.XPTRUXM-user-17.0-9a91cbe0c8.zip"
+    },
+    {
+      "device": "Redmi Note 15 5G / POCO M8 5G",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XPQEUXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPQEUXM/kunzite_eea_global-ota_full-OS4.0.1.0.XPQEUXM-user-17.0-822543dddc.zip"
+    },
+    {
+      "device": "Xiaomi Pad 7 Pro",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XOYIDXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOYIDXM/muyu_id_global-ota_full-OS4.0.1.0.XOYIDXM-user-17.0-3dc2990294.zip"
+    },
+    {
+      "device": "Xiaomi Pad 7 Pro",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XOYEUXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOYEUXM/muyu_eea_global-ota_full-OS4.0.1.0.XOYEUXM-user-17.0-508ada52be.zip"
+    },
+    {
+      "device": "Redmi Pad 2 4G",
+      "brand": "Redmi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XOWEUXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOWEUXM/koto_eea_global-ota_full-OS4.0.1.0.XOWEUXM-user-17.0-aa85c9ed93.zip"
+    },
+    {
+      "device": "POCO X7 Pro",
+      "brand": "POCO",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XOJTWXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOJTWXM/rodin_tw_global-ota_full-OS4.0.1.0.XOJTWXM-user-17.0-c7a5457add.zip"
+    },
+    {
+      "device": "POCO X7 Pro",
+      "brand": "POCO",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XOJIDXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOJIDXM/rodin_id_global-ota_full-OS4.0.1.0.XOJIDXM-user-17.0-7dc7cbb20e.zip"
+    },
+    {
+      "device": "POCO F6 Pro",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XNKEUXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XNKEUXM/vermeer_eea_global-ota_full-OS4.0.1.0.XNKEUXM-user-17.0-ff20c78105.zip"
+    },
+    {
+      "device": "POCO F9 Ultra",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XGNEUXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XGNEUXM/songyuan_eea_global-ota_full-OS4.0.1.0.XGNEUXM-user-17.0-da7c1cc1de.zip"
+    },
+    {
+      "device": "Redmi Note 17 Pro 5G / POCO X8",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XDQEUXM",
+      "status": "Stable",
+      "date": "2026-12-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XDQEUXM/iolite_eea_global-ota_full-OS4.0.1.0.XDQEUXM-user-17.0-15c9a3da9d.zip"
+    },
+    {
+      "device": "Xiaomi Pad 7S Pro 12.5",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.7.0.XOTCNXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XOTCNXM/violin-ota_full-OS4.0.7.0.XOTCNXM-user-17.0-8957e27cab.zip"
+    },
+    {
+      "device": "Redmi K60 Ultra",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.3.0.XMLCNXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XMLCNXM/corot-ota_full-OS4.0.3.0.XMLCNXM-user-17.0-c4c5842cd5.zip"
+    },
+    {
+      "device": "Redmi Note 17 Pro 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.3.0.XDQCNXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XDQCNXM/iolite-ota_full-OS4.0.3.0.XDQCNXM-user-17.0-8847c90314.zip"
+    },
+    {
+      "device": "POCO F9 Pro",
+      "brand": "POCO",
+      "region": "Indonesia",
+      "build": "OS4.0.2.0.XPIIDXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPIIDXM/athens_id_global-ota_full-OS4.0.2.0.XPIIDXM-user-17.0-9a68966640.zip"
+    },
+    {
+      "device": "Xiaomi 15T Pro",
+      "brand": "Xiaomi",
+      "region": "Russia",
+      "build": "OS4.0.2.0.XOSRUXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOSRUXM/klimt_ru_global-ota_full-OS4.0.2.0.XOSRUXM-user-17.0-01bcf0eb37.zip"
+    },
+    {
+      "device": "Redmi Note 14 Pro 5G / POCO X7",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.2.0.XOOMIXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOOMIXM/malachite_global-ota_full-OS4.0.2.0.XOOMIXM-user-17.0-5991fb3016.zip"
+    },
+    {
+      "device": "POCO X7 Pro",
+      "brand": "POCO",
+      "region": "India",
+      "build": "OS4.0.2.0.XOJINXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOJINXM/rodin_in_global-ota_full-OS4.0.2.0.XOJINXM-user-17.0-6f29f16e37.zip"
+    },
+    {
+      "device": "Xiaomi 15",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.2.0.XOCMIXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOCMIXM/dada_global-ota_full-OS4.0.2.0.XOCMIXM-user-17.0-aa5f679c72.zip"
+    },
+    {
+      "device": "MIX Flip",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.2.0.XNIMIXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNIMIXM/ruyi_global-ota_full-OS4.0.2.0.XNIMIXM-user-17.0-d53d7da66e.zip"
+    },
+    {
+      "device": "Xiaomi Pad 8 / Xiaomi Pad 9",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.14.0.XPZCNXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.14.0.XPZCNXM/yupei-ota_full-OS4.0.14.0.XPZCNXM-user-17.0-34a8920110.zip"
+    },
+    {
+      "device": "Redmi Note 15 Pro 5G",
+      "brand": "Redmi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XPPEUXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPPEUXM/lapis_eea_global-ota_full-OS4.0.1.0.XPPEUXM-user-17.0-a2f78570d1.zip"
+    },
+    {
+      "device": "POCO F9 Pro",
+      "brand": "POCO",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XPITWXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPITWXM/athens_tw_global-ota_full-OS4.0.1.0.XPITWXM-user-17.0-027d02172d.zip"
+    },
+    {
+      "device": "POCO F9 Pro",
+      "brand": "POCO",
+      "region": "Turkey",
+      "build": "OS4.0.1.0.XPITRXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPITRXM/athens_tr_global-ota_full-OS4.0.1.0.XPITRXM-user-17.0-47daf387a3.zip"
+    },
+    {
+      "device": "POCO F9 Pro",
+      "brand": "POCO",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XPIRUXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPIRUXM/athens_ru_global-ota_full-OS4.0.1.0.XPIRUXM-user-17.0-9c6aee1da2.zip"
+    },
+    {
+      "device": "POCO F9 Pro",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XPIEUXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPIEUXM/athens_eea_global-ota_full-OS4.0.1.0.XPIEUXM-user-17.0-520fb5206c.zip"
+    },
+    {
+      "device": "Xiaomi 15T Pro",
+      "brand": "Xiaomi",
+      "region": "Turkey",
+      "build": "OS4.0.1.0.XOSTRXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOSTRXM/klimt_tr_global-ota_full-OS4.0.1.0.XOSTRXM-user-17.0-462bbe0128.zip"
+    },
+    {
+      "device": "POCO F6",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XNPEUXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XNPEUXM/peridot_eea_global-ota_full-OS4.0.1.0.XNPEUXM-user-17.0-85c9de506c.zip"
+    },
+    {
+      "device": "POCO X6 Pro 5G",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XNLEUXM",
+      "status": "Stable",
+      "date": "2026-12-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XNLEUXM/duchamp_eea_global-ota_full-OS4.0.1.0.XNLEUXM-user-17.0-928b96ae80.zip"
+    },
+    {
+      "device": "Xiaomi 17T",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.8.0.XPTMIXM",
+      "status": "Stable",
+      "date": "2026-12-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XPTMIXM/chagall_global-ota_full-OS4.0.8.0.XPTMIXM-user-17.0-9ee5c7d099.zip"
+    },
+    {
+      "device": "Xiaomi Pad 6S Pro 12.4",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.4.0.XNXCNXM",
+      "status": "Stable",
+      "date": "2026-12-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XNXCNXM/sheng-ota_full-OS4.0.4.0.XNXCNXM-user-17.0-6200ca6cb6.zip"
+    },
+    {
+      "device": "POCO X8 Pro Max",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.3.0.XPLMIXM",
+      "status": "Stable",
+      "date": "2026-12-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XPLMIXM/dash_global-ota_full-OS4.0.3.0.XPLMIXM-user-17.0-0cdb6ae688.zip"
+    },
+    {
+      "device": "Xiaomi 13 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XMBCNXM",
+      "status": "Stable",
+      "date": "2026-12-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XMBCNXM/nuwa-ota_full-OS4.0.2.0.XMBCNXM-user-17.0-181df98945.zip"
+    },
+    {
+      "device": "Xiaomi 13 Ultra",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XMACNXM",
+      "status": "Stable",
+      "date": "2026-12-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XMACNXM/ishtar-ota_full-OS4.0.2.0.XMACNXM-user-17.0-cc3b903381.zip"
+    },
+    {
+      "device": "Redmi Note 17 5G",
+      "brand": "Redmi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XPUEUXM",
+      "status": "Stable",
+      "date": "2026-12-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPUEUXM/mist_eea_global-ota_full-OS4.0.1.0.XPUEUXM-user-17.0-dac1fcee5b.zip"
+    },
+    {
+      "device": "Redmi Note 14 4G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.1.0.XOGMIXM",
+      "status": "Stable",
+      "date": "2026-12-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOGMIXM/tanzanite_global-ota_full-OS4.0.1.0.XOGMIXM-user-17.0-c605ff6805.zip"
+    },
+    {
+      "device": "Redmi Note 17 4G",
+      "brand": "Redmi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XBUEUXM",
+      "status": "Stable",
+      "date": "2026-12-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XBUEUXM/zephyr_eea_global-ota_full-OS4.0.1.0.XBUEUXM-user-17.0-95ddcf0528.zip"
+    },
+    {
+      "device": "Redmi Note 17 5G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.9.0.XPUMIXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.9.0.XPUMIXM/mist_global-ota_full-OS4.0.9.0.XPUMIXM-user-17.0-bd03d4f3f2.zip"
+    },
+    {
+      "device": "Redmi Note 17 Pro Max 5G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.9.0.XDRMIXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.9.0.XDRMIXM/brussels_global-ota_full-OS4.0.9.0.XDRMIXM-user-17.0-791aa6fda1.zip"
+    },
+    {
+      "device": "Redmi Pad 2 Pro 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.7.0.XPXCNXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XPXCNXM/organ-ota_full-OS4.0.7.0.XPXCNXM-user-17.0-16094ce6fe.zip"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.7.0.XPSMIXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XPSMIXM/warhol_global-ota_full-OS4.0.7.0.XPSMIXM-user-17.0-755d1779f0.zip"
+    },
+    {
+      "device": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.6.0.XPCMIXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPCMIXM/pudding_global-ota_full-OS4.0.6.0.XPCMIXM-user-17.0-b2b5e3d132.zip"
+    },
+    {
+      "device": "Redmi K90 Pro Max / POCO F8 Ultra",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.4.0.XPMMIXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XPMMIXM/myron_global-ota_full-OS4.0.4.0.XPMMIXM-user-17.0-2463abfee1.zip"
+    },
+    {
+      "device": "Redmi 15C / POCO C85",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.3.0.XBNEUXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XBNEUXM/dew_eea_global-ota_full-OS4.0.3.0.XBNEUXM-user-17.0-421e79828d.zip"
+    },
+    {
+      "device": "Xiaomi Pad 8 / Xiaomi Pad 9",
+      "brand": "Xiaomi",
+      "region": "India",
+      "build": "OS4.0.2.0.XPZINXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPZINXM/yupei_in_global-ota_full-OS4.0.2.0.XPZINXM-user-17.0-f6a13032f7.zip"
+    },
+    {
+      "device": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.2.0.XPCTWXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPCTWXM/pudding_tw_global-ota_full-OS4.0.2.0.XPCTWXM-user-17.0-b946ab99b9.zip"
+    },
+    {
+      "device": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "region": "Turkey",
+      "build": "OS4.0.2.0.XPCTRXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPCTRXM/pudding_tr_global-ota_full-OS4.0.2.0.XPCTRXM-user-17.0-8050f7f9b8.zip"
+    },
+    {
+      "device": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "region": "Russia",
+      "build": "OS4.0.2.0.XPCRUXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPCRUXM/pudding_ru_global-ota_full-OS4.0.2.0.XPCRUXM-user-17.0-6bbb8e15f6.zip"
+    },
+    {
+      "device": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.2.0.XPCIDXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPCIDXM/pudding_id_global-ota_full-OS4.0.2.0.XPCIDXM-user-17.0-09f10eb57a.zip"
+    },
+    {
+      "device": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.2.0.XPATWXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPATWXM/nezha_tw_global-ota_full-OS4.0.2.0.XPATWXM-user-17.0-b6b953b30f.zip"
+    },
+    {
+      "device": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "region": "Turkey",
+      "build": "OS4.0.2.0.XPATRXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPATRXM/nezha_tr_global-ota_full-OS4.0.2.0.XPATRXM-user-17.0-f16eecf5e7.zip"
+    },
+    {
+      "device": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "region": "Russia",
+      "build": "OS4.0.2.0.XPARUXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPARUXM/nezha_ru_global-ota_full-OS4.0.2.0.XPARUXM-user-17.0-d8250f16c3.zip"
+    },
+    {
+      "device": "Xiaomi 15T Pro",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.2.0.XOSMIXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOSMIXM/klimt_global-ota_full-OS4.0.2.0.XOSMIXM-user-17.0-0cf76fa86d.zip"
+    },
+    {
+      "device": "Xiaomi 15T Pro",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.2.0.XOSIDXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOSIDXM/klimt_id_global-ota_full-OS4.0.2.0.XOSIDXM-user-17.0-622d0ffc44.zip"
+    },
+    {
+      "device": "Redmi Note 15 Pro 5G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.12.0.XPPMIXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.12.0.XPPMIXM/lapis_global-ota_full-OS4.0.12.0.XPPMIXM-user-17.0-d812c19407.zip"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "Japan",
+      "build": "OS4.0.1.0.XPSJPXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPSJPXM/warhol_jp_global-ota_full-OS4.0.1.0.XPSJPXM-user-17.0-639ab39a98.zip"
+    },
+    {
+      "device": "Xiaomi 15T Pro",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XOSTWXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOSTWXM/klimt_tw_global-ota_full-OS4.0.1.0.XOSTWXM-user-17.0-b5ff0aae8c.zip"
+    },
+    {
+      "device": "Xiaomi 15",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XOCTWXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOCTWXM/dada_tw_global-ota_full-OS4.0.1.0.XOCTWXM-user-17.0-85bfe8fa86.zip"
+    },
+    {
+      "device": "Xiaomi Pad Mini",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XAOTWXM",
+      "status": "Stable",
+      "date": "2026-12-14",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XAOTWXM/turner_tw_global-ota_full-OS4.0.1.0.XAOTWXM-user-17.0-cac59eaf0b.zip"
+    },
+    {
+      "device": "POCO X8 Pro Max",
+      "brand": "POCO",
+      "region": "India",
+      "build": "OS4.0.1.0.XPLINXM",
+      "status": "Stable",
+      "date": "2026-12-13",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPLINXM/dash_in_global-ota_full-OS4.0.1.0.XPLINXM-user-17.0-db6ffb0329.zip"
+    },
+    {
+      "device": "Redmi 17 / POCO C95 Pro",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.6.0.XDTMIXM",
+      "status": "Stable",
+      "date": "2026-12-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XDTMIXM/leedsa_global-ota_full-OS4.0.6.0.XDTMIXM-user-17.0-01d6d5b9f0.zip"
+    },
+    {
+      "device": "Redmi Note 17 4G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.5.0.XBUMIXM",
+      "status": "Stable",
+      "date": "2026-12-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XBUMIXM/zephyr_global-ota_full-OS4.0.5.0.XBUMIXM-user-17.0-12f9abd297.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.8.0.XFRMIXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XFRMIXM/hongkong_global-ota_full-OS4.0.8.0.XFRMIXM-user-17.0-6926f870b9.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.8.0.XEOMIXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XEOMIXM/madrid_global-ota_full-OS4.0.8.0.XEOMIXM-user-17.0-c53ad24b48.zip"
+    },
+    {
+      "device": "Redmi Note 17 Pro 5G / POCO X8",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.8.0.XDQMIXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XDQMIXM/iolite_global-ota_full-OS4.0.8.0.XDQMIXM-user-17.0-bbabcb2393.zip"
+    },
+    {
+      "device": "Xiaomi Pad 7 Pro",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.4.0.XOYMIXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOYMIXM/muyu_global-ota_full-OS4.0.4.0.XOYMIXM-user-17.0-c2e0e702c2.zip"
+    },
+    {
+      "device": "POCO F9 Ultra",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.4.0.XGNMIXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XGNMIXM/songyuan_global-ota_full-OS4.0.4.0.XGNMIXM-user-17.0-edda34d034.zip"
+    },
+    {
+      "device": "POCO F7",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.3.0.XOLMIXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XOLMIXM/onyx_global-ota_full-OS4.0.3.0.XOLMIXM-user-17.0-8f14ea0ad2.zip"
+    },
+    {
+      "device": "MIX Flip",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.3.0.XNICNXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XNICNXM/ruyi-ota_full-OS4.0.3.0.XNICNXM-user-17.0-dfa4508eb5.zip"
+    },
+    {
+      "device": "POCO F7",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XOLEUXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOLEUXM/onyx_eea_global-ota_full-OS4.0.2.0.XOLEUXM-user-17.0-f5fbc18c2b.zip"
+    },
+    {
+      "device": "Xiaomi Pad 9 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.12.0.XFPCNXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.12.0.XFPCNXM/shuntian-ota_full-OS4.0.12.0.XFPCNXM-user-17.0-96973b9a0b.zip"
+    },
+    {
+      "device": "Redmi Note 15 Pro 4G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.11.0.XPFMIXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.11.0.XPFMIXM/charoite_global-ota_full-OS4.0.11.0.XPFMIXM-user-17.0-265f65834d.zip"
+    },
+    {
+      "device": "POCO X8 Pro Max",
+      "brand": "POCO",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XPLRUXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPLRUXM/dash_ru_global-ota_full-OS4.0.1.0.XPLRUXM-user-17.0-8adf6105a3.zip"
+    },
+    {
+      "device": "POCO X8 Pro Max",
+      "brand": "POCO",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XPLIDXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPLIDXM/dash_id_global-ota_full-OS4.0.1.0.XPLIDXM-user-17.0-ba7f003fda.zip"
+    },
+    {
+      "device": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "region": "India",
+      "build": "OS4.0.1.0.XPAINXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPAINXM/nezha_in_global-ota_full-OS4.0.1.0.XPAINXM-user-17.0-258ee99378.zip"
+    },
+    {
+      "device": "POCO F7 Pro",
+      "brand": "POCO",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XOKTWXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOKTWXM/zorn_tw_global-ota_full-OS4.0.1.0.XOKTWXM-user-17.0-f9117548c1.zip"
+    },
+    {
+      "device": "POCO F7 Pro",
+      "brand": "POCO",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XOKRUXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOKRUXM/zorn_ru_global-ota_full-OS4.0.1.0.XOKRUXM-user-17.0-edd636a4d8.zip"
+    },
+    {
+      "device": "POCO F7 Pro",
+      "brand": "POCO",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XOKIDXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOKIDXM/zorn_id_global-ota_full-OS4.0.1.0.XOKIDXM-user-17.0-9896a650a4.zip"
+    },
+    {
+      "device": "Xiaomi 15",
+      "brand": "Xiaomi",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XOCRUXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOCRUXM/dada_ru_global-ota_full-OS4.0.1.0.XOCRUXM-user-17.0-69e9d08389.zip"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XOATWXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOATWXM/xuanyuan_tw_global-ota_full-OS4.0.1.0.XOATWXM-user-17.0-1815f108fa.zip"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XOARUXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOARUXM/xuanyuan_ru_global-ota_full-OS4.0.1.0.XOARUXM-user-17.0-ca5faf5930.zip"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XOAIDXM",
+      "status": "Stable",
+      "date": "2026-12-11",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOAIDXM/xuanyuan_id_global-ota_full-OS4.0.1.0.XOAIDXM-user-17.0-006d592353.zip"
+    },
+    {
+      "device": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.6.0.XPAMIXM",
+      "status": "Stable",
+      "date": "2026-12-10",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPAMIXM/nezha_global-ota_full-OS4.0.6.0.XPAMIXM-user-17.0-91edc9badd.zip"
+    },
+    {
+      "device": "POCO F9 Pro",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.5.0.XPIMIXM",
+      "status": "Stable",
+      "date": "2026-12-10",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XPIMIXM/athens_global-ota_full-OS4.0.5.0.XPIMIXM-user-17.0-cdf64cfefb.zip"
+    },
+    {
+      "device": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.4.0.XPCEUXM",
+      "status": "Stable",
+      "date": "2026-12-10",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XPCEUXM/pudding_eea_global-ota_full-OS4.0.4.0.XPCEUXM-user-17.0-792549ff97.zip"
+    },
+    {
+      "device": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.4.0.XPAEUXM",
+      "status": "Stable",
+      "date": "2026-12-10",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XPAEUXM/nezha_eea_global-ota_full-OS4.0.4.0.XPAEUXM-user-17.0-9547f6b4f3.zip"
+    },
+    {
+      "device": "POCO F7 Pro",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.4.0.XOKMIXM",
+      "status": "Stable",
+      "date": "2026-12-10",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOKMIXM/zorn_global-ota_full-OS4.0.4.0.XOKMIXM-user-17.0-6acf119120.zip"
+    },
+    {
+      "device": "Xiaomi Pad Mini",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.4.0.XAOMIXM",
+      "status": "Stable",
+      "date": "2026-12-10",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XAOMIXM/turner_global-ota_full-OS4.0.4.0.XAOMIXM-user-17.0-31348f430f.zip"
+    },
+    {
+      "device": "Xiaomi 17 Pro Max",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.10.0.XPBCNXM",
+      "status": "Stable",
+      "date": "2026-12-10",
+      "url": "https://cdnorg.d.miui.com/OS4.0.10.0.XPBCNXM/popsicle-ota_full-OS4.0.10.0.XPBCNXM-user-17.0-8560e0569b.zip"
+    },
+    {
+      "device": "Xiaomi 17 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.10.0.XBLCNXM",
+      "status": "Stable",
+      "date": "2026-12-10",
+      "url": "https://cdnorg.d.miui.com/OS4.0.10.0.XBLCNXM/pandora-ota_full-OS4.0.10.0.XBLCNXM-user-17.0-2d898abc2b.zip"
+    },
+    {
+      "device": "Redmi K80 Pro / POCO F7 Ultra",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XOMEUXM",
+      "status": "Stable",
+      "date": "2026-12-10",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOMEUXM/miro_eea_global-ota_full-OS4.0.1.0.XOMEUXM-user-17.0-4970f4a795.zip"
+    },
+    {
+      "device": "Redmi K90 Max",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.7.0.XAACNXM",
+      "status": "Stable",
+      "date": "2026-12-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XAACNXM/prague-ota_full-OS4.0.7.0.XAACNXM-user-17.0-0458193b60.zip"
+    },
+    {
+      "device": "Redmi K90 Pro Max / POCO F8 Ultra",
+      "brand": "POCO",
+      "region": "Indonesia",
+      "build": "OS4.0.2.0.XPMIDXM",
+      "status": "Stable",
+      "date": "2026-12-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPMIDXM/myron_id_global-ota_full-OS4.0.2.0.XPMIDXM-user-17.0-3cbb20d8f3.zip"
+    },
+    {
+      "device": "Xiaomi 14",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.2.0.XNCMIXM",
+      "status": "Stable",
+      "date": "2026-12-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNCMIXM/houji_global-ota_full-OS4.0.2.0.XNCMIXM-user-17.0-73cf8572a1.zip"
+    },
+    {
+      "device": "Xiaomi 14",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XNCEUXM",
+      "status": "Stable",
+      "date": "2026-12-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNCEUXM/houji_eea_global-ota_full-OS4.0.2.0.XNCEUXM-user-17.0-fd8406630d.zip"
+    },
+    {
+      "device": "Xiaomi 17T",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XPTIDXM",
+      "status": "Stable",
+      "date": "2026-12-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPTIDXM/chagall_id_global-ota_full-OS4.0.1.0.XPTIDXM-user-17.0-2775003b8f.zip"
+    },
+    {
+      "device": "Redmi K80 Pro / POCO F7 Ultra",
+      "brand": "POCO",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XOMTWXM",
+      "status": "Stable",
+      "date": "2026-12-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOMTWXM/miro_tw_global-ota_full-OS4.0.1.0.XOMTWXM-user-17.0-8373410ea4.zip"
+    },
+    {
+      "device": "Redmi K80 Pro / POCO F7 Ultra",
+      "brand": "POCO",
+      "region": "Turkey",
+      "build": "OS4.0.1.0.XOMTRXM",
+      "status": "Stable",
+      "date": "2026-12-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOMTRXM/miro_tr_global-ota_full-OS4.0.1.0.XOMTRXM-user-17.0-457d165688.zip"
+    },
+    {
+      "device": "Redmi K80 Pro / POCO F7 Ultra",
+      "brand": "POCO",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XOMRUXM",
+      "status": "Stable",
+      "date": "2026-12-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOMRUXM/miro_ru_global-ota_full-OS4.0.1.0.XOMRUXM-user-17.0-4996424a5c.zip"
+    },
+    {
+      "device": "Redmi K80 Pro / POCO F7 Ultra",
+      "brand": "POCO",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XOMIDXM",
+      "status": "Stable",
+      "date": "2026-12-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOMIDXM/miro_id_global-ota_full-OS4.0.1.0.XOMIDXM-user-17.0-407ae20119.zip"
+    },
+    {
+      "device": "POCO X7 Pro",
+      "brand": "POCO",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XOJRUXM",
+      "status": "Stable",
+      "date": "2026-12-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOJRUXM/rodin_ru_global-ota_full-OS4.0.1.0.XOJRUXM-user-17.0-9ff3054ea1.zip"
+    },
+    {
+      "device": "Redmi Note 15 5G / POCO M8 5G",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.9.0.XPQMIXM",
+      "status": "Stable",
+      "date": "2026-12-08",
+      "url": "https://cdnorg.d.miui.com/OS4.0.9.0.XPQMIXM/kunzite_global-ota_full-OS4.0.9.0.XPQMIXM-user-17.0-0071ea1612.zip"
+    },
+    {
+      "device": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.9.0.XPACNXM",
+      "status": "Stable",
+      "date": "2026-12-08",
+      "url": "https://cdnorg.d.miui.com/OS4.0.9.0.XPACNXM/nezha-ota_full-OS4.0.9.0.XPACNXM-user-17.0-6216fd8644.zip"
+    },
+    {
+      "device": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.8.0.XPCCNXM",
+      "status": "Stable",
+      "date": "2026-12-08",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XPCCNXM/pudding-ota_full-OS4.0.8.0.XPCCNXM-user-17.0-bcf7cb3405.zip"
+    },
+    {
+      "device": "Xiaomi Pad 7 Ultra",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.6.0.XOXCNXM",
+      "status": "Stable",
+      "date": "2026-12-08",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XOXCNXM/jinghu-ota_full-OS4.0.6.0.XOXCNXM-user-17.0-edf6d4521a.zip"
+    },
+    {
+      "device": "Redmi 17 / POCO C95 Pro",
+      "brand": "POCO",
+      "region": "Turkey",
+      "build": "OS4.0.1.0.XDTTRXM",
+      "status": "Stable",
+      "date": "2026-12-08",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XDTTRXM/leedsa_tr_global-ota_full-OS4.0.1.0.XDTTRXM-user-17.0-af88c67149.zip"
+    },
+    {
+      "device": "Redmi Turbo 3",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.3.0.XNPCNXM",
+      "status": "Stable",
+      "date": "2026-12-07",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XNPCNXM/peridot-ota_full-OS4.0.3.0.XNPCNXM-user-17.0-dd2f5f9e8d.zip"
+    },
+    {
+      "device": "Redmi K70 Ultra",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.2.0.XNNCNXM",
+      "status": "Stable",
+      "date": "2026-12-07",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNNCNXM/rothko-ota_full-OS4.0.2.0.XNNCNXM-user-17.0-725a316518.zip"
+    },
+    {
+      "device": "Redmi K70",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.2.0.XNKCNXM",
+      "status": "Stable",
+      "date": "2026-12-07",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNKCNXM/vermeer-ota_full-OS4.0.2.0.XNKCNXM-user-17.0-089177a947.zip"
+    },
+    {
+      "device": "Xiaomi Civi 4 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XNJCNXM",
+      "status": "Stable",
+      "date": "2026-12-07",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNJCNXM/chenfeng-ota_full-OS4.0.2.0.XNJCNXM-user-17.0-0f246adaa1.zip"
+    },
+    {
+      "device": "Redmi Note 15 Pro 4G",
+      "brand": "Redmi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XPFEUXM",
+      "status": "Stable",
+      "date": "2026-12-07",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPFEUXM/charoite_eea_global-ota_full-OS4.0.1.0.XPFEUXM-user-17.0-5fbfad4183.zip"
+    },
+    {
+      "device": "Redmi K70E",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.1.0.XNLCNXM",
+      "status": "Stable",
+      "date": "2026-12-07",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XNLCNXM/duchamp-ota_full-OS4.0.1.0.XNLCNXM-user-17.0-615c5c10a4.zip"
+    },
+    {
+      "device": "Xiaomi 14 Ultra",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XNAEUXM",
+      "status": "Stable",
+      "date": "2026-12-07",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XNAEUXM/aurora_eea_global-ota_full-OS4.0.1.0.XNAEUXM-user-17.0-1897ba36fb.zip"
+    },
+    {
+      "device": "Redmi 17 / POCO C95 Pro",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XDTEUXM",
+      "status": "Stable",
+      "date": "2026-12-07",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XDTEUXM/leedsa_eea_global-ota_full-OS4.0.1.0.XDTEUXM-user-17.0-4231111939.zip"
+    },
+    {
+      "device": "Redmi 17 5G",
+      "brand": "Redmi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XAVEUXM",
+      "status": "Stable",
+      "date": "2026-12-07",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XAVEUXM/steppe_eea_global-ota_full-OS4.0.1.0.XAVEUXM-user-17.0-c6211acef9.zip"
+    },
+    {
+      "device": "POCO F7 Pro",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XOKEUXM",
+      "status": "Stable",
+      "date": "2026-12-04",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOKEUXM/zorn_eea_global-ota_full-OS4.0.2.0.XOKEUXM-user-17.0-43c007dc1b.zip"
+    },
+    {
+      "device": "POCO X7 Pro",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.2.0.XOJMIXM",
+      "status": "Stable",
+      "date": "2026-12-04",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOJMIXM/rodin_global-ota_full-OS4.0.2.0.XOJMIXM-user-17.0-6c47a6158f.zip"
+    },
+    {
+      "device": "Redmi Note 14 Pro 4G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.2.0.XOFMIXM",
+      "status": "Stable",
+      "date": "2026-12-04",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOFMIXM/obsidian_global-ota_full-OS4.0.2.0.XOFMIXM-user-17.0-3ebc6443df.zip"
+    },
+    {
+      "device": "Xiaomi 15T Pro",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.7.0.XOSEUXM",
+      "status": "Stable",
+      "date": "2026-12-03",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XOSEUXM/klimt_eea_global-ota_full-OS4.0.7.0.XOSEUXM-user-17.0-fdeced3d39.zip"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.6.0.XPSCNXM",
+      "status": "Stable",
+      "date": "2026-12-03",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPSCNXM/warhol-ota_full-OS4.0.6.0.XPSCNXM-user-17.0-c877296ea5.zip"
+    },
+    {
+      "device": "Xiaomi 15T",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.5.0.XOEEUXM",
+      "status": "Stable",
+      "date": "2026-12-03",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XOEEUXM/goya_eea_global-ota_full-OS4.0.5.0.XOEEUXM-user-17.0-27f67ea9b3.zip"
+    },
+    {
+      "device": "Redmi K80 Ultra",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.4.0.XONCNXM",
+      "status": "Stable",
+      "date": "2026-12-03",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XONCNXM/dali-ota_full-OS4.0.4.0.XONCNXM-user-17.0-7b98223393.zip"
+    },
+    {
+      "device": "POCO X8 Pro",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.3.0.XPJMIXM",
+      "status": "Stable",
+      "date": "2026-12-03",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XPJMIXM/klee_global-ota_full-OS4.0.3.0.XPJMIXM-user-17.0-0cb6df9d45.zip"
+    },
+    {
+      "device": "Redmi Note 14 5G / POCO M7 Pro 5G",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XOQEUXM",
+      "status": "Stable",
+      "date": "2026-12-03",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOQEUXM/beryl_eea_global-ota_full-OS4.0.1.0.XOQEUXM-user-17.0-733b6d6f3d.zip"
+    },
+    {
+      "device": "Redmi Note 14S",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.1.0.XFOMIXM",
+      "status": "Stable",
+      "date": "2026-12-03",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XFOMIXM/emerald_r_global-ota_full-OS4.0.1.0.XFOMIXM-user-17.0-5f10ca66fc.zip"
+    },
+    {
+      "device": "MIX Flip 2",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XOHCNXM",
+      "status": "Stable",
+      "date": "2026-12-02",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XOHCNXM/bixi-ota_full-OS4.0.5.0.XOHCNXM-user-17.0-63d49b57d0.zip"
+    },
+    {
+      "device": "Redmi K80 Pro / POCO F7 Ultra",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.3.0.XOMMIXM",
+      "status": "Stable",
+      "date": "2026-12-02",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XOMMIXM/miro_global-ota_full-OS4.0.3.0.XOMMIXM-user-17.0-3ab0644b51.zip"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XPSTWXM",
+      "status": "Stable",
+      "date": "2026-12-02",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPSTWXM/warhol_tw_global-ota_full-OS4.0.1.0.XPSTWXM-user-17.0-3701da0174.zip"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "Turkey",
+      "build": "OS4.0.1.0.XPSTRXM",
+      "status": "Stable",
+      "date": "2026-12-02",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPSTRXM/warhol_tr_global-ota_full-OS4.0.1.0.XPSTRXM-user-17.0-db33d327dd.zip"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "Russia",
+      "build": "OS4.0.1.0.XPSRUXM",
+      "status": "Stable",
+      "date": "2026-12-02",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPSRUXM/warhol_ru_global-ota_full-OS4.0.1.0.XPSRUXM-user-17.0-4376b2ab32.zip"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XPSIDXM",
+      "status": "Stable",
+      "date": "2026-12-02",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPSIDXM/warhol_id_global-ota_full-OS4.0.1.0.XPSIDXM-user-17.0-63c617200b.zip"
+    },
+    {
+      "device": "Redmi K90 Pro Max / POCO F8 Ultra",
+      "brand": "POCO",
+      "region": "Taiwan",
+      "build": "OS4.0.1.0.XPMTWXM",
+      "status": "Stable",
+      "date": "2026-12-02",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPMTWXM/myron_tw_global-ota_full-OS4.0.1.0.XPMTWXM-user-17.0-05b5dcf568.zip"
+    },
+    {
+      "device": "Xiaomi 15",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.1.0.XOCIDXM",
+      "status": "Stable",
+      "date": "2026-12-02",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOCIDXM/dada_id_global-ota_full-OS4.0.1.0.XOCIDXM-user-17.0-122e8aab7d.zip"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.1.0.XOAMIXM",
+      "status": "Stable",
+      "date": "2026-12-02",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOAMIXM/xuanyuan_global-ota_full-OS4.0.1.0.XOAMIXM-user-17.0-9012583f77.zip"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "India",
+      "build": "OS4.0.1.0.XOAINXM",
+      "status": "Stable",
+      "date": "2026-12-02",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOAINXM/xuanyuan_in_global-ota_full-OS4.0.1.0.XOAINXM-user-17.0-7647d0cdb6.zip"
+    },
+    {
+      "device": "Redmi Turbo 5",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.8.0.XPJCNXM",
+      "status": "Stable",
+      "date": "2026-12-01",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XPJCNXM/klee-ota_full-OS4.0.8.0.XPJCNXM-user-17.0-60ffea5130.zip"
+    },
+    {
+      "device": "Redmi Turbo 4",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.5.0.XOJCNXM",
+      "status": "Stable",
+      "date": "2026-12-01",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XOJCNXM/rodin-ota_full-OS4.0.5.0.XOJCNXM-user-17.0-ca8be63449.zip"
+    },
+    {
+      "device": "Redmi Note 15 Pro 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.2.0.XPPCNXM",
+      "status": "Stable",
+      "date": "2026-12-01",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPPCNXM/lapis-ota_full-OS4.0.2.0.XPPCNXM-user-17.0-85d531fb54.zip"
+    },
+    {
+      "device": "MIX Fold 4",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XNVCNXM",
+      "status": "Stable",
+      "date": "2026-12-01",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNVCNXM/goku-ota_full-OS4.0.2.0.XNVCNXM-user-17.0-9825c6c893.zip"
+    },
+    {
+      "device": "Xiaomi 14T",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XNEEUXM",
+      "status": "Stable",
+      "date": "2026-12-01",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNEEUXM/degas_eea_global-ota_full-OS4.0.2.0.XNEEUXM-user-17.0-bdf04f57d5.zip"
+    },
+    {
+      "device": "Xiaomi 14",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XNCCNXM",
+      "status": "Stable",
+      "date": "2026-12-01",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNCCNXM/houji-ota_full-OS4.0.2.0.XNCCNXM-user-17.0-967212a3b0.zip"
+    },
+    {
+      "device": "Xiaomi 14 Pro / Ti",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XNBCNXM",
+      "status": "Stable",
+      "date": "2026-12-01",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNBCNXM/shennong-ota_full-OS4.0.2.0.XNBCNXM-user-17.0-5f60e1d828.zip"
+    },
+    {
+      "device": "Xiaomi 14 Ultra",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XNACNXM",
+      "status": "Stable",
+      "date": "2026-12-01",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XNACNXM/aurora-ota_full-OS4.0.2.0.XNACNXM-user-17.0-738eed61aa.zip"
+    },
+    {
+      "device": "Xiaomi 15S Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.6.0.XODCNXM",
+      "status": "Stable",
+      "date": "2026-11-30",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XODCNXM/dijun-ota_full-OS4.0.6.0.XODCNXM-user-17.0-8e120ae1af.zip"
+    },
+    {
+      "device": "Redmi Pad 2 Pro",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.5.0.XPWCNXM",
+      "status": "Stable",
+      "date": "2026-11-30",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XPWCNXM/flute-ota_full-OS4.0.5.0.XPWCNXM-user-17.0-5c61592bb7.zip"
+    },
+    {
+      "device": "Redmi K80",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.5.0.XOKCNXM",
+      "status": "Stable",
+      "date": "2026-11-30",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XOKCNXM/zorn-ota_full-OS4.0.5.0.XOKCNXM-user-17.0-ecda0c34a8.zip"
+    },
+    {
+      "device": "Xiaomi 15 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XOBCNXM",
+      "status": "Stable",
+      "date": "2026-11-30",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XOBCNXM/haotian-ota_full-OS4.0.5.0.XOBCNXM-user-17.0-0af777b82c.zip"
+    },
+    {
+      "device": "Redmi Pad 2 Pro 5G",
+      "brand": "Redmi",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XPXEUXM",
+      "status": "Stable",
+      "date": "2026-11-30",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPXEUXM/organ_eea_global-ota_full-OS4.0.2.0.XPXEUXM-user-17.0-fa5b176996.zip"
+    },
+    {
+      "device": "Redmi Pad 2 Pro / POCO Pad M1",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XPWEUXM",
+      "status": "Stable",
+      "date": "2026-11-30",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPWEUXM/flute_eea_global-ota_full-OS4.0.2.0.XPWEUXM-user-17.0-7e10660395.zip"
+    },
+    {
+      "device": "Redmi Note 15 4G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.8.0.XPGMIXM",
+      "status": "Stable",
+      "date": "2026-11-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XPGMIXM/spinel_global-ota_full-OS4.0.8.0.XPGMIXM-user-17.0-d019887261.zip"
+    },
+    {
+      "device": "Redmi K90",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.7.0.XPKCNXM",
+      "status": "Stable",
+      "date": "2026-11-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XPKCNXM/annibale-ota_full-OS4.0.7.0.XPKCNXM-user-17.0-a54fa9e0f5.zip"
+    },
+    {
+      "device": "Xiaomi 15",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XOCCNXM",
+      "status": "Stable",
+      "date": "2026-11-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XOCCNXM/dada-ota_full-OS4.0.5.0.XOCCNXM-user-17.0-58e6178eac.zip"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XOACNXM",
+      "status": "Stable",
+      "date": "2026-11-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XOACNXM/xuanyuan-ota_full-OS4.0.5.0.XOACNXM-user-17.0-20e202bc2b.zip"
+    },
+    {
+      "device": "Redmi K80 Pro",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.4.0.XOMCNXM",
+      "status": "Stable",
+      "date": "2026-11-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOMCNXM/miro-ota_full-OS4.0.4.0.XOMCNXM-user-17.0-b1af61d64f.zip"
+    },
+    {
+      "device": "Redmi K Pad",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.4.0.XAOCNXM",
+      "status": "Stable",
+      "date": "2026-11-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XAOCNXM/turner-ota_full-OS4.0.4.0.XAOCNXM-user-17.0-8daf83f369.zip"
+    },
+    {
+      "device": "Xiaomi Civi 5 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.3.0.XOICNXM",
+      "status": "Stable",
+      "date": "2026-11-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XOICNXM/luming-ota_full-OS4.0.3.0.XOICNXM-user-17.0-b58f621c30.zip"
+    },
+    {
+      "device": "Redmi Note 15 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.2.0.XPQCNXM",
+      "status": "Stable",
+      "date": "2026-11-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPQCNXM/kunzite-ota_full-OS4.0.2.0.XPQCNXM-user-17.0-296e040824.zip"
+    },
+    {
+      "device": "Redmi Note 15 Pro+ 5G",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.1.0.XPRCNXM",
+      "status": "Stable",
+      "date": "2026-11-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPRCNXM/flourite-ota_full-OS4.0.1.0.XPRCNXM-user-17.0-c6fa02ae66.zip"
+    },
+    {
+      "device": "Xiaomi Pad 7 / POCO Pad X1",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XOZEUXM",
+      "status": "Stable",
+      "date": "2026-11-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOZEUXM/uke_eea_global-ota_full-OS4.0.1.0.XOZEUXM-user-17.0-058484b354.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "Japan",
+      "build": "OS4.0.4.0.XFRJPXM",
+      "status": "Stable",
+      "date": "2026-11-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XFRJPXM/hongkong_jp_global-ota_full-OS4.0.4.0.XFRJPXM-user-17.0-ea00709775.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "Japan",
+      "build": "OS4.0.4.0.XEOJPXM",
+      "status": "Stable",
+      "date": "2026-11-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XEOJPXM/madrid_jp_global-ota_full-OS4.0.4.0.XEOJPXM-user-17.0-8c82042cc1.zip"
+    },
+    {
+      "device": "Redmi K90 / POCO F8 Pro",
+      "brand": "POCO",
+      "region": "Turkey",
+      "build": "OS4.0.2.0.XPKTRXM",
+      "status": "Stable",
+      "date": "2026-11-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPKTRXM/annibale_tr_global-ota_full-OS4.0.2.0.XPKTRXM-user-17.0-3c2e55be8f.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "Russia",
+      "build": "OS4.0.2.0.XFRRUXM",
+      "status": "Stable",
+      "date": "2026-11-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XFRRUXM/hongkong_ru_global-ota_full-OS4.0.2.0.XFRRUXM-user-17.0-72d88fe46d.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.2.0.XEOTWXM",
+      "status": "Stable",
+      "date": "2026-11-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XEOTWXM/madrid_tw_global-ota_full-OS4.0.2.0.XEOTWXM-user-17.0-b65ce259ea.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "Russia",
+      "build": "OS4.0.2.0.XEORUXM",
+      "status": "Stable",
+      "date": "2026-11-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XEORUXM/madrid_ru_global-ota_full-OS4.0.2.0.XEORUXM-user-17.0-2eef670300.zip"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XPSEUXM",
+      "status": "Stable",
+      "date": "2026-11-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPSEUXM/warhol_eea_global-ota_full-OS4.0.1.0.XPSEUXM-user-17.0-1fc57b9da1.zip"
+    },
+    {
+      "device": "POCO X7 Pro",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.1.0.XOJEUXM",
+      "status": "Stable",
+      "date": "2026-11-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XOJEUXM/rodin_eea_global-ota_full-OS4.0.1.0.XOJEUXM-user-17.0-2687b032ac.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "Taiwan",
+      "build": "OS4.0.2.0.XFRTWXM",
+      "status": "Stable",
+      "date": "2026-11-25",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XFRTWXM/hongkong_tw_global-ota_full-OS4.0.2.0.XFRTWXM-user-17.0-d3547df5d7.zip"
+    },
+    {
+      "device": "Redmi K90 Pro Max",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.8.0.XPMCNXM",
+      "status": "Stable",
+      "date": "2026-11-24",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XPMCNXM/myron-ota_full-OS4.0.8.0.XPMCNXM-user-17.0-ca83a8bdc4.zip"
+    },
+    {
+      "device": "Xiaomi 17 Max",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XAFCNXM",
+      "status": "Stable",
+      "date": "2026-11-24",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XAFCNXM/byron-ota_full-OS4.0.5.0.XAFCNXM-user-17.0-f216b9cab2.zip"
+    },
+    {
+      "device": "Redmi K90 / POCO F8 Pro",
+      "brand": "POCO",
+      "region": "Taiwan",
+      "build": "OS4.0.2.0.XPKTWXM",
+      "status": "Stable",
+      "date": "2026-11-23",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPKTWXM/annibale_tw_global-ota_full-OS4.0.2.0.XPKTWXM-user-17.0-674a5e9882.zip"
+    },
+    {
+      "device": "Redmi 15C 5G / 15R 5G / 17C 5G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.8.0.XPOMIXM",
+      "status": "Stable",
+      "date": "2026-11-22",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XPOMIXM/tornado_global-ota_full-OS4.0.8.0.XPOMIXM-user-17.0-2e65cd863e.zip"
+    },
+    {
+      "device": "Xiaomi Pad 8 Pro",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.9.0.XPYEUXM",
+      "status": "Stable",
+      "date": "2026-11-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.9.0.XPYEUXM/piano_eea_global-ota_full-OS4.0.9.0.XPYEUXM-user-17.0-46a1fae206.zip"
+    },
+    {
+      "device": "Redmi Note 15 Pro+ 5G / POCO M8 Pro 5G",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.9.0.XPREUXM",
+      "status": "Stable",
+      "date": "2026-11-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.9.0.XPREUXM/flourite_eea_global-ota_full-OS4.0.9.0.XPREUXM-user-17.0-353ed87d14.zip"
+    },
+    {
+      "device": "Xiaomi Pad 8 / Xiaomi Pad 9",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.8.0.XPZEUXM",
+      "status": "Stable",
+      "date": "2026-11-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XPZEUXM/yupei_eea_global-ota_full-OS4.0.8.0.XPZEUXM-user-17.0-0b865fe1de.zip"
+    },
+    {
+      "device": "Xiaomi 17T",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.8.0.XPTEUXM",
+      "status": "Stable",
+      "date": "2026-11-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XPTEUXM/chagall_eea_global-ota_full-OS4.0.8.0.XPTEUXM-user-17.0-b8b15216d9.zip"
+    },
+    {
+      "device": "POCO X8 Pro",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.8.0.XPJEUXM",
+      "status": "Stable",
+      "date": "2026-11-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XPJEUXM/klee_eea_global-ota_full-OS4.0.8.0.XPJEUXM-user-17.0-43ceacf96c.zip"
+    },
+    {
+      "device": "Xiaomi 15",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.8.0.XOCEUXM",
+      "status": "Stable",
+      "date": "2026-11-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XOCEUXM/dada_eea_global-ota_full-OS4.0.8.0.XOCEUXM-user-17.0-be0cdec0af.zip"
+    },
+    {
+      "device": "POCO X8 Pro Max",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.7.0.XPLEUXM",
+      "status": "Stable",
+      "date": "2026-11-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XPLEUXM/dash_eea_global-ota_full-OS4.0.7.0.XPLEUXM-user-17.0-a2cd7ad955.zip"
+    },
+    {
+      "device": "Redmi K90 / POCO F8 Pro",
+      "brand": "POCO",
+      "region": "Russia",
+      "build": "OS4.0.2.0.XPKRUXM",
+      "status": "Stable",
+      "date": "2026-11-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPKRUXM/annibale_ru_global-ota_full-OS4.0.2.0.XPKRUXM-user-17.0-7fd49f6f2c.zip"
+    },
+    {
+      "device": "Redmi K90 / POCO F8 Pro",
+      "brand": "POCO",
+      "region": "Indonesia",
+      "build": "OS4.0.2.0.XPKIDXM",
+      "status": "Stable",
+      "date": "2026-11-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPKIDXM/annibale_id_global-ota_full-OS4.0.2.0.XPKIDXM-user-17.0-2b7bbb2001.zip"
+    },
+    {
+      "device": "Redmi K90 / POCO F8 Pro",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.2.0.XPKEUXM",
+      "status": "Stable",
+      "date": "2026-11-20",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPKEUXM/annibale_eea_global-ota_full-OS4.0.2.0.XPKEUXM-user-17.0-1fd5aabf11.zip"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.8.0.XOAEUXM",
+      "status": "Stable",
+      "date": "2026-11-19",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XOAEUXM/xuanyuan_eea_global_images_OS4.0.8.0.XOAEUXM_20261119.0000.00_17.0_eea_63dafb110e.tgz"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.6.0.XPSMIXM",
+      "status": "Stable",
+      "date": "2026-11-19",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPSMIXM/warhol_global_images_OS4.0.6.0.XPSMIXM_20261119.0000.00_17.0_global_c9ec44ecca.tgz"
+    },
+    {
+      "device": "Xiaomi Pad 8 / Xiaomi Pad 9",
+      "brand": "Xiaomi",
+      "region": "Global",
+      "build": "OS4.0.2.0.XPZMIXM",
+      "status": "Stable",
+      "date": "2026-11-19",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPZMIXM/yupei_global_images_OS4.0.2.0.XPZMIXM_20261119.0000.00_17.0_global_29d49dac5e.tgz"
+    },
+    {
+      "device": "Redmi 15C / POCO C85",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.8.0.XBNMIXM",
+      "status": "Stable",
+      "date": "2026-11-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XBNMIXM/dew_global_images_OS4.0.8.0.XBNMIXM_20261118.0000.00_17.0_global_e1e4203eee.tgz"
+    },
+    {
+      "device": "Redmi 17 5G",
+      "brand": "Redmi",
+      "region": "Global",
+      "build": "OS4.0.6.0.XAVMIXM",
+      "status": "Stable",
+      "date": "2026-11-18",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XAVMIXM/steppe_global_images_OS4.0.6.0.XAVMIXM_20261118.0000.00_17.0_global_1e0461493d.tgz"
+    },
+    {
+      "device": "Xiaomi Pad 7 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.4.0.XOYCNXM",
+      "status": "Stable",
+      "date": "2026-11-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOYCNXM/muyu_images_OS4.0.4.0.XOYCNXM_20261117.0000.00_17.0_cn_8306d3c307.tgz"
+    },
+    {
+      "device": "POCO X8 Pro Max",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.2.0.XPLMIXM",
+      "status": "Stable",
+      "date": "2026-11-17",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPLMIXM/dash_global_images_OS4.0.2.0.XPLMIXM_20261117.0000.00_17.0_global_40d84ad688.tgz"
+    },
+    {
+      "device": "Redmi Turbo 4 Pro",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.4.0.XOLCNXM",
+      "status": "Stable",
+      "date": "2026-11-16",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOLCNXM/onyx-ota_full-OS4.0.4.0.XOLCNXM-user-17.0-0343091c69.zip"
+    },
+    {
+      "device": "Redmi K90 / POCO F8 Pro",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.6.0.XPKMIXM",
+      "status": "Stable",
+      "date": "2026-11-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPKMIXM/annibale_global-ota_full-OS4.0.6.0.XPKMIXM-user-17.0-443dc01540.zip"
+    },
+    {
+      "device": "Redmi K90 Pro Max / POCO F8 Ultra",
+      "brand": "POCO",
+      "region": "EEA",
+      "build": "OS4.0.3.0.XPMEUXM",
+      "status": "Stable",
+      "date": "2026-11-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XPMEUXM/myron_eea_global-ota_full-OS4.0.3.0.XPMEUXM-user-17.0-cb665a7536.zip"
+    },
+    {
+      "device": "Redmi K100 Pro Max",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.8.0.XGNCNXM",
+      "status": "Stable",
+      "date": "2026-11-13",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XGNCNXM/songyuan_images_OS4.0.8.0.XGNCNXM_20261113.0000.00_17.0_cn_2e07f5ce2f.tgz"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.7.0.XFREUXM",
+      "status": "Stable",
+      "date": "2026-11-13",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XFREUXM/hongkong_eea_global_images_OS4.0.7.0.XFREUXM_20261113.0000.00_17.0_eea_c01ca31d5d.tgz"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "EEA",
+      "build": "OS4.0.7.0.XEOEUXM",
+      "status": "Stable",
+      "date": "2026-11-13",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XEOEUXM/madrid_eea_global_images_OS4.0.7.0.XEOEUXM_20261113.0000.00_17.0_eea_7e308ad110.tgz"
+    },
+    {
+      "device": "MIX Flip 2",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.4.0.XOHCNXM",
+      "status": "Stable",
+      "date": "2026-11-13",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOHCNXM/bixi_images_OS4.0.4.0.XOHCNXM_20261113.0000.00_17.0_cn_7dc4f209b6.tgz"
+    },
+    {
+      "device": "Xiaomi Pad 7S Pro 12.5",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.6.0.XOTCNXM",
+      "status": "Stable",
+      "date": "2026-11-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XOTCNXM/violin-images-OS4.0.6.0.XOTCNXM-user-20261112.0000.00-17.0-cn-8dab5b9caa.tgz"
+    },
+    {
+      "device": "Redmi Turbo 5 Max",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.5.0.XPLCNXM",
+      "status": "Stable",
+      "date": "2026-11-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XPLCNXM/dash-ota_full-OS4.0.5.0.XPLCNXM-user-17.0-fe675e2fab.zip"
+    },
+    {
+      "device": "Xiaomi Pad 7 Ultra",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XOXCNXM",
+      "status": "Stable",
+      "date": "2026-11-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XOXCNXM/jinghu-images-OS4.0.5.0.XOXCNXM-user-20261112.0000.00-17.0-cn-070bc505ef.tgz"
+    },
+    {
+      "device": "Xiaomi 15S Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XODCNXM",
+      "status": "Stable",
+      "date": "2026-11-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XODCNXM/dijun-images-OS4.0.5.0.XODCNXM-user-20261112.0000.00-17.0-cn-9762886b1d.tgz"
+    },
+    {
+      "device": "Redmi Turbo 4",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.4.0.XOJCNXM",
+      "status": "Stable",
+      "date": "2026-11-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOJCNXM/rodin_images_OS4.0.4.0.XOJCNXM_20261112.0000.00_17.0_cn_2949ce2d4f.tgz"
+    },
+    {
+      "device": "Xiaomi 15",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.4.0.XOCCNXM",
+      "status": "Stable",
+      "date": "2026-11-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOCCNXM/dada_images_OS4.0.4.0.XOCCNXM_20261112.0000.00_17.0_cn_f6f15c910c.tgz"
+    },
+    {
+      "device": "Xiaomi 15 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.4.0.XOBCNXM",
+      "status": "Stable",
+      "date": "2026-11-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOBCNXM/haotian_images_OS4.0.4.0.XOBCNXM_20261112.0000.00_17.0_cn_24c87bcf80.tgz"
+    },
+    {
+      "device": "Xiaomi 15 Ultra",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.4.0.XOACNXM",
+      "status": "Stable",
+      "date": "2026-11-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOACNXM/xuanyuan_images_OS4.0.4.0.XOACNXM_20261112.0000.00_17.0_cn_ff7d783725.tgz"
+    },
+    {
+      "device": "Xiaomi Pad 9 Pro Max",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.21.0.XBMCNXM",
+      "status": "Stable",
+      "date": "2026-11-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.21.0.XBMCNXM/yingtian-images-OS4.0.21.0.XBMCNXM-user-20261112.0000.00-17.0-cn-1153028aee.tgz"
+    },
+    {
+      "device": "Redmi K90 Pro Max / POCO F8 Ultra",
+      "brand": "POCO",
+      "region": "Global",
+      "build": "OS4.0.2.0.XPMMIXM",
+      "status": "Stable",
+      "date": "2026-11-12",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XPMMIXM/myron_global_images_OS4.0.2.0.XPMMIXM_20261112.0000.00_17.0_global_539e59c871.tgz"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.2.0.XFRIDXM",
+      "status": "Stable",
+      "date": "2026-11-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XFRIDXM/hongkong_id_global_images_OS4.0.2.0.XFRIDXM_20261109.0000.00_17.0_id_88dce46701.tgz"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "Indonesia",
+      "build": "OS4.0.2.0.XEOIDXM",
+      "status": "Stable",
+      "date": "2026-11-09",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XEOIDXM/madrid_id_global_images_OS4.0.2.0.XEOIDXM_20261109.0000.00_17.0_id_010c2d3a1e.tgz"
+    },
+    {
+      "device": "Redmi Turbo 5",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.5.0.XPJCNXM",
+      "status": "Stable",
+      "date": "2026-11-06",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XPJCNXM/klee_images_OS4.0.5.0.XPJCNXM_20261106.0000.00_17.0_cn_ff1748e9e3.tgz"
+    },
+    {
+      "device": "Xiaomi Pad 7",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.4.0.XOZCNXM",
+      "status": "Stable",
+      "date": "2026-11-06",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XOZCNXM/uke_images_OS4.0.4.0.XOZCNXM_20261106.0000.00_17.0_cn_c5b014891d.tgz"
+    },
+    {
+      "device": "Redmi K80 Pro",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.3.0.XOMCNXM",
+      "status": "Stable",
+      "date": "2026-11-06",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XOMCNXM/miro_images_OS4.0.3.0.XOMCNXM_20261106.0000.00_17.0_cn_1e709e50a4.tgz"
+    },
+    {
+      "device": "Redmi K80",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.3.0.XOKCNXM",
+      "status": "Stable",
+      "date": "2026-11-06",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XOKCNXM/zorn_images_OS4.0.3.0.XOKCNXM_20261106.0000.00_17.0_cn_f09f6ec2fb.tgz"
+    },
+    {
+      "device": "Redmi K Pad",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.3.0.XAOCNXM",
+      "status": "Stable",
+      "date": "2026-11-06",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XAOCNXM/turner_images_OS4.0.3.0.XAOCNXM_20261106.0000.00_17.0_cn_7228bb8449.tgz"
+    },
+    {
+      "device": "Xiaomi Civi 5 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.2.0.XOICNXM",
+      "status": "Stable",
+      "date": "2026-11-06",
+      "url": "https://cdnorg.d.miui.com/OS4.0.2.0.XOICNXM/luming_images_OS4.0.2.0.XOICNXM_20261106.0000.00_17.0_cn_4b9c00d407.tgz"
+    },
+    {
+      "device": "Xiaomi 17T",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XPTCNXM",
+      "status": "Stable",
+      "date": "2026-11-05",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XPTCNXM/chagall_images_OS4.0.5.0.XPTCNXM_20261105.0000.00_17.0_cn_ff69edf650.tgz"
+    },
+    {
+      "device": "Xiaomi 17 Ultra",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.7.0.XPACNXM",
+      "status": "Stable",
+      "date": "2026-11-04",
+      "url": "https://cdnorg.d.miui.com/OS4.0.7.0.XPACNXM/nezha_images_OS4.0.7.0.XPACNXM_20261104.0000.00_17.0_cn_af9e5e3646.tgz"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "Japan",
+      "build": "OS4.0.3.0.XFRJPXM",
+      "status": "Stable",
+      "date": "2026-11-04",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XFRJPXM/hongkong_jp_global_images_OS4.0.3.0.XFRJPXM_20261104.0000.00_17.0_jp_45743d145f.tgz"
+    },
+    {
+      "device": "Xiaomi Pad 8 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.6.0.XPYCNXM",
+      "status": "Stable",
+      "date": "2026-11-03",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPYCNXM/piano-ota_full-OS4.0.6.0.XPYCNXM-user-17.0-96dbee09b8.zip"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "Japan",
+      "build": "OS4.0.3.0.XEOJPXM",
+      "status": "Stable",
+      "date": "2026-11-03",
+      "url": "https://cdnorg.d.miui.com/OS4.0.3.0.XEOJPXM/madrid_jp_global_images_OS4.0.3.0.XEOJPXM_20261103.0000.00_17.0_jp_32e5b93efd.tgz"
+    },
+    {
+      "device": "Redmi K90 Ultra",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.8.0.XHPCNXM",
+      "status": "Stable",
+      "date": "2026-10-30",
+      "url": "https://cdnorg.d.miui.com/OS4.0.8.0.XHPCNXM/warsaw_images_OS4.0.8.0.XHPCNXM_20261030.0000.00_17.0_cn_d507a3debd.tgz"
+    },
+    {
+      "device": "Xiaomi 18 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.29.0.XFRCNXM",
+      "status": "Stable",
+      "date": "2026-10-30",
+      "url": "https://cdnorg.d.miui.com/OS4.0.29.0.XFRCNXM/hongkong_images_OS4.0.29.0.XFRCNXM_20261030.0000.00_17.0_cn_33361a8be7.tgz"
+    },
+    {
+      "device": "Xiaomi 18 Pro Max",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.29.0.XEOCNXM",
+      "status": "Stable",
+      "date": "2026-10-30",
+      "url": "https://cdnorg.d.miui.com/OS4.0.29.0.XEOCNXM/madrid_images_OS4.0.29.0.XEOCNXM_20261030.0000.00_17.0_cn_2a446d3828.tgz"
+    },
+    {
+      "device": "Redmi K90 Max",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.6.0.XAACNXM",
+      "status": "Stable",
+      "date": "2026-10-29",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XAACNXM/prague_images_OS4.0.6.0.XAACNXM_20261029.0000.00_17.0_cn_f4661c18a9.tgz"
+    },
+    {
+      "device": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XPSCNXM",
+      "status": "Stable",
+      "date": "2026-10-29",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XPSCNXM/warhol_images_OS4.0.5.0.XPSCNXM_20261029.0000.00_17.0_cn_995f663b67.tgz"
+    },
+    {
+      "device": "Redmi Turbo 5 Max",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.4.0.XPLCNXM",
+      "status": "Stable",
+      "date": "2026-10-29",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XPLCNXM/dash_images_OS4.0.4.0.XPLCNXM_20261029.0000.00_17.0_cn_78c4da91c0.tgz"
+    },
+    {
+      "device": "Redmi K Pad 2",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.4.0.XAKCNXM",
+      "status": "Stable",
+      "date": "2026-10-29",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XAKCNXM/yili_images_OS4.0.4.0.XAKCNXM_20261029.0000.00_17.0_cn_75527e6327.tgz"
+    },
+    {
+      "device": "Xiaomi 17 Max",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.4.0.XAFCNXM",
+      "status": "Stable",
+      "date": "2026-10-29",
+      "url": "https://cdnorg.d.miui.com/OS4.0.4.0.XAFCNXM/byron_images_OS4.0.4.0.XAFCNXM_20261029.0000.00_17.0_cn_d6bf8b2807.tgz"
+    },
+    {
+      "device": "Xiaomi Pad 8 / Xiaomi Pad 9",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.12.0.XPZCNXM",
+      "status": "Stable",
+      "date": "2026-10-27",
+      "url": "https://cdnorg.d.miui.com/OS4.0.12.0.XPZCNXM/yupei_images_OS4.0.12.0.XPZCNXM_20261027.0000.00_17.0_cn_5b54043530.tgz"
+    },
+    {
+      "device": "Redmi K90 Pro Max",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.6.0.XPMCNXM",
+      "status": "Stable",
+      "date": "2026-10-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPMCNXM/myron_images_OS4.0.6.0.XPMCNXM_20261026.0000.00_17.0_cn_f4b3c67d6d.tgz"
+    },
+    {
+      "device": "Redmi K90",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.6.0.XPKCNXM",
+      "status": "Stable",
+      "date": "2026-10-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPKCNXM/annibale_images_OS4.0.6.0.XPKCNXM_20261026.0000.00_17.0_cn_8129267a3b.tgz"
+    },
+    {
+      "device": "Redmi K100 Pro",
+      "brand": "Redmi",
+      "region": "China",
+      "build": "OS4.0.6.0.XPICNXM",
+      "status": "Stable",
+      "date": "2026-10-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPICNXM/athens_images_OS4.0.6.0.XPICNXM_20261026.0000.00_17.0_cn_8452ad1aa7.tgz"
+    },
+    {
+      "device": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.6.0.XPCCNXM",
+      "status": "Stable",
+      "date": "2026-10-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPCCNXM/pudding_images_OS4.0.6.0.XPCCNXM_20261026.0000.00_17.0_cn_0967ad552f.tgz"
+    },
+    {
+      "device": "Xiaomi 17 Pro Max",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.6.0.XPBCNXM",
+      "status": "Stable",
+      "date": "2026-10-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XPBCNXM/popsicle_images_OS4.0.6.0.XPBCNXM_20261026.0000.00_17.0_cn_35e32cc9f0.tgz"
+    },
+    {
+      "device": "Xiaomi 17 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.6.0.XBLCNXM",
+      "status": "Stable",
+      "date": "2026-10-26",
+      "url": "https://cdnorg.d.miui.com/OS4.0.6.0.XBLCNXM/pandora_images_OS4.0.6.0.XBLCNXM_20261026.0000.00_17.0_cn_d4b04e8cda.tgz"
+    },
+    {
+      "device": "Xiaomi Pad 8 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.5.0.XPYCNXM",
+      "status": "Stable",
+      "date": "2026-10-21",
+      "url": "https://cdnorg.d.miui.com/OS4.0.5.0.XPYCNXM/piano_images_OS4.0.5.0.XPYCNXM_20261021.0000.00_17.0_cn_c0c341fc72.tgz"
+    },
+    {
+      "device": "Xiaomi Pad 9 Pro",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.9.0.XFPCNXM",
+      "status": "Stable",
+      "date": "2026-10-15",
+      "url": "https://cdnorg.d.miui.com/OS4.0.9.0.XFPCNXM/shuntian_images_OS4.0.9.0.XFPCNXM_20261015.0000.00_17.0_cn_a55770750b.tgz"
+    },
+    {
+      "device": "Xiaomi 18 Fold",
+      "brand": "Xiaomi",
+      "region": "China",
+      "build": "OS4.0.21.0.XPNCNXM",
+      "status": "Stable",
+      "date": "2026-09-22",
+      "url": "https://cdnorg.d.miui.com/OS4.0.21.0.XPNCNXM/lhasa-images-OS4.0.21.0.XPNCNXM-user-20260922.0000.00-17.0-cn-d9d00ff071.tgz"
+    }
+  ]
+}
