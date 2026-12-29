@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT_DIR / "news.json"
+BUNDLE_FILE = ROOT_DIR / "data" / "bundle.js"
 
 FEEDS = [
     ("XiaomiTime Updates", "https://xiaomitime.com/category/updates/feed/"),
@@ -207,6 +208,22 @@ def fetch_feed(source: str, url: str) -> list:
     return parsed
 
 
+def write_static_bundle():
+    BUNDLE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    bundle = {}
+    for key, fname in (("devices", "devices.json"), ("apps", "apps.json"), ("news", "news.json")):
+        p = ROOT_DIR / fname
+        if p.exists():
+            try:
+                bundle[key] = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                bundle[key] = {}
+        else:
+            bundle[key] = {}
+    js = "window.__XIAOMI_HUB_DATA__ = " + json.dumps(bundle, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    BUNDLE_FILE.write_text(js, encoding="utf-8")
+
+
 def main():
     force = "--force" in sys.argv
     existing_articles = load_existing_articles()
@@ -243,6 +260,8 @@ def main():
     new_snap = json.dumps(final_articles, sort_keys=True, ensure_ascii=False)
     if old_snap == new_snap and OUTPUT_FILE.exists() and not force:
         print(f"No new HyperOS news articles detected ({len(final_articles)} cached). Skipping write.")
+        if not BUNDLE_FILE.exists():
+            write_static_bundle()
         return
 
     payload = {
@@ -254,6 +273,7 @@ def main():
         json.dump(payload, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
+    write_static_bundle()
     print(f"Saved {len(payload['articles'])} HyperOS news articles.")
 
 

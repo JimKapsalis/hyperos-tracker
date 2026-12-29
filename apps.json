@@ -1,0 +1,1835 @@
+{
+  "lastUpdated": "2026-12-29 09:56 UTC",
+  "apps": [
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "25.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/xiaomi-security/xiaomi-security-25-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Earphones",
+      "packageName": "com.mi.earphone",
+      "version": "16-4.0-4-20261202 (261202)",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/earphones/xiaomi-earphones-16-4-0-4-20261202-261202-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Clock",
+      "packageName": "com.android.deskclock",
+      "version": "18.38.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-clock/xiaomi-clock-18-38-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Calendar",
+      "packageName": "com.xiaomi.calendar",
+      "version": "18.0.2.8",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-calendar/xiaomi-calendar-18-0-2-8-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Cleaner",
+      "packageName": "com.miui.cleanmaster",
+      "version": "1073.0.261214.release",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-cleaner/mi-cleaner-1073-0-261214-release-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Notes",
+      "packageName": "com.miui.notes",
+      "version": "3.4.4.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-22",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-notes/xiaomi-notes-3-4-4-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi GetApps",
+      "packageName": "com.xiaomi.mipicks",
+      "version": "602-17.4.1.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-22",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/getapps/xiaomi-getapps-602-17-4-1-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "MiWallpaper",
+      "packageName": "com.miui.miwallpaper",
+      "version": "8.3.3-flip-ALPHA-12101604",
+      "branch": "Alpha",
+      "size": "",
+      "date": "2026-12-22",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/wallpaper/miwallpaper-8-3-3-flip-alpha-12101604-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "MiWallpaper",
+      "packageName": "com.miui.miwallpaper",
+      "version": "7.2.7-ALPHA-12161532",
+      "branch": "Alpha",
+      "size": "",
+      "date": "2026-12-22",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/wallpaper/miwallpaper-7-2-7-alpha-12161532-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Calculator",
+      "packageName": "com.miui.calculator",
+      "version": "17.5.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-22",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-17-5-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Cleaner",
+      "packageName": "com.miui.cleanmaster",
+      "version": "1072.0.261208.release",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-20",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-cleaner/mi-cleaner-1072-0-261208-release-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Notes",
+      "packageName": "com.miui.notes",
+      "version": "3.4.1.2",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-17",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-notes/xiaomi-notes-3-4-1-2-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Notes",
+      "packageName": "com.miui.notes",
+      "version": "3.4.1.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-17",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-notes/xiaomi-notes-3-4-1-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Calendar",
+      "packageName": "com.xiaomi.calendar",
+      "version": "18.0.2.7",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-17",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-calendar/xiaomi-calendar-18-0-2-7-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "MiWallpaper",
+      "packageName": "com.miui.miwallpaper",
+      "version": "7.2.6-ALPHA-12101550",
+      "branch": "Alpha",
+      "size": "",
+      "date": "2026-12-17",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/wallpaper/miwallpaper-7-2-6-alpha-12101550-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Cleaner",
+      "packageName": "com.miui.cleanmaster",
+      "version": "1071.0.261125.release",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-17",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-cleaner/mi-cleaner-1071-0-261125-release-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Calculator",
+      "packageName": "com.miui.calculator",
+      "version": "17.4.7",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-17",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-17-4-7-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Calendar",
+      "packageName": "com.xiaomi.calendar",
+      "version": "18.0.2.6",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-09",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-calendar/xiaomi-calendar-18-0-2-6-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi GetApps",
+      "packageName": "com.xiaomi.mipicks",
+      "version": "602-17.4.0.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-12-04",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/getapps/xiaomi-getapps-602-17-4-0-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "MiWallpaper",
+      "packageName": "com.miui.miwallpaper",
+      "version": "7.2.3-ALPHA-11201538",
+      "branch": "Alpha",
+      "size": "",
+      "date": "2026-12-01",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/wallpaper/miwallpaper-7-2-3-alpha-11201538-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Settings",
+      "packageName": "com.xiaomi.misettings",
+      "version": "16.4.261010.00",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-30",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-settings/xiaomi-settings-16-4-261010-00-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "MiWallpaper",
+      "packageName": "com.miui.miwallpaper",
+      "version": "7.2.2-ALPHA-11061607",
+      "branch": "Alpha",
+      "size": "",
+      "date": "2026-11-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/wallpaper/miwallpaper-7-2-2-alpha-11061607-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Notes",
+      "packageName": "com.miui.notes",
+      "version": "3.3.4.2",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-25",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-notes/xiaomi-notes-3-3-4-2-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi GetApps",
+      "packageName": "com.xiaomi.mipicks",
+      "version": "602-17.2.2.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-25",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/getapps/xiaomi-getapps-602-17-2-2-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi GetApps",
+      "packageName": "com.xiaomi.mipicks",
+      "version": "602-17.2.1.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/getapps/xiaomi-getapps-602-17-2-1-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "MiWallpaper",
+      "packageName": "com.miui.miwallpaper",
+      "version": "8.2.9.1-flip-ALPHA-11022107",
+      "branch": "Alpha",
+      "size": "",
+      "date": "2026-11-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/wallpaper/miwallpaper-8-2-9-1-flip-alpha-11022107-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi GetApps",
+      "packageName": "com.xiaomi.mipicks",
+      "version": "602-15.2.4.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-22",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/getapps/xiaomi-getapps-602-15-2-4-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Store",
+      "packageName": "",
+      "version": "4.39.2",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-20",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-store/mi-store-4-39-2-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Calendar",
+      "packageName": "com.xiaomi.calendar",
+      "version": "18.0.2.5",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-18",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-calendar/xiaomi-calendar-18-0-2-5-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Notes",
+      "packageName": "com.miui.notes",
+      "version": "3.3.4.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-17",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-notes/xiaomi-notes-3-3-4-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "MiWallpaper",
+      "packageName": "com.miui.miwallpaper",
+      "version": "8.2.9-flip-ALPHA-10161707",
+      "branch": "Alpha",
+      "size": "",
+      "date": "2026-11-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/wallpaper/miwallpaper-8-2-9-flip-alpha-10161707-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Calendar",
+      "packageName": "com.xiaomi.calendar",
+      "version": "18.0.1.30",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-calendar/xiaomi-calendar-18-0-1-30-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi GetApps",
+      "packageName": "com.xiaomi.mipicks",
+      "version": "602-17.0.2.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-12",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/getapps/xiaomi-getapps-602-17-0-2-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "MiWallpaper",
+      "packageName": "com.miui.miwallpaper",
+      "version": "7.1.9.1-ALPHA-11022109",
+      "branch": "Alpha",
+      "size": "",
+      "date": "2026-11-12",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/wallpaper/miwallpaper-7-1-9-1-alpha-11022109-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Connect",
+      "packageName": "com.xiaomi.mi_connect_service",
+      "version": "5.1.301.10",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-12",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-5-1-301-10-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System UI Plug-in",
+      "packageName": "miui.systemui.plugin",
+      "version": "18.3.2.67.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-10",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/systemui-controls/xiaomi-system-ui-plug-in-18-3-2-67-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "13.8.1-261023.1.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-10",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-security/xiaomi-security-13-8-1-261023-1-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "13.8.1-261023.0.1.pad",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-10",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-security/xiaomi-security-13-8-1-261023-0-1-pad-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "13.8.0-261020.0.1.pad",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-10",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-security/xiaomi-security-13-8-0-261020-0-1-pad-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "13.8.0-261020.0.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-10",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-security/xiaomi-security-13-8-0-261020-0-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "13.6.6-261028.0.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-10",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-security/xiaomi-security-13-6-6-261028-0-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "12.8.8-261028.0.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-10",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-security/xiaomi-security-12-8-8-261028-0-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Cleaner",
+      "packageName": "com.miui.cleanmaster",
+      "version": "1067.0.261022.release",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-10",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-cleaner/mi-cleaner-1067-0-261022-release-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Notes",
+      "packageName": "com.miui.notes",
+      "version": "3.3.2.6",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-06",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-notes/xiaomi-notes-3-3-2-6-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi GetApps",
+      "packageName": "com.xiaomi.mipicks",
+      "version": "602-17.0.1.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-06",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/getapps/xiaomi-getapps-602-17-0-1-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Community",
+      "packageName": "com.mi.global.bbs",
+      "version": "5.4.40",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-06",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-40-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Notes",
+      "packageName": "com.miui.notes",
+      "version": "2.4.3.9",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-05",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-notes/xiaomi-notes-2-4-3-9-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Notes",
+      "packageName": "com.miui.notes",
+      "version": "3.3.2.5",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-04",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-notes/xiaomi-notes-3-3-2-5-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Calendar",
+      "packageName": "com.xiaomi.calendar",
+      "version": "18.0.1.38",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-04",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-calendar/xiaomi-calendar-18-0-1-38-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Cleaner",
+      "packageName": "com.miui.cleanmaster",
+      "version": "1066.0.261016.release",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-04",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-cleaner/mi-cleaner-1066-0-261016-release-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Calculator",
+      "packageName": "com.miui.calculator",
+      "version": "17.4.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-04",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-17-4-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Notes",
+      "packageName": "com.miui.notes",
+      "version": "3.3.2.4",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-03",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-notes/xiaomi-notes-3-3-2-4-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "MiWallpaper",
+      "packageName": "com.miui.miwallpaper",
+      "version": "7.1.9-ALPHA-10161709",
+      "branch": "Alpha",
+      "size": "",
+      "date": "2026-11-03",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/wallpaper/miwallpaper-7-1-9-alpha-10161709-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Notes",
+      "packageName": "com.miui.notes",
+      "version": "3.3.2.3",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-11-02",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-notes/xiaomi-notes-3-3-2-3-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Calculator",
+      "packageName": "com.miui.calculator",
+      "version": "17.3.9",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-17-3-9-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "13.6.6-261013.0.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-26",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-security/xiaomi-security-13-6-6-261013-0-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi GetApps",
+      "packageName": "com.xiaomi.mipicks",
+      "version": "602-16.8.0.5",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-26",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/getapps/xiaomi-getapps-602-16-8-0-5-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Store",
+      "packageName": "",
+      "version": "4.39.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-store/mi-store-4-39-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Calendar",
+      "packageName": "com.xiaomi.calendar",
+      "version": "18.0.2.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-21",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-calendar/xiaomi-calendar-18-0-2-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "13.6.2-260922.0.1.pad",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-17",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-security/xiaomi-security-13-6-2-260922-0-1-pad-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System UI Plug-in",
+      "packageName": "miui.systemui.plugin",
+      "version": "18.3.2.57.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/systemui-controls/xiaomi-system-ui-plug-in-18-3-2-57-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Settings",
+      "packageName": "com.xiaomi.misettings",
+      "version": "16.4.260921.00",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-settings/xiaomi-settings-16-4-260921-00-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "13.6.7-261003.1.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-security/xiaomi-security-13-6-7-261003-1-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Calendar",
+      "packageName": "com.xiaomi.calendar",
+      "version": "18.0.1.34",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-calendar/xiaomi-calendar-18-0-1-34-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi GetApps",
+      "packageName": "com.xiaomi.mipicks",
+      "version": "602-16.6.2.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-12",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/getapps/xiaomi-getapps-602-16-6-2-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "MiWallpaper",
+      "packageName": "com.miui.miwallpaper",
+      "version": "7.1.6-ALPHA-09241808",
+      "branch": "Alpha",
+      "size": "",
+      "date": "2026-10-12",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/wallpaper/miwallpaper-7-1-6-alpha-09241808-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Calendar",
+      "packageName": "com.xiaomi.calendar",
+      "version": "17.10.8.21",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-07",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-calendar/xiaomi-calendar-17-10-8-21-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi HyperAI Engine",
+      "packageName": "com.xiaomi.aicr",
+      "version": "4.12.26",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-06",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-ai-engine/xiaomi-hyperai-engine-4-12-26-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi HyperAI Engine",
+      "packageName": "com.xiaomi.aicr",
+      "version": "3.63.4",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-06",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-ai-engine/xiaomi-hyperai-engine-3-63-4-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System UI Plug-in",
+      "packageName": "miui.systemui.plugin",
+      "version": "18.3.2.40.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-04",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/systemui-controls/xiaomi-system-ui-plug-in-18-3-2-40-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Security",
+      "packageName": "com.miui.securitycenter",
+      "version": "13.6.5-261003.0.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-10-04",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-security/xiaomi-security-13-6-5-261003-0-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System UI Plug-in",
+      "packageName": "miui.systemui.plugin",
+      "version": "18.3.2.34.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/systemui-controls/xiaomi-system-ui-plug-in-18-3-2-34-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System UI Plug-in",
+      "packageName": "miui.systemui.plugin",
+      "version": "18.3.2.27.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/systemui-controls/xiaomi-system-ui-plug-in-18-3-2-27-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Settings",
+      "packageName": "com.xiaomi.misettings",
+      "version": "16.4.260908.00",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-settings/xiaomi-settings-16-4-260908-00-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Settings",
+      "packageName": "com.xiaomi.misettings",
+      "version": "16.4.260903.00",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-settings/xiaomi-settings-16-4-260903-00-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi HyperAI Engine",
+      "packageName": "com.xiaomi.aicr",
+      "version": "4.12.22",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-ai-engine/xiaomi-hyperai-engine-4-12-22-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi GetApps",
+      "packageName": "com.xiaomi.mipicks",
+      "version": "602-16.6.1.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/getapps/xiaomi-getapps-602-16-6-1-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System UI Plug-in",
+      "packageName": "miui.systemui.plugin",
+      "version": "17.1.6.0.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-22",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/systemui-controls/xiaomi-system-ui-plug-in-17-1-6-0-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi HyperAI Engine",
+      "packageName": "com.xiaomi.aicr",
+      "version": "4.12.20",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-16",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-ai-engine/xiaomi-hyperai-engine-4-12-20-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Connect",
+      "packageName": "com.xiaomi.mi_connect_service",
+      "version": "6.0.456.10",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-16",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-6-0-456-10-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System UI Plug-in",
+      "packageName": "miui.systemui.plugin",
+      "version": "18.3.2.22.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/systemui-controls/xiaomi-system-ui-plug-in-18-3-2-22-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Settings",
+      "packageName": "com.xiaomi.misettings",
+      "version": "16.4.260829.00",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-settings/xiaomi-settings-16-4-260829-00-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi HyperAI Engine",
+      "packageName": "com.xiaomi.aicr",
+      "version": "4.12.18",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-ai-engine/xiaomi-hyperai-engine-4-12-18-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi HyperAI Engine",
+      "packageName": "com.xiaomi.aicr",
+      "version": "3.63.3",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-ai-engine/xiaomi-hyperai-engine-3-63-3-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Calculator",
+      "packageName": "com.miui.calculator",
+      "version": "17.3.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-17-3-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Settings",
+      "packageName": "com.xiaomi.misettings",
+      "version": "16.3.260825.00",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-12",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-settings/xiaomi-settings-16-3-260825-00-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Calendar",
+      "packageName": "com.xiaomi.calendar",
+      "version": "18.0.1.29",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-09",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-calendar/xiaomi-calendar-18-0-1-29-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Calculator",
+      "packageName": "com.miui.calculator",
+      "version": "17.2.9",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-09",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-17-2-9-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Cleaner",
+      "packageName": "com.miui.cleanmaster",
+      "version": "1061.0.260825.release",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-09-03",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-cleaner/mi-cleaner-1061-0-260825-release-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi HyperAI Engine",
+      "packageName": "com.xiaomi.aicr",
+      "version": "4.12.16",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-31",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-ai-engine/xiaomi-hyperai-engine-4-12-16-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System UI Plug-in",
+      "packageName": "miui.systemui.plugin",
+      "version": "18.3.2.5.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/systemui-controls/xiaomi-system-ui-plug-in-18-3-2-5-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Settings",
+      "packageName": "com.xiaomi.misettings",
+      "version": "16.4.260813.00",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-settings/xiaomi-settings-16-4-260813-00-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi HyperAI Engine",
+      "packageName": "com.xiaomi.aicr",
+      "version": "4.12.14",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-ai-engine/xiaomi-hyperai-engine-4-12-14-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Connect",
+      "packageName": "com.xiaomi.mi_connect_service",
+      "version": "6.0.424.10",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-6-0-424-10-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Cleaner",
+      "packageName": "com.miui.cleanmaster",
+      "version": "1060.0.260818.release",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-cleaner/mi-cleaner-1060-0-260818-release-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Calculator",
+      "packageName": "com.miui.calculator",
+      "version": "17.2.7",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-26",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-17-2-7-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System UI Plug-in",
+      "packageName": "miui.systemui.plugin",
+      "version": "18.2.2.2.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-25",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/systemui-controls/xiaomi-system-ui-plug-in-18-2-2-2-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Settings",
+      "packageName": "com.xiaomi.misettings",
+      "version": "16.4.260730.00",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-25",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-settings/xiaomi-settings-16-4-260730-00-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi HyperAI Engine",
+      "packageName": "com.xiaomi.aicr",
+      "version": "4.11.28",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-25",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-ai-engine/xiaomi-hyperai-engine-4-11-28-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi HyperAI Engine",
+      "packageName": "com.xiaomi.aicr",
+      "version": "4.11.26",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-25",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-ai-engine/xiaomi-hyperai-engine-4-11-26-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Calculator",
+      "packageName": "com.miui.calculator",
+      "version": "17.1.9",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-25",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-17-1-9-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Settings",
+      "packageName": "com.xiaomi.misettings",
+      "version": "16.3.260618.00",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-24",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-settings/xiaomi-settings-16-3-260618-00-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Connect",
+      "packageName": "com.xiaomi.mi_connect_service",
+      "version": "5.1.143.10",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-20",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-5-1-143-10-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Calculator",
+      "packageName": "com.miui.calculator",
+      "version": "12.0.6",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-19",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-12-0-6-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System UI Plug-in",
+      "packageName": "miui.systemui.plugin",
+      "version": "18.2.1.88.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/systemui-controls/xiaomi-system-ui-plug-in-18-2-1-88-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Settings",
+      "packageName": "com.xiaomi.misettings",
+      "version": "16.4.260723.00",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-settings/xiaomi-settings-16-4-260723-00-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Always-on display and Lock screen editor",
+      "packageName": "com.miui.aod",
+      "version": "DEV-2437.1.0.1-07272237",
+      "branch": "Beta",
+      "size": "",
+      "date": "2026-08-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/always-on-mode/xiaomi-always-on-display-and-lock-screen-editor-dev-2437-1-0-1-07272237-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Always-on display and Lock screen editor",
+      "packageName": "com.miui.aod",
+      "version": "DEV-2344.0.0.1-07031920",
+      "branch": "Beta",
+      "size": "",
+      "date": "2026-08-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/always-on-mode/xiaomi-always-on-display-and-lock-screen-editor-dev-2344-0-0-1-07031920-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Connect",
+      "packageName": "com.xiaomi.mi_connect_service",
+      "version": "6.0.163.10",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-6-0-163-10-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Cleaner",
+      "packageName": "com.miui.cleanmaster",
+      "version": "1053.0.260616.release",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-cleaner/mi-cleaner-1053-0-260616-release-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Calculator",
+      "packageName": "com.miui.calculator",
+      "version": "17.1.6",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-08-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-calculator/mi-calculator-17-1-6-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Cleaner",
+      "packageName": "com.miui.cleanmaster",
+      "version": "1038.0.260629.release",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-07-28",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-cleaner/mi-cleaner-1038-0-260629-release-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System Launcher",
+      "packageName": "com.miui.home",
+      "version": "RELEASE-7.50.06.2372-06261924",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-07-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-launcher/xiaomi-system-launcher-release-7-50-06-2372-06261924-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System Launcher",
+      "packageName": "com.miui.home",
+      "version": "RELEASE-6.01.05.2408-07091047",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-07-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-launcher/xiaomi-system-launcher-release-6-01-05-2408-07091047-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System Launcher",
+      "packageName": "com.miui.home",
+      "version": "RELEASE-4.50.0.1192-1118-06111423",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-07-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-launcher/xiaomi-system-launcher-release-4-50-0-1192-1118-06111423-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Always-on display and Lock screen editor",
+      "packageName": "com.miui.aod",
+      "version": "DEV-2342.0.0.1-06162111",
+      "branch": "Beta",
+      "size": "",
+      "date": "2026-07-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/always-on-mode/xiaomi-always-on-display-and-lock-screen-editor-dev-2342-0-0-1-06162111-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Community",
+      "packageName": "com.mi.global.bbs",
+      "version": "5.4.39",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-07-13",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-39-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Always-on display and Lock screen editor",
+      "packageName": "com.miui.aod",
+      "version": "DEV-2405.1.0.1-06061128",
+      "branch": "Beta",
+      "size": "",
+      "date": "2026-07-11",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/always-on-mode/xiaomi-always-on-display-and-lock-screen-editor-dev-2405-1-0-1-06061128-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Connect",
+      "packageName": "com.xiaomi.mi_connect_service",
+      "version": "5.1.251.10",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-07-09",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-5-1-251-10-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Always-on display and Lock screen editor",
+      "packageName": "com.miui.aod",
+      "version": "DEV-2340.0.0.1-06092103",
+      "branch": "Beta",
+      "size": "",
+      "date": "2026-07-08",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/always-on-mode/xiaomi-always-on-display-and-lock-screen-editor-dev-2340-0-0-1-06092103-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery",
+      "packageName": "com.miui.gallery",
+      "version": "4.3.1.15-global",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-07-02",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-15-global-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Always-on display and Lock screen editor",
+      "packageName": "com.miui.aod",
+      "version": "DEV-2339.0.0.1-06022036",
+      "branch": "Beta",
+      "size": "",
+      "date": "2026-06-30",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/always-on-mode/xiaomi-always-on-display-and-lock-screen-editor-dev-2339-0-0-1-06022036-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System Launcher",
+      "packageName": "com.miui.home",
+      "version": "RELEASE-6.01.05.2407-06081949",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-06-26",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-launcher/xiaomi-system-launcher-release-6-01-05-2407-06081949-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Cleaner",
+      "packageName": "com.miui.cleanmaster",
+      "version": "1036.0.260530.release",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-06-22",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-cleaner/mi-cleaner-1036-0-260530-release-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Community",
+      "packageName": "com.mi.global.bbs",
+      "version": "5.4.38",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-06-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-38-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System Launcher",
+      "packageName": "com.miui.home",
+      "version": "RELEASE-7.00.00.2300-06091632",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-06-12",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-launcher/xiaomi-system-launcher-release-7-00-00-2300-06091632-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery",
+      "packageName": "com.miui.gallery",
+      "version": "4.3.1.14-global",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-06-11",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-14-global-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Connect",
+      "packageName": "com.xiaomi.mi_connect_service",
+      "version": "5.1.250.10",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-06-09",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-5-1-250-10-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Store",
+      "packageName": "",
+      "version": "4.36.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-06-03",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-store/mi-store-4-36-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System Launcher",
+      "packageName": "com.miui.home",
+      "version": "RELEASE-7.00.00.2259-04301440",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-06-01",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-launcher/xiaomi-system-launcher-release-7-00-00-2259-04301440-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System Launcher",
+      "packageName": "com.miui.home",
+      "version": "RELEASE-6.01.05.2363-05131624",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-05-26",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-launcher/xiaomi-system-launcher-release-6-01-05-2363-05131624-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery",
+      "packageName": "com.miui.gallery",
+      "version": "4.3.1.13-global",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-05-26",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-13-global-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Community",
+      "packageName": "com.mi.global.bbs",
+      "version": "5.4.36",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-05-26",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-36-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Community",
+      "packageName": "com.mi.global.bbs",
+      "version": "5.4.35",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-05-26",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-35-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Connect",
+      "packageName": "com.xiaomi.mi_connect_service",
+      "version": "5.1.209.10",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-05-21",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-5-1-209-10-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System Launcher",
+      "packageName": "com.miui.home",
+      "version": "RELEASE-6.01.05.2295-05061708",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-05-20",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-launcher/xiaomi-system-launcher-release-6-01-05-2295-05061708-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery",
+      "packageName": "com.miui.gallery",
+      "version": "4.3.1.12-global",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-05-18",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-12-global-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Store",
+      "packageName": "",
+      "version": "4.35.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-05-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-store/mi-store-4-35-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System Launcher",
+      "packageName": "com.miui.home",
+      "version": "RELEASE-6.01.05.2343-04281643",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-05-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-launcher/xiaomi-system-launcher-release-6-01-05-2343-04281643-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery",
+      "packageName": "com.miui.gallery",
+      "version": "4.3.1.11-global",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-05-14",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-11-global-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi System Launcher",
+      "packageName": "com.miui.home",
+      "version": "RELEASE-6.01.05.2216-03041955",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-05-07",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-launcher/xiaomi-system-launcher-release-6-01-05-2216-03041955-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Connect",
+      "packageName": "com.xiaomi.mi_connect_service",
+      "version": "5.1.175.10",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-04-29",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-5-1-175-10-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Community",
+      "packageName": "com.mi.global.bbs",
+      "version": "5.4.34",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-04-24",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-34-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery",
+      "packageName": "com.miui.gallery",
+      "version": "4.3.1.9-global",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-04-13",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-9-global-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi Connect",
+      "packageName": "com.xiaomi.mi_connect_service",
+      "version": "5.0.456.10",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-04-09",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-5-0-456-10-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Community",
+      "packageName": "com.mi.global.bbs",
+      "version": "5.4.33",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-04-07",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-33-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery",
+      "packageName": "com.miui.gallery",
+      "version": "4.3.1.8-global",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-03-31",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-8-global-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery",
+      "packageName": "com.miui.gallery",
+      "version": "4.3.1.7-global",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-03-19",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-7-global-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery",
+      "packageName": "com.miui.gallery",
+      "version": "4.2.3.7-global",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-03-13",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-2-3-7-global-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery",
+      "packageName": "com.miui.gallery",
+      "version": "4.3.1.6-global",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-03-12",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-6-global-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "POCO Launcher 2.0 - Customize,",
+      "packageName": "com.mi.android.globallauncher",
+      "version": "RELEASE-6.01.05.1993-02021709",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-02-11",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-05-1993-02021709-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Community",
+      "packageName": "com.mi.global.bbs",
+      "version": "5.4.32",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-02-02",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-32-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Community",
+      "packageName": "com.mi.global.bbs",
+      "version": "5.4.31",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-01-26",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-31-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Community",
+      "packageName": "com.mi.global.bbs",
+      "version": "5.4.30",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-01-18",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-30-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "POCO Launcher 2.0 - Customize,",
+      "packageName": "com.mi.android.globallauncher",
+      "version": "RELEASE-6.01.03.1943-01051706",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-01-13",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-03-1943-01051706-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "POCO Launcher 2.0 - Customize,",
+      "packageName": "com.mi.android.globallauncher",
+      "version": "RELEASE-6.01.03.1942-12311430",
+      "branch": "Release",
+      "size": "",
+      "date": "2026-01-12",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-03-1942-12311430-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "POCO Launcher 2.0 - Customize,",
+      "packageName": "com.mi.android.globallauncher",
+      "version": "RELEASE-6.01.03.1917-12151947",
+      "branch": "Release",
+      "size": "",
+      "date": "2025-12-30",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-03-1917-12151947-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "POCO Launcher 2.0 - Customize,",
+      "packageName": "com.mi.android.globallauncher",
+      "version": "RELEASE-6.01.03.1916-12131139",
+      "branch": "Release",
+      "size": "",
+      "date": "2025-12-28",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-03-1916-12131139-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "POCO Launcher 2.0 - Customize,",
+      "packageName": "com.mi.android.globallauncher",
+      "version": "RELEASE-6.01.03.1901-12061926",
+      "branch": "Release",
+      "size": "",
+      "date": "2025-12-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-03-1901-12061926-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "POCO Launcher 2.0 - Customize,",
+      "packageName": "com.mi.android.globallauncher",
+      "version": "RELEASE-5.39.40.11718-11261901",
+      "branch": "Release",
+      "size": "",
+      "date": "2025-12-16",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-5-39-40-11718-11261901-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "POCO Launcher 2.0 - Customize,",
+      "packageName": "com.mi.android.globallauncher",
+      "version": "RELEASE-6.01.02.1864-11221203",
+      "branch": "Release",
+      "size": "",
+      "date": "2025-12-10",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-02-1864-11221203-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "POCO Launcher 2.0 - Customize,",
+      "packageName": "com.mi.android.globallauncher",
+      "version": "RELEASE-6.01.02.1772-11071516",
+      "branch": "Release",
+      "size": "",
+      "date": "2025-11-19",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-02-1772-11071516-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "POCO Launcher 2.0 - Customize,",
+      "packageName": "com.mi.android.globallauncher",
+      "version": "RELEASE-6.01.02.1727-11050957",
+      "branch": "Release",
+      "size": "",
+      "date": "2025-11-17",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-02-1727-11050957-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "HTC File Manager",
+      "packageName": "com.mi.android.globalFileexplorer",
+      "version": "6.1.851220 by HTC Corporation",
+      "branch": "Release",
+      "size": "",
+      "date": "2021-01-25",
+      "downloadUrl": "https://www.apkmirror.com/apk/htc-corporation/file-manager/file-manager-6-1-851220-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi App vault",
+      "packageName": "com.mi.globalminusscreen",
+      "version": "12.4.1",
+      "branch": "Release",
+      "size": "",
+      "date": "2020-07-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-12-4-1-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi App vault",
+      "packageName": "com.mi.globalminusscreen",
+      "version": "12.4.0",
+      "branch": "Release",
+      "size": "",
+      "date": "2020-07-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-12-4-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi App vault",
+      "packageName": "com.mi.globalminusscreen",
+      "version": "2.14.28",
+      "branch": "Release",
+      "size": "",
+      "date": "2020-05-04",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-28-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi App vault",
+      "packageName": "com.mi.globalminusscreen",
+      "version": "2.14.27",
+      "branch": "Release",
+      "size": "",
+      "date": "2020-01-29",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-27-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi App vault",
+      "packageName": "com.mi.globalminusscreen",
+      "version": "2.14.25",
+      "branch": "Release",
+      "size": "",
+      "date": "2019-11-23",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-25-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi App vault",
+      "packageName": "com.mi.globalminusscreen",
+      "version": "2.14.24",
+      "branch": "Release",
+      "size": "",
+      "date": "2019-11-03",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-24-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi App vault",
+      "packageName": "com.mi.globalminusscreen",
+      "version": "2.14.23",
+      "branch": "Release",
+      "size": "",
+      "date": "2019-10-30",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-23-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi App vault",
+      "packageName": "com.mi.globalminusscreen",
+      "version": "2.14.21",
+      "branch": "Release",
+      "size": "",
+      "date": "2019-10-24",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-21-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi App vault",
+      "packageName": "com.mi.globalminusscreen",
+      "version": "2.14.19",
+      "branch": "Release",
+      "size": "",
+      "date": "2019-09-27",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-19-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Mi App vault",
+      "packageName": "com.mi.globalminusscreen",
+      "version": "2.14.18",
+      "branch": "Release",
+      "size": "",
+      "date": "2019-09-20",
+      "downloadUrl": "https://www.apkmirror.com/apk/xiaomi-inc/app-vault/app-vault-2-14-18-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "HTC File Manager",
+      "packageName": "com.mi.android.globalFileexplorer",
+      "version": "7.80.991651 by HTC Corporation",
+      "branch": "Release",
+      "size": "",
+      "date": "2018-05-07",
+      "downloadUrl": "https://www.apkmirror.com/apk/htc-corporation/file-manager/file-manager-7-80-991651-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "HTC File Manager",
+      "packageName": "com.mi.android.globalFileexplorer",
+      "version": "7.50.739624 by HTC Corporation",
+      "branch": "Release",
+      "size": "",
+      "date": "2017-12-01",
+      "downloadUrl": "https://www.apkmirror.com/apk/htc-corporation/file-manager/file-manager-7-50-739624-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "HTC File Manager",
+      "packageName": "com.mi.android.globalFileexplorer",
+      "version": "7.80.966675 by HTC Corporation",
+      "branch": "Release",
+      "size": "",
+      "date": "2017-10-12",
+      "downloadUrl": "https://www.apkmirror.com/apk/htc-corporation/file-manager/file-manager-7-80-966675-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "HTC File Manager",
+      "packageName": "com.mi.android.globalFileexplorer",
+      "version": "7.80.830590 by HTC Corporation",
+      "branch": "Release",
+      "size": "",
+      "date": "2016-11-21",
+      "downloadUrl": "https://www.apkmirror.com/apk/htc-corporation/file-manager/file-manager-7-80-830590-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "HTC File Manager",
+      "packageName": "com.mi.android.globalFileexplorer",
+      "version": "7.70.777529 by HTC Corporation",
+      "branch": "Release",
+      "size": "",
+      "date": "2016-08-11",
+      "downloadUrl": "https://www.apkmirror.com/apk/htc-corporation/file-manager/file-manager-7-70-777529-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "HTC File Manager",
+      "packageName": "com.mi.android.globalFileexplorer",
+      "version": "7.70.760545 by HTC Corporation",
+      "branch": "Release",
+      "size": "",
+      "date": "2016-06-03",
+      "downloadUrl": "https://www.apkmirror.com/apk/htc-corporation/file-manager/file-manager-7-70-760545-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "HTC File Manager",
+      "packageName": "com.mi.android.globalFileexplorer",
+      "version": "7.70.734789 by HTC Corporation",
+      "branch": "Release",
+      "size": "",
+      "date": "2016-04-15",
+      "downloadUrl": "https://www.apkmirror.com/apk/htc-corporation/file-manager/file-manager-7-70-734789-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "HTC File Manager",
+      "packageName": "com.mi.android.globalFileexplorer",
+      "version": "7.60.677939 by HTC Corporation",
+      "branch": "Release",
+      "size": "",
+      "date": "2016-01-16",
+      "downloadUrl": "https://www.apkmirror.com/apk/htc-corporation/file-manager/file-manager-7-60-677939-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "HTC File Manager",
+      "packageName": "com.mi.android.globalFileexplorer",
+      "version": "7.00.568963 by HTC Corporation",
+      "branch": "Release",
+      "size": "",
+      "date": "2015-10-01",
+      "downloadUrl": "https://www.apkmirror.com/apk/htc-corporation/file-manager/file-manager-7-00-568963-release/",
+      "source": "APKMirror"
+    }
+  ]
+}

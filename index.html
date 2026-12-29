@@ -3,43 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HyperOS 4 Tracker &amp; Daily News — Xiaomi, Redmi &amp; POCO</title>
-  <meta name="description" content="Hourly auto-updating Xiaomi, Redmi, and POCO HyperOS 4 Ready Stable &amp; Mi Pilot rollout tracker plus latest HyperOS news." />
+  <title>Xiaomi Updates &amp; System App APK Hub — HyperOS, MIUI &amp; News</title>
+  <meta name="description" content="Hourly auto-updating Xiaomi, Redmi, and POCO software tracker covering HyperOS 4.1, 4, 3, 2, 1, MIUI, System App APKs, and Xiaomi news." />
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: rgba(255, 255, 255, 0.88);
-      --border: #e5e7eb;
-      --border-hover: #cbd5e1;
-      --text: #111827;
-      --muted: #6b7280;
-      --accent: #111827;
-      --pill-bg: #eef0f4;
-      --stable: #047857;
-      --stable-bg: #ecfdf5;
-      --beta: #b45309;
-      --beta-bg: #fffbeb;
+      --bg: #09090b;
+      --surface: #121215;
+      --surface-elevated: #18181c;
+      --border: #232329;
+      --border-hover: #35353f;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --accent: #f4f4f5;
+      --accent-text: #09090b;
+      --stable: #34d399;
+      --stable-bg: #0b241c;
+      --pilot: #fbbf24;
+      --pilot-bg: #261c0b;
+      --alpha: #93c5fd;
+      --alpha-bg: #111c2d;
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(246, 247, 249, 0.84);
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap, main {
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -47,23 +52,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 64px;
-      gap: 12px;
+      min-height: 62px;
+      gap: 14px;
       flex-wrap: wrap;
       padding-top: 8px;
       padding-bottom: 8px;
     }
     .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
     .brand-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       background: var(--stable);
       display: inline-block;
@@ -71,103 +77,141 @@
     .tabs {
       display: flex;
       gap: 4px;
-      background: var(--pill-bg);
-      padding: 4px;
-      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 9px;
     }
     .tab {
       border: 0;
       background: transparent;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.88rem;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--muted);
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
+    .tab:hover { color: var(--text); }
     .tab.active {
-      background: #fff;
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      background: var(--accent);
+      color: var(--accent-text);
     }
     .sync {
-      font-size: 0.78rem;
-      color: var(--muted);
+      font-size: 0.76rem;
+      color: var(--subtle);
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
     main {
       padding-top: 22px;
-      padding-bottom: 64px;
+      padding-bottom: 72px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+    }
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
     .strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 10px;
+      margin-bottom: 20px;
     }
     .strip:empty { display: none; }
     .strip-card, .news-card, .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 10px;
     }
     .strip-card {
-      padding: 14px 16px;
+      padding: 13px 15px;
       text-decoration: none;
       color: inherit;
       display: block;
-      transition: border-color 0.15s, transform 0.15s;
+      transition: border-color 0.15s, background 0.15s;
     }
     .strip-card:hover {
       border-color: var(--border-hover);
-      transform: translateY(-1px);
+      background: var(--surface-elevated);
     }
     .meta {
-      font-size: 0.73rem;
-      color: var(--muted);
+      font-size: 0.71rem;
+      color: var(--subtle);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       margin-bottom: 4px;
     }
     .strip-title {
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 500;
       margin: 0;
-      line-height: 1.35;
+      color: var(--text);
+      line-height: 1.38;
     }
     .controls {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-row {
+      display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
       align-items: center;
     }
     input[type="search"] {
-      flex: 1 1 240px;
-      padding: 10px 14px;
-      border-radius: 10px;
+      flex: 1 1 280px;
+      padding: 10px 13px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.92rem;
+      background: var(--surface);
+      font-size: 0.88rem;
       color: var(--text);
       outline: none;
       transition: border-color 0.15s;
     }
-    input[type="search"]:focus {
-      border-color: var(--accent);
+    input[type="search"]::placeholder { color: var(--subtle); }
+    input[type="search"]:focus { border-color: #52525b; }
+    .filter-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
     .pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
     .pill {
       border: 1px solid var(--border);
-      background: #fff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
+      background: var(--surface);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
       font-weight: 500;
       cursor: pointer;
       color: var(--muted);
@@ -179,39 +223,46 @@
     }
     .pill.active {
       background: var(--accent);
-      color: #fff;
+      color: var(--accent-text);
       border-color: var(--accent);
     }
     .summary-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      font-size: 0.82rem;
-      color: var(--muted);
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--subtle);
     }
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
     th, td {
       text-align: left;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
     th {
-      font-size: 0.74rem;
+      font-size: 0.71rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      background: rgba(249, 250, 251, 0.85);
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      background: var(--surface-elevated);
       white-space: nowrap;
+      font-weight: 600;
     }
-    tbody tr:hover { background: rgba(249, 250, 251, 0.7); }
+    tbody tr:hover { background: var(--surface-elevated); }
     tr:last-child td { border-bottom: 0; }
+    .sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
     .build-cell {
       display: flex;
       align-items: center;
@@ -220,54 +271,97 @@
     }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      background: var(--pill-bg);
+      font-size: 0.79rem;
+      background: #1b1b20;
+      border: 1px solid #27272f;
       padding: 3px 7px;
-      border-radius: 6px;
+      border-radius: 5px;
       color: var(--text);
+    }
+    .pkg-code {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      padding: 0;
     }
     .build-link {
       color: inherit;
       text-decoration: none;
     }
     .build-link:hover code {
-      background: #e2e8f0;
+      border-color: #52525b;
+      background: #23232a;
     }
     .badge {
       display: inline-block;
       padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.78rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.74rem;
       white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge-os {
+      color: var(--text);
+      background: var(--surface-elevated);
+      border-color: var(--border);
     }
     .status-stable {
       color: var(--stable);
       background: var(--stable-bg);
+      border-color: #13392c;
     }
-    .status-beta {
-      color: var(--beta);
-      background: var(--beta-bg);
+    .status-pilot {
+      color: var(--pilot);
+      background: var(--pilot-bg);
+      border-color: #3d2c11;
+    }
+    .status-alpha {
+      color: var(--alpha);
+      background: var(--alpha-bg);
+      border-color: #1d314d;
     }
     .btn-mini {
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface-elevated);
       border-radius: 6px;
       padding: 4px 9px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 500;
-      color: var(--text);
+      color: var(--muted);
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
     .btn-mini:hover {
-      background: var(--pill-bg);
       border-color: var(--border-hover);
+      color: var(--text);
+      background: #222228;
     }
     .btn-mini.saved {
       background: var(--accent);
-      color: #fff;
+      color: var(--accent-text);
       border-color: var(--accent);
+    }
+    .load-more-wrap {
+      text-align: center;
+      padding: 16px 0 4px;
+    }
+    .btn-load {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-load:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-elevated);
     }
     .news-controls {
       display: flex;
@@ -275,53 +369,55 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .news-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
     }
     .news-card {
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      transition: border-color 0.15s, transform 0.15s;
+      transition: border-color 0.15s, background 0.15s;
     }
     .news-card:hover {
       border-color: var(--border-hover);
-      transform: translateY(-1px);
+      background: var(--surface-elevated);
     }
     .news-card h3 {
       margin: 0;
-      font-size: 0.98rem;
-      line-height: 1.38;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
     }
     .news-card p {
-      margin: 8px 0 0;
-      font-size: 0.87rem;
+      margin: 7px 0 0;
+      font-size: 0.84rem;
       color: var(--muted);
     }
     .news-card a {
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: var(--text);
       text-decoration: none;
     }
     .news-card a:hover { text-decoration: underline; }
     .empty-state {
-      color: var(--muted);
+      color: var(--subtle);
       text-align: center;
       padding: 36px 16px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
     .hidden { display: none; }
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .nav-wrap { gap: 8px; }
-      .sync { width: 100%; font-size: 0.74rem; }
-      th, td { padding: 10px 12px; }
+      .sync { width: 100%; }
+      th, td { padding: 9px 10px; }
     }
   </style>
 </head>
@@ -330,10 +426,11 @@
     <div class="nav-wrap">
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        HyperOS 4 Tracker
+        Xiaomi Updates Hub
       </div>
       <div class="tabs" role="tablist">
-        <button class="tab active" data-view="tracker" role="tab" aria-selected="true">Tracker</button>
+        <button class="tab active" data-view="updates" role="tab" aria-selected="true">OS Updates</button>
+        <button class="tab" data-view="apps" role="tab" aria-selected="false">System Apps</button>
         <button class="tab" data-view="news" role="tab" aria-selected="false">News</button>
       </div>
       <div class="sync" id="syncTime">Syncing...</div>
@@ -341,40 +438,77 @@
   </header>
 
   <main>
-    <section id="trackerView">
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">OS Builds Tracked</div>
+        <div class="stat-val" id="statDevices">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">HyperOS 4 / 4.1</div>
+        <div class="stat-val" id="statHyperOS4">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">System App APKs</div>
+        <div class="stat-val" id="statApps">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">News Articles</div>
+        <div class="stat-val" id="statNews">--</div>
+      </div>
+    </div>
+
+    <section id="updatesView">
       <div class="strip" id="headlineStrip"></div>
 
       <div class="controls">
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Search device, build, or region (e.g. Xiaomi 15, Redmi Note 14, POCO F7)..."
-          autocomplete="off"
-        />
-        <div class="pills" id="brandPills">
-          <button class="pill active" data-brand="All">All</button>
-          <button class="pill" data-brand="Xiaomi">Xiaomi</button>
-          <button class="pill" data-brand="Redmi">Redmi</button>
-          <button class="pill" data-brand="POCO">POCO</button>
-          <button class="pill" data-brand="Watchlist" id="watchlistPill">Watchlist</button>
+        <div class="search-row">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search device, codename, build, OS, or region (e.g. Xiaomi 15, Redmi Note 14, OS4, POCO F6)..."
+            autocomplete="off"
+          />
         </div>
-        <div class="pills" id="statusPills">
-          <button class="pill active" data-status="All">All Status</button>
-          <button class="pill" data-status="Stable">Stable</button>
-          <button class="pill" data-status="Mi Pilot">Mi Pilot</button>
-        </div>
-        <div class="pills" id="regionPills">
-          <button class="pill active" data-region="All">All Regions</button>
-          <button class="pill" data-region="Global">Global</button>
-          <button class="pill" data-region="EEA">EEA</button>
-          <button class="pill" data-region="India">India</button>
-          <button class="pill" data-region="Turkey">Turkey</button>
-          <button class="pill" data-region="China">China</button>
+        <div class="filter-groups">
+          <div class="pills" id="osPills">
+            <button class="pill active" data-os="All">All OS</button>
+            <button class="pill" data-os="HyperOS 4.1">HyperOS 4.1</button>
+            <button class="pill" data-os="HyperOS 4">HyperOS 4</button>
+            <button class="pill" data-os="HyperOS 3">HyperOS 3</button>
+            <button class="pill" data-os="HyperOS 2">HyperOS 2</button>
+            <button class="pill" data-os="HyperOS 1">HyperOS 1</button>
+            <button class="pill" data-os="MIUI">MIUI</button>
+          </div>
+          <div class="pills" id="brandPills">
+            <button class="pill active" data-brand="All">All Brands</button>
+            <button class="pill" data-brand="Xiaomi">Xiaomi</button>
+            <button class="pill" data-brand="Redmi">Redmi</button>
+            <button class="pill" data-brand="POCO">POCO</button>
+            <button class="pill" data-brand="Watchlist" id="watchlistPill">Watchlist</button>
+          </div>
+          <div class="pills" id="statusPills">
+            <button class="pill active" data-status="All">All Status</button>
+            <button class="pill" data-status="Stable">Stable</button>
+            <button class="pill" data-status="Mi Pilot">Mi Pilot</button>
+            <button class="pill" data-status="Beta">Beta</button>
+          </div>
+          <div class="pills" id="regionPills">
+            <button class="pill active" data-region="All">All Regions</button>
+            <button class="pill" data-region="Global">Global</button>
+            <button class="pill" data-region="EEA">EEA</button>
+            <button class="pill" data-region="India">India</button>
+            <button class="pill" data-region="China">China</button>
+            <button class="pill" data-region="Russia">Russia</button>
+            <button class="pill" data-region="Indonesia">Indonesia</button>
+            <button class="pill" data-region="Turkey">Turkey</button>
+            <button class="pill" data-region="Taiwan">Taiwan</button>
+            <button class="pill" data-region="Japan">Japan</button>
+          </div>
         </div>
       </div>
 
       <div class="summary-bar">
-        <span id="buildCount">Loading HyperOS 4 builds...</span>
+        <span id="buildCount">Loading Xiaomi OS builds...</span>
       </div>
 
       <div class="table-wrap">
@@ -382,6 +516,7 @@
           <thead>
             <tr>
               <th>Device</th>
+              <th>OS</th>
               <th>Region</th>
               <th>Build</th>
               <th>Status</th>
@@ -390,6 +525,52 @@
             </tr>
           </thead>
           <tbody id="deviceRows"></tbody>
+        </table>
+      </div>
+      <div class="load-more-wrap hidden" id="loadMoreWrap">
+        <button class="btn-load" id="loadMoreBtn">Load more builds</button>
+      </div>
+    </section>
+
+    <section id="appsView" class="hidden">
+      <div class="controls">
+        <div class="search-row">
+          <input
+            type="search"
+            id="appSearchInput"
+            placeholder="Search system app, package name, or version (e.g. Launcher, com.miui.home, Security, Gallery)..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="filter-groups">
+          <div class="pills" id="appBranchPills">
+            <button class="pill active" data-branch="All">All Branches</button>
+            <button class="pill" data-branch="Release">Release</button>
+            <button class="pill" data-branch="Alpha">Alpha</button>
+            <button class="pill" data-branch="Beta">Beta</button>
+            <button class="pill" data-branch="Global">Global</button>
+            <button class="pill" data-branch="China">China</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-bar">
+        <span id="appCount">Loading system app APKs...</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>App</th>
+              <th>Version</th>
+              <th>Branch</th>
+              <th>Date</th>
+              <th>Source</th>
+              <th>APK</th>
+            </tr>
+          </thead>
+          <tbody id="appRows"></tbody>
         </table>
       </div>
     </section>
@@ -408,13 +589,19 @@
     </section>
   </main>
 
+  <script src="data/bundle.js"></script>
   <script>
+    const PAGE_SIZE = 100;
     let devices = [];
+    let apps = [];
     let articles = [];
+    let activeOS = "All";
     let activeBrand = "All";
-    let activeRegion = "All";
     let activeStatus = "All";
+    let activeRegion = "All";
+    let activeAppBranch = "All";
     let activeNewsCategory = "All";
+    let visibleLimit = PAGE_SIZE;
     let watchlist = new Set();
 
     try {
@@ -449,45 +636,82 @@
       pill.textContent = watchlist.size ? `Watchlist (${watchlist.size})` : "Watchlist";
     }
 
+    function updateStats() {
+      document.getElementById("statDevices").textContent = devices.length.toLocaleString();
+      const hos4 = devices.filter(d => (d.os || "").startsWith("HyperOS 4")).length;
+      document.getElementById("statHyperOS4").textContent = hos4.toLocaleString();
+      document.getElementById("statApps").textContent = apps.length.toLocaleString();
+      document.getElementById("statNews").textContent = articles.length.toLocaleString();
+    }
+
+    function matchesOS(osTag, filter) {
+      if (filter === "All") return true;
+      if (filter === "MIUI") return (osTag || "").startsWith("MIUI");
+      if (filter === "HyperOS 4") return osTag === "HyperOS 4";
+      return osTag === filter;
+    }
+
+    function matchesStatus(statusTag, filter) {
+      if (filter === "All") return true;
+      const s = (statusTag || "Stable").toLowerCase();
+      if (filter === "Stable") return s === "stable";
+      if (filter === "Mi Pilot") return s.includes("pilot");
+      if (filter === "Beta") return s.includes("beta");
+      return true;
+    }
+
     function renderDevices() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const filtered = devices.filter(d => {
         if (activeBrand === "Watchlist" && !watchlist.has(d.device)) return false;
         if (activeBrand !== "All" && activeBrand !== "Watchlist" && d.brand !== activeBrand) return false;
         if (activeRegion !== "All" && d.region !== activeRegion) return false;
-        if (activeStatus === "Stable" && (d.status || "").toLowerCase().includes("pilot")) return false;
-        if (activeStatus === "Mi Pilot" && !((d.status || "").toLowerCase().includes("pilot") || (d.status || "").toLowerCase().includes("beta"))) return false;
-        if (q && !`${d.device} ${d.build} ${d.region} ${d.brand} ${d.status}`.toLowerCase().includes(q)) return false;
+        if (!matchesOS(d.os, activeOS)) return false;
+        if (!matchesStatus(d.status, activeStatus)) return false;
+        if (q) {
+          const hay = `${d.device} ${d.build} ${d.region} ${d.brand} ${d.os || ""} ${d.status || ""} ${d.codename || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
 
       const countEl = document.getElementById("buildCount");
+      const shown = Math.min(filtered.length, visibleLimit);
       countEl.textContent = filtered.length === devices.length
-        ? `${devices.length} HyperOS 4 builds tracked`
-        : `Showing ${filtered.length} of ${devices.length} builds`;
+        ? `Showing ${shown.toLocaleString()} of ${devices.length.toLocaleString()} OS builds`
+        : `Showing ${shown.toLocaleString()} of ${filtered.length.toLocaleString()} matching builds (${devices.length.toLocaleString()} total)`;
 
       const tbody = document.getElementById("deviceRows");
+      const loadMoreWrap = document.getElementById("loadMoreWrap");
+
       if (!filtered.length) {
         const msg = activeBrand === "Watchlist" && !watchlist.size
           ? "Your watchlist is empty. Click Save on any device to track it here."
-          : "No matching HyperOS 4 builds found.";
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">${msg}</td></tr>`;
+          : "No matching Xiaomi OS builds found.";
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">${msg}</td></tr>`;
+        loadMoreWrap.classList.add("hidden");
         return;
       }
 
-      tbody.innerHTML = filtered.map(d => {
+      const slice = filtered.slice(0, visibleLimit);
+      tbody.innerHTML = slice.map(d => {
         const isWatched = watchlist.has(d.device);
         const statusText = d.status || "Stable";
-        const isPilotOrBeta = statusText.toLowerCase().includes("pilot") || statusText.toLowerCase().includes("beta");
-        const statusClass = isPilotOrBeta ? "status-beta" : "status-stable";
+        const sLower = statusText.toLowerCase();
+        const statusClass = (sLower.includes("pilot") || sLower.includes("beta")) ? "status-pilot" : "status-stable";
         const hasUrl = /^https?:\/\//i.test(d.url || "");
         const buildTag = hasUrl
-          ? `<a class="build-link" href="${safeUrl(d.url)}" target="_blank" rel="noopener noreferrer" title="Open release link"><code>${esc(d.build)}</code></a>`
+          ? `<a class="build-link" href="${safeUrl(d.url)}" target="_blank" rel="noopener noreferrer" title="Download / open release"><code>${esc(d.build)}</code></a>`
           : `<code>${esc(d.build)}</code>`;
+        const subMeta = [d.codename, d.android ? `Android ${d.android}` : "", d.size].filter(Boolean).join(" · ");
 
         return `
           <tr>
-            <td><strong>${esc(d.device)}</strong></td>
+            <td>
+              <strong>${esc(d.device)}</strong>
+              ${subMeta ? `<span class="sub">${esc(subMeta)}</span>` : ""}
+            </td>
+            <td><span class="badge badge-os">${esc(d.os || "HyperOS")}</span></td>
             <td>${esc(d.region)}</td>
             <td>
               <div class="build-cell">
@@ -496,11 +720,72 @@
               </div>
             </td>
             <td><span class="badge ${statusClass}">${esc(statusText)}</span></td>
-            <td style="color:#6b7280;white-space:nowrap;">${esc(d.date)}</td>
+            <td style="color:#a1a1aa;white-space:nowrap;font-variant-numeric:tabular-nums;">${esc(d.date)}</td>
             <td>
               <button class="btn-mini ${isWatched ? "saved" : ""}" data-watch="${esc(d.device)}">
                 ${isWatched ? "Saved" : "Save"}
               </button>
+            </td>
+          </tr>`;
+      }).join("");
+
+      if (filtered.length > visibleLimit) {
+        loadMoreWrap.classList.remove("hidden");
+        document.getElementById("loadMoreBtn").textContent = `Load more (${(filtered.length - visibleLimit).toLocaleString()} remaining)`;
+      } else {
+        loadMoreWrap.classList.add("hidden");
+      }
+    }
+
+    function renderApps() {
+      const q = document.getElementById("appSearchInput").value.trim().toLowerCase();
+      const filtered = apps.filter(a => {
+        if (activeAppBranch !== "All" && (a.branch || "Release") !== activeAppBranch) return false;
+        if (q) {
+          const hay = `${a.appName} ${a.packageName || ""} ${a.version} ${a.branch || ""} ${a.source || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("appCount").textContent = filtered.length === apps.length
+        ? `${apps.length.toLocaleString()} system app APK releases tracked`
+        : `Showing ${filtered.length.toLocaleString()} of ${apps.length.toLocaleString()} system app APKs`;
+
+      const tbody = document.getElementById("appRows");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No matching system app APKs found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(a => {
+        const branch = a.branch || "Release";
+        const bLower = branch.toLowerCase();
+        const badgeClass = bLower === "alpha"
+          ? "status-alpha"
+          : (bLower === "beta" ? "status-pilot" : "status-stable");
+        const hasUrl = /^https?:\/\//i.test(a.downloadUrl || "");
+
+        return `
+          <tr>
+            <td>
+              <strong>${esc(a.appName)}</strong>
+              ${a.packageName ? `<span class="sub"><code class="pkg-code">${esc(a.packageName)}</code></span>` : ""}
+            </td>
+            <td>
+              <div class="build-cell">
+                <code>${esc(a.version)}</code>
+                <button class="btn-mini" data-copy="${esc(a.version)}">Copy</button>
+              </div>
+              ${a.size ? `<span class="sub">${esc(a.size)}</span>` : ""}
+            </td>
+            <td><span class="badge ${badgeClass}">${esc(branch)}</span></td>
+            <td style="color:#a1a1aa;white-space:nowrap;font-variant-numeric:tabular-nums;">${esc(a.date)}</td>
+            <td style="color:#a1a1aa;">${esc(a.source || "APKMirror")}</td>
+            <td>
+              ${hasUrl
+                ? `<a class="btn-mini" href="${safeUrl(a.downloadUrl)}" target="_blank" rel="noopener noreferrer">Download</a>`
+                : `<span style="color:#71717a;">--</span>`}
             </td>
           </tr>`;
       }).join("");
@@ -510,7 +795,7 @@
       const strip = document.getElementById("headlineStrip");
       strip.innerHTML = articles.slice(0, 3).map(a => `
         <a class="strip-card" href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer">
-          <div class="meta">${esc(a.source)} &middot; ${esc(a.category || "News")}</div>
+          <div class="meta">${esc(a.source)} &middot; ${esc(a.category || "News")} &middot; ${esc(a.publishedDate)}</div>
           <p class="strip-title">${esc(a.title)}</p>
         </a>
       `).join("");
@@ -538,25 +823,27 @@
       `).join("");
     }
 
-    document.getElementById("deviceRows").addEventListener("click", async e => {
+    async function copyText(val, btn) {
+      try {
+        await navigator.clipboard.writeText(val);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+    }
+
+    document.addEventListener("click", e => {
       const copyBtn = e.target.closest("[data-copy]");
       if (copyBtn) {
-        const val = copyBtn.dataset.copy;
-        try {
-          await navigator.clipboard.writeText(val);
-        } catch (_) {
-          const ta = document.createElement("textarea");
-          ta.value = val;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          ta.remove();
-        }
-        copyBtn.textContent = "Copied";
-        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
+        copyText(copyBtn.dataset.copy, copyBtn);
         return;
       }
-
       const watchBtn = e.target.closest("[data-watch]");
       if (watchBtn) {
         const name = watchBtn.dataset.watch;
@@ -576,74 +863,73 @@
         btn.classList.add("active");
         btn.setAttribute("aria-selected", "true");
         const view = btn.dataset.view;
-        document.getElementById("trackerView").classList.toggle("hidden", view !== "tracker");
+        document.getElementById("updatesView").classList.toggle("hidden", view !== "updates");
+        document.getElementById("appsView").classList.toggle("hidden", view !== "apps");
         document.getElementById("newsView").classList.toggle("hidden", view !== "news");
       });
     });
 
-    document.getElementById("brandPills").addEventListener("click", e => {
-      const pill = e.target.closest("[data-brand]");
-      if (!pill) return;
-      document.querySelectorAll("#brandPills .pill").forEach(p => p.classList.remove("active"));
-      pill.classList.add("active");
-      activeBrand = pill.dataset.brand;
+    function wirePillGroup(containerId, attr, onSelect) {
+      document.getElementById(containerId).addEventListener("click", e => {
+        const pill = e.target.closest(`[data-${attr}]`);
+        if (!pill) return;
+        document.querySelectorAll(`#${containerId} .pill`).forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        onSelect(pill.dataset[attr]);
+      });
+    }
+
+    wirePillGroup("osPills", "os", val => { activeOS = val; visibleLimit = PAGE_SIZE; renderDevices(); });
+    wirePillGroup("brandPills", "brand", val => { activeBrand = val; visibleLimit = PAGE_SIZE; renderDevices(); });
+    wirePillGroup("statusPills", "status", val => { activeStatus = val; visibleLimit = PAGE_SIZE; renderDevices(); });
+    wirePillGroup("regionPills", "region", val => { activeRegion = val; visibleLimit = PAGE_SIZE; renderDevices(); });
+    wirePillGroup("appBranchPills", "branch", val => { activeAppBranch = val; renderApps(); });
+    wirePillGroup("newsCategoryPills", "category", val => { activeNewsCategory = val; renderNews(); });
+
+    document.getElementById("searchInput").addEventListener("input", () => {
+      visibleLimit = PAGE_SIZE;
+      renderDevices();
+    });
+    document.getElementById("appSearchInput").addEventListener("input", renderApps);
+    document.getElementById("loadMoreBtn").addEventListener("click", () => {
+      visibleLimit += PAGE_SIZE;
       renderDevices();
     });
 
-    document.getElementById("statusPills").addEventListener("click", e => {
-      const pill = e.target.closest("[data-status]");
-      if (!pill) return;
-      document.querySelectorAll("#statusPills .pill").forEach(p => p.classList.remove("active"));
-      pill.classList.add("active");
-      activeStatus = pill.dataset.status;
-      renderDevices();
-    });
-
-    document.getElementById("regionPills").addEventListener("click", e => {
-      const pill = e.target.closest("[data-region]");
-      if (!pill) return;
-      document.querySelectorAll("#regionPills .pill").forEach(p => p.classList.remove("active"));
-      pill.classList.add("active");
-      activeRegion = pill.dataset.region;
-      renderDevices();
-    });
-
-    document.getElementById("newsCategoryPills").addEventListener("click", e => {
-      const pill = e.target.closest("[data-category]");
-      if (!pill) return;
-      document.querySelectorAll("#newsCategoryPills .pill").forEach(p => p.classList.remove("active"));
-      pill.classList.add("active");
-      activeNewsCategory = pill.dataset.category;
-      renderNews();
-    });
-
-    document.getElementById("searchInput").addEventListener("input", renderDevices);
+    async function fetchJsonOrFallback(path, fallbackObj) {
+      try {
+        const res = await fetch(`${path}?v=${Date.now()}`);
+        if (res.ok) return await res.json();
+      } catch (_) {}
+      return fallbackObj || null;
+    }
 
     async function init() {
       updateWatchlistPill();
-      let syncLabel = "";
-      try {
-        const [devRes, newsRes] = await Promise.all([
-          fetch("devices.json?v=" + Date.now()),
-          fetch("news.json?v=" + Date.now())
-        ]);
-        if (devRes.ok) {
-          const d = await devRes.json();
-          devices = Array.isArray(d) ? d : (d.devices || []);
-          if (d.lastUpdated) syncLabel = d.lastUpdated;
-        }
-        if (newsRes.ok) {
-          const n = await newsRes.json();
-          articles = n.articles || [];
-          if (!syncLabel && n.lastUpdated) syncLabel = n.lastUpdated;
-        }
-      } catch (e) {
-        console.error(e);
+      const bundle = window.__XIAOMI_HUB_DATA__ || {};
+      const [devData, appData, newsData] = await Promise.all([
+        fetchJsonOrFallback("devices.json", bundle.devices),
+        fetchJsonOrFallback("apps.json", bundle.apps),
+        fetchJsonOrFallback("news.json", bundle.news),
+      ]);
+
+      if (devData) {
+        devices = Array.isArray(devData) ? devData : (devData.devices || []);
       }
-      document.getElementById("syncTime").textContent = syncLabel
-        ? "Synced: " + syncLabel
-        : "Updated daily";
+      if (appData) {
+        apps = Array.isArray(appData) ? appData : (appData.apps || []);
+      }
+      if (newsData) {
+        articles = Array.isArray(newsData) ? newsData : (newsData.articles || []);
+      }
+
+      const timestamps = [devData?.lastUpdated, appData?.lastUpdated, newsData?.lastUpdated].filter(Boolean).sort();
+      const latestSync = timestamps[timestamps.length - 1] || "";
+      document.getElementById("syncTime").textContent = latestSync ? `Synced: ${latestSync}` : "Updated hourly";
+
+      updateStats();
       renderDevices();
+      renderApps();
       renderNews();
     }
 
