@@ -771,6 +771,61 @@ def main():
         except Exception as exc:
             print(f"[update_tracker] Info — {label} skipped: {exc}")
 
+    # 6. DIRECT Xiaomi Official OTA Server scan (update.intl.miui.com & update.miui.com miotaV3.php)
+    ota_stats = {"queried": 0, "responded": 0, "newBuilds": 0, "servers": ["update.intl.miui.com", "update.miui.com"]}
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from xiaomi_ota import scan_xiaomi_ota_servers
+        pre_sorted = sorted(
+            by_build.values(),
+            key=lambda x: (x.get("date", ""), 1 if x.get("os", "").startswith("HyperOS 4") else 0),
+            reverse=True,
+        )
+        ota_records, raw_stats = scan_xiaomi_ota_servers(pre_sorted, max_targets=120)
+        ota_stats.update(raw_stats)
+        print(
+            f"[update_tracker] Xiaomi Official OTA Server (miotaV3): "
+            f"queried {ota_stats['queried']} devices, {ota_stats['responded']} live responses, "
+            f"{ota_stats['newBuilds']} brand-new OTA build(s)"
+        )
+        for ota in ota_records:
+            b = ota["build"]
+            os_ver = detect_os(b, ota.get("region", ""))
+            if not os_ver:
+                continue
+            cl_text = ota.get("changelog", "")
+            patch_m = PATCH_RE.search(cl_text) if cl_text else None
+            sec_patch = normalize_patch(patch_m.group(1)) if patch_m else ""
+            rec = {
+                "device": ota["device"],
+                "codename": ota["codename"],
+                "brand": ota["brand"],
+                "os": os_ver,
+                "android": ota["android"],
+                "region": ota["region"],
+                "build": b,
+                "status": "Stable",
+                "type": "Recovery",
+                "hasFastboot": False,
+                "size": ota["size"],
+                "md5": ota["md5"],
+                "securityPatch": sec_patch,
+                "isSecurityPatch": bool(sec_patch),
+                "date": ota["date"] or now_utc.strftime("%Y-%m-%d"),
+                "changelog": cl_text,
+                "url": ota["url"],
+                "source": "Xiaomi Official OTA Server",
+            }
+            rec = apply_canonical_model(rec, canon_region, canon_code)
+            if b in by_build:
+                by_build[b] = merge_record(by_build[b], rec)
+                if cl_text and len(cl_text) > len(by_build[b].get("changelog") or ""):
+                    by_build[b]["changelog"] = cl_text
+            else:
+                by_build[b] = rec
+    except Exception as exc:
+        print(f"[update_tracker] Info — Xiaomi OTA direct scan skipped: {exc}")
+
     os_rank = {"HyperOS 4.1": 3, "HyperOS 4": 2, "HyperOS 3": 1}
     for rec in by_build.values():
         rec["os"] = detect_os(rec["build"], rec.get("region", "")) or rec["os"]
@@ -806,6 +861,7 @@ def main():
 
     payload = {
         "lastUpdated": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
+        "xiaomiOtaScan": ota_stats,
         "patchTracker": patch_summary,
         "devices": final_devices,
     }
