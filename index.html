@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HyperOS 4 Tracker &amp; Daily News — Xiaomi, Redmi &amp; POCO</title>
+  <meta name="description" content="Daily auto-updating Xiaomi, Redmi, and POCO HyperOS 4 rollout tracker for Global, EEA, India, Turkey, and China builds plus latest HyperOS news." />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: rgba(255, 255, 255, 0.85);
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #111827;
+      --pill-bg: #eef0f4;
+      --stable: #047857;
+      --beta: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(246, 247, 249, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap, main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--pill-bg);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .sync {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    main { padding-top: 24px; padding-bottom: 64px; }
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .strip-card, .news-card, .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .strip-card {
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.15s;
+    }
+    .strip-card:hover { border-color: #9ca3af; }
+    .meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .strip-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    input[type="search"] {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: rgba(249, 250, 251, 0.8);
+    }
+    tr:last-child td { border-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.83rem;
+      background: var(--pill-bg);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .status-stable { color: var(--stable); font-weight: 600; font-size: 0.82rem; }
+    .status-beta { color: var(--beta); font-weight: 600; font-size: 0.82rem; }
+    .btn-mini {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .news-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .news-card h3 { margin: 0; font-size: 1rem; line-height: 1.35; }
+    .news-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .news-card a {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .hidden { display: none; }
+    @media (max-width: 640px) {
+      .sync { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">HyperOS 4 Tracker</div>
+      <div class="tabs">
+        <button class="tab active" data-view="tracker">Tracker</button>
+        <button class="tab" data-view="news">News</button>
+      </div>
+      <div class="sync" id="syncTime">Syncing...</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="trackerView">
+      <div class="strip" id="headlineStrip"></div>
+
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="Search device or build (e.g. Redmi Note 15 Pro, POCO F6)..." />
+        <div class="pills" id="brandPills">
+          <button class="pill active" data-brand="All">All</button>
+          <button class="pill" data-brand="Xiaomi">Xiaomi</button>
+          <button class="pill" data-brand="Redmi">Redmi</button>
+          <button class="pill" data-brand="POCO">POCO</button>
+          <button class="pill" data-brand="Watchlist">Watchlist</button>
+        </div>
+        <div class="pills" id="regionPills">
+          <button class="pill active" data-region="All">All Regions</button>
+          <button class="pill" data-region="Global">Global</button>
+          <button class="pill" data-region="EEA">EEA</button>
+          <button class="pill" data-region="India">India</button>
+          <button class="pill" data-region="Turkey">Turkey</button>
+          <button class="pill" data-region="China">China</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Device</th>
+              <th>Region</th>
+              <th>Build</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Watch</th>
+            </tr>
+          </thead>
+          <tbody id="deviceRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="newsView" class="hidden">
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    let devices = [];
+    let articles = [];
+    let activeBrand = "All";
+    let activeRegion = "All";
+    let watchlist = new Set(JSON.parse(localStorage.getItem("hyperos_watchlist") || "[]"));
+
+    function saveWatchlist() {
+      localStorage.setItem("hyperos_watchlist", JSON.stringify([...watchlist]));
+    }
+
+    function renderDevices() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = devices.filter(d => {
+        if (activeBrand === "Watchlist" && !watchlist.has(d.device)) return false;
+        if (activeBrand !== "All" && activeBrand !== "Watchlist" && d.brand !== activeBrand) return false;
+        if (activeRegion !== "All" && d.region !== activeRegion) return false;
+        if (q && !`${d.device} ${d.build} ${d.region}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById("deviceRows");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:#6b7280;text-align:center;padding:28px;">No matching builds found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(d => {
+        const isWatched = watchlist.has(d.device);
+        const statusClass = (d.status || "").includes("Beta") ? "status-beta" : "status-stable";
+        return `
+          <tr>
+            <td><strong>${d.device}</strong></td>
+            <td>${d.region}</td>
+            <td>
+              <code>${d.build}</code>
+              <button class="btn-mini" onclick="navigator.clipboard.writeText('${d.build}')">Copy</button>
+            </td>
+            <td class="${statusClass}">${d.status || "Stable"}</td>
+            <td style="color:#6b7280;">${d.date || ""}</td>
+            <td>
+              <button class="btn-mini" onclick="toggleWatch('${d.device.replace(/'/g, "\\'")}')">
+                ${isWatched ? "Saved" : "Save"}
+              </button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function toggleWatch(name) {
+      if (watchlist.has(name)) watchlist.delete(name);
+      else watchlist.add(name);
+      saveWatchlist();
+      renderDevices();
+    }
+
+    function renderNews() {
+      const strip = document.getElementById("headlineStrip");
+      strip.innerHTML = articles.slice(0, 3).map(a => `
+        <a class="strip-card" href="${a.url}" target="_blank" rel="noopener">
+          <div class="meta">${a.source} · ${a.category}</div>
+          <p class="strip-title">${a.title}</p>
+        </a>
+      `).join("");
+
+      const grid = document.getElementById("newsGrid");
+      grid.innerHTML = articles.map(a => `
+        <article class="news-card">
+          <div>
+            <div class="meta">${a.source} · ${a.publishedDate}</div>
+            <h3>${a.title}</h3>
+            <p style="margin-top:8px;">${a.summary}</p>
+          </div>
+          <a href="${a.url}" target="_blank" rel="noopener">Read article →</a>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const view = btn.dataset.view;
+        document.getElementById("trackerView").classList.toggle("hidden", view !== "tracker");
+        document.getElementById("newsView").classList.toggle("hidden", view !== "news");
+      });
+    });
+
+    document.getElementById("brandPills").addEventListener("click", e => {
+      if (!e.target.dataset.brand) return;
+      document.querySelectorAll("#brandPills .pill").forEach(p => p.classList.remove("active"));
+      e.target.classList.add("active");
+      activeBrand = e.target.dataset.brand;
+      renderDevices();
+    });
+
+    document.getElementById("regionPills").addEventListener("click", e => {
+      if (!e.target.dataset.region) return;
+      document.querySelectorAll("#regionPills .pill").forEach(p => p.classList.remove("active"));
+      e.target.classList.add("active");
+      activeRegion = e.target.dataset.region;
+      renderDevices();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderDevices);
+
+    async function init() {
+      try {
+        const [devRes, newsRes] = await Promise.all([
+          fetch("devices.json?v=" + Date.now()),
+          fetch("news.json?v=" + Date.now())
+        ]);
+        if (devRes.ok) {
+          const d = await devRes.json();
+          devices = Array.isArray(d) ? d : (d.devices || []);
+          if (d.lastUpdated) document.getElementById("syncTime").textContent = "Synced: " + d.lastUpdated;
+        }
+        if (newsRes.ok) {
+          const n = await newsRes.json();
+          articles = n.articles || [];
+        }
+      } catch (e) {
+        console.error(e);
+      }
+      renderDevices();
+      renderNews();
+    }
+
+    init();
+  </script>
+</body>
+</html>
