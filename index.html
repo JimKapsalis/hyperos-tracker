@@ -1116,17 +1116,17 @@
       <div class="patch-strip hidden" id="patchStrip"></div>
       <div class="fav-panel hidden" id="favPanel">
         <div class="fav-head">
-          <div class="fav-title">★ Watchlist · Newest Released &amp; Ready (<span id="favPanelCount">0</span>)</div>
+          <div class="fav-title">★ Watchlist · Today <span id="favTodayDate" style="opacity:0.8;font-weight:600;"></span> (<span id="favPanelCount">0</span>)</div>
           <div class="fav-actions">
-            <button class="mini-btn" type="button" id="addNewestWatchBtn" title="Pin newest Stable &amp; Mi Pilot builds to your favorites">+ Pin Newest</button>
+            <button class="mini-btn" type="button" id="addNewestWatchBtn" title="Pin today's Stable &amp; Mi Pilot releases to your favorites">+ Pin Today's</button>
             <button class="mini-btn" type="button" id="viewAllWatchBtn">Filter table</button>
           </div>
         </div>
         <div class="fav-tabs" id="favTabs">
-          <button class="fav-tab active" type="button" data-fav-tab="all">All</button>
+          <button class="fav-tab active" type="button" data-fav-tab="all">All Today</button>
           <button class="fav-tab" type="button" data-fav-tab="mine">★ My Phones (<span id="favMineCount">0</span>)</button>
-          <button class="fav-tab" type="button" data-fav-tab="pilot">⏳ Mi Pilot · Ready to Release</button>
-          <button class="fav-tab" type="button" data-fav-tab="stable">✓ Stable · Released</button>
+          <button class="fav-tab" type="button" data-fav-tab="pilot">⏳ Mi Pilot Today (<span id="favPilotCount">0</span>)</button>
+          <button class="fav-tab" type="button" data-fav-tab="stable">✓ Stable Today (<span id="favStableCount">0</span>)</button>
         </div>
         <div class="fav-grid" id="favGrid"></div>
       </div>
@@ -1554,30 +1554,34 @@
       })[0];
     }
 
-    function getNewestReleaseRadar(pilotLimit = 6, stableLimit = 6) {
+    function getTodayIso() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    }
+
+    function getTodayReleaseRadar() {
+      const today = getTodayIso();
       const osRank = { "HyperOS 4.1": 3, "HyperOS 4": 2, "HyperOS 3": 1 };
-      const sorted = [...state.devices].sort((a, b) => {
-        const dtDiff = (b.date || "").localeCompare(a.date || "");
-        if (dtDiff !== 0) return dtDiff;
-        return (osRank[b.os] || 0) - (osRank[a.os] || 0);
-      });
+      const todays = state.devices
+        .filter(d => (d.date || "").slice(0, 10) === today)
+        .sort((a, b) => (osRank[b.os] || 0) - (osRank[a.os] || 0) || (b.build || "").localeCompare(a.build || ""));
       const pilot = [];
       const stable = [];
       const seenPilot = new Set();
       const seenStable = new Set();
-      for (const d of sorted) {
+      for (const d of todays) {
         const wKey = watchKey(d);
         const st = d.status === "Stable" ? "Stable Public" : (d.status || "");
-        if ((st === "Mi Pilot" || d.testingStage === "Finishing Testing") && pilot.length < pilotLimit && !seenPilot.has(wKey)) {
+        if ((st === "Mi Pilot" || d.testingStage === "Finishing Testing") && !seenPilot.has(wKey)) {
           seenPilot.add(wKey);
           pilot.push(d);
-        } else if (st === "Stable Public" && stable.length < stableLimit && !seenStable.has(wKey)) {
+        } else if (st === "Stable Public" && !seenStable.has(wKey)) {
           seenStable.add(wKey);
           stable.push(d);
         }
-        if (pilot.length >= pilotLimit && stable.length >= stableLimit) break;
       }
-      return { pilot, stable };
+      return { today, pilot, stable };
     }
 
     function renderWatchlistPanel() {
@@ -1585,6 +1589,9 @@
       const grid = document.getElementById("favGrid");
       const cntEl = document.getElementById("favPanelCount");
       const mineCntEl = document.getElementById("favMineCount");
+      const pilotCntEl = document.getElementById("favPilotCount");
+      const stableCntEl = document.getElementById("favStableCount");
+      const dateEl = document.getElementById("favTodayDate");
       if (!panel || !grid) return;
 
       if (state.view !== "os" || !state.devices.length) {
@@ -1614,7 +1621,8 @@
         }
       }
 
-      const { pilot, stable } = getNewestReleaseRadar(6, 6);
+      const { today, pilot, stable } = getTodayReleaseRadar();
+      state.lastRenderedDay = today;
       const tab = state.favTab || "all";
       document.querySelectorAll("#favTabs [data-fav-tab]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.favTab === tab);
@@ -1628,17 +1636,27 @@
       } else if (tab === "stable") {
         cards = stable.map(d => ({ key: watchKey(d), rec: d, isMine: isWatchedBuild(d) }));
       } else {
-        const autoPilot = pilot.filter(d => !myKeys.has(watchKey(d))).slice(0, 4).map(d => ({ key: watchKey(d), rec: d, isMine: false }));
-        const autoStable = stable.filter(d => !myKeys.has(watchKey(d))).slice(0, 4).map(d => ({ key: watchKey(d), rec: d, isMine: false }));
+        const autoPilot = pilot.filter(d => !myKeys.has(watchKey(d))).map(d => ({ key: watchKey(d), rec: d, isMine: false }));
+        const autoStable = stable.filter(d => !myKeys.has(watchKey(d))).map(d => ({ key: watchKey(d), rec: d, isMine: false }));
         cards = [...myItems, ...autoPilot, ...autoStable];
       }
 
+      if (dateEl) dateEl.textContent = today;
       if (mineCntEl) mineCntEl.textContent = myItems.length;
+      if (pilotCntEl) pilotCntEl.textContent = pilot.length;
+      if (stableCntEl) stableCntEl.textContent = stable.length;
       if (cntEl) cntEl.textContent = cards.length;
       panel.classList.remove("hidden");
 
       if (!cards.length) {
-        grid.innerHTML = `<div class="fav-item" style="grid-column:1/-1;color:var(--muted);">No starred phones yet — tap <b>☆</b> on any build below or click <b>+ Pin Newest</b> to track the latest Stable &amp; Mi Pilot releases.</div>`;
+        const emptyMsg = tab === "mine"
+          ? `No starred phones yet — tap <b>☆</b> on any device or click <b>+ Pin Today's</b>.`
+          : tab === "pilot"
+            ? `No Mi Pilot builds released today (${esc(today)}) yet — yesterday's cleared automatically, checking every 10 min.`
+            : tab === "stable"
+              ? `No Stable Public builds released today (${esc(today)}) yet — yesterday's cleared automatically, checking every 10 min.`
+              : `No Stable Public or Mi Pilot builds released today (${esc(today)}) yet — yesterday's cleared automatically, checking every 10 min.`;
+        grid.innerHTML = `<div class="fav-item" style="grid-column:1/-1;color:var(--muted);">${emptyMsg}</div>`;
         return;
       }
 
@@ -1763,7 +1781,7 @@
 
       const radarFallbackKeys = state.watchOnly && !state.watchlist.size
         ? new Set((() => {
-            const { pilot, stable } = getNewestReleaseRadar(6, 6);
+            const { pilot, stable } = getTodayReleaseRadar();
             return [...pilot, ...stable].map(watchKey);
           })())
         : null;
@@ -2102,9 +2120,14 @@
       renderBuilds();
     });
     document.getElementById("addNewestWatchBtn")?.addEventListener("click", () => {
-      const { pilot, stable } = getNewestReleaseRadar(4, 4);
+      const { today, pilot, stable } = getTodayReleaseRadar();
+      const todays = [...pilot, ...stable];
+      if (!todays.length) {
+        showToast(`No Stable or Mi Pilot releases for ${today} yet`);
+        return;
+      }
       let added = 0;
-      for (const d of [...pilot, ...stable]) {
+      for (const d of todays) {
         const k = watchKey(d);
         if (!state.watchlist.has(k)) {
           state.watchlist.add(k);
@@ -2114,7 +2137,7 @@
       safeSaveWatchlist(state.watchlist);
       document.getElementById("watchCount").textContent = state.watchlist.size;
       renderBuilds();
-      showToast(added ? `Pinned ${added} newest Stable & Mi Pilot builds to Watchlist` : "Newest Stable & Mi Pilot builds already in Watchlist");
+      showToast(added ? `Pinned ${added} release(s) from today (${today})` : `All of today's releases are already in Watchlist`);
     });
     document.getElementById("viewAllWatchBtn")?.addEventListener("click", () => {
       state.watchOnly = !state.watchOnly;
@@ -2412,10 +2435,19 @@
     }
     document.getElementById("syncPillBtn")?.addEventListener("click", () => syncLiveNow(true));
     syncLiveNow(false);
-    // Auto-refresh live data every 10 minutes + on tab focus so new builds appear automatically
+    // Auto-refresh live data every 10 minutes + on tab focus + automatic midnight day rollover
     setInterval(() => syncLiveNow(false), 10 * 60 * 1000);
+    setInterval(() => {
+      if (state.lastRenderedDay && getTodayIso() !== state.lastRenderedDay) {
+        renderBuilds();
+        syncLiveNow(false);
+      }
+    }, 60 * 1000);
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") syncLiveNow(false);
+      if (document.visibilityState === "visible") {
+        if (state.lastRenderedDay && getTodayIso() !== state.lastRenderedDay) renderBuilds();
+        syncLiveNow(false);
+      }
     });
   </script>
 </body>
