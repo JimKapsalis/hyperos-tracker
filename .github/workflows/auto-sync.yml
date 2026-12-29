@@ -2,8 +2,8 @@ name: Xiaomi Server Auto-Sync
 
 on:
   schedule:
-    # Checks every 15 minutes off the top-of-the-hour queue spike
-    - cron: '7,22,37,52 * * * *'
+    # Runs reliably every hour at :17 past the hour (off the :00 GitHub queue spike)
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -32,15 +34,15 @@ jobs:
           python scripts/update_news.py
           python scripts/build_data_js.py
 
-      - name: Commit and push updates if changed
+      - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add devices.json apps.json news.json data.js
-          if ! git diff --staged --quiet; then
-            git commit -m "Auto-sync Xiaomi builds, security patches & APKs"
-            git pull --rebase origin main || true
-            git push
-          else
-            echo "No new updates found."
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+            exit 0
           fi
+          git commit -m "chore: auto-sync Xiaomi builds, security patches, APKs & news"
+          git pull --rebase origin main || true
+          git push origin main
