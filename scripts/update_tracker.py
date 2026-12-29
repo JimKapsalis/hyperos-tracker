@@ -1,23 +1,31 @@
 """
 Fetches Xiaomi, Redmi, and POCO HyperOS 3 / 4 / 4.1 updates AND security patch updates
 from verified public feeds that reflect Xiaomi's update servers in near real time:
-  1. https://t.me/s/miui_download        (HyperOS Updates Download - includes internal/PRE/4.1 & changelogs)
+  1. https://t.me/s/miui_download        (HyperOS Updates Download - internal/PRE/4.1 & security patch changelogs)
   2. https://t.me/s/MIUIUpdatesTracker   (Official XiaomiFirmwareUpdater live OTA alerts + MD5/Size/Security Patch)
   3. https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml
+  4. https://xmfirmwareupdater.com/releases.xml (Real-time daily HyperOS 3/4/4.1 RSS)
+  5. https://xiaomitime.com/category/updates/feed/ (Security patch rollouts & HyperOS 4/4.1 Mi Pilot updates)
 
-Drops HyperOS 2 / HyperOS 1 / MIUI automatically. Zero third-party dependencies.
+Zero third-party dependencies.
 """
+import email.utils
 import html
 import json
-import os
 import re
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from pathlib import Path
 
-OUTPUT_FILE = "devices.json"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+OUTPUT_FILE = ROOT_DIR / "devices.json"
+
 TG_MIUI_DOWNLOAD = "https://t.me/s/miui_download"
 TG_XM_TRACKER = "https://t.me/s/MIUIUpdatesTracker"
 LATEST_YML_URL = "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml"
+XFU_RSS_URL = "https://xmfirmwareupdater.com/releases.xml"
+XIAOMITIME_UPDATES_URL = "https://xiaomitime.com/category/updates/feed/"
 
 HEADERS = {
     "User-Agent": (
@@ -39,20 +47,38 @@ REGION_MAP = {
     "JP": "Japan",
 }
 
+REGION_SUFFIX_RE = re.compile(
+    r"\s*(?:"
+    r"\((?:Global|EEA|Europe|India|Turkey|China|Russia|Indonesia|Taiwan|Japan|EEA Global|India Global|Russia Global|Turkey Global|Indonesia Global|Taiwan Global|Japan Global)\)"
+    r"|\b(?:EEA Global|India Global|Russia Global|Turkey Global|Indonesia Global|Taiwan Global|Japan Global|Global|EEA|Europe|India|Turkey|China|Russia|Indonesia|Taiwan|Japan)"
+    r")\s*$",
+    re.IGNORECASE,
+)
+
 BUILD_RE = re.compile(r"\b(OS[34]\.\d+\.\d+(?:\.\d+)+\.[A-Z0-9]+(?:\.PRE)?)\b")
 PATCH_RE = re.compile(
-    r"security\s+patch\s+(?:level\s+)?(?:to|updated to)?\s*"
-    r"((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+    r"(?:security\s+(?:patch|update)\s+(?:level\s+)?(?:to|updated to|for)?\s*|"
+    r"\b)((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
     r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
-    r"\s+20\d{2})",
+    r"\s+20\d{2})(?:\s+security\s+(?:patch|update))?",
     re.IGNORECASE,
 )
 
 
-def fetch_text(url: str, timeout: int = 25) -> str:
+def fetch_text(url: str, timeout: int = 20) -> str:
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
+
+
+def parse_xml_lenient(xml_text: str) -> ET.Element:
+    text = xml_text.lstrip("\ufeff \t\r\n")
+    for closing in ("</rss>", "</feed>"):
+        idx = text.rfind(closing)
+        if idx != -1:
+            text = text[: idx + len(closing)]
+            break
+    return ET.fromstring(text.encode("utf-8"))
 
 
 def strip_tags(s: str) -> str:
@@ -60,6 +86,33 @@ def strip_tags(s: str) -> str:
     s = re.sub(r"<[^>]+>", " ", s)
     s = html.unescape(s)
     return re.sub(r"[ \t]+", " ", s).strip()
+
+
+def clean_device_name(raw_name: str) -> str:
+    name = (raw_name or "").replace("HyperOS", "").strip(" -–|:")
+    for _ in range(2):
+        cleaned = REGION_SUFFIX_RE.sub("", name).strip(" -–|:")
+        if cleaned and cleaned != name:
+            name = cleaned
+        else:
+            break
+    return re.sub(r"\s+", " ", name).strip()
+
+
+def normalize_date(raw_date: str) -> str:
+    text = (raw_date or "").strip()
+    if not text:
+        return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})", text)
+    if m:
+        return m.group(1)
+    try:
+        dt = email.utils.parsedate_to_datetime(text)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).strftime("%Y-%m-%d")
+    except Exception:
+        return text[:10]
 
 
 def normalize_patch(raw: str) -> str:
@@ -70,6 +123,13 @@ def normalize_patch(raw: str) -> str:
         month = parts[0][:3].capitalize()
         return f"{month} {parts[1]}"
     return raw.strip()
+
+
+def extract_security_patch(text: str) -> str:
+    if not text or not re.search(r"security\s+(?:patch|update)", text, re.IGNORECASE):
+        return ""
+    m = PATCH_RE.search(text)
+    return normalize_patch(m.group(1)) if m else ""
 
 
 def detect_os(build: str) -> str:
@@ -84,21 +144,17 @@ def detect_os(build: str) -> str:
 
 def detect_brand(device: str) -> str:
     upper = device.upper()
-    if "POCO" in upper and "REDMI" not in upper and "XIAOMI" not in upper:
+    if upper.startswith("POCO") or ("POCO" in upper and "XIAOMI" not in upper and "REDMI" not in upper):
         return "POCO"
-    if "REDMI" in upper and "XIAOMI" not in upper:
-        if "POCO" in upper:
-            return "POCO"
+    if upper.startswith("REDMI") or ("REDMI" in upper and "XIAOMI" not in upper):
         return "Redmi"
-    if "POCO" in upper and upper.startswith("POCO"):
+    if "POCO" in upper:
         return "POCO"
-    if "REDMI" in upper and upper.startswith("REDMI"):
-        return "Redmi"
     return "Xiaomi"
 
 
 def detect_region(build: str, text: str = "") -> str:
-    m = re.search(r"OS[34]\.\d+\.\d+(?:\.\d+)+\.[A-Z]{3}([A-Z]{2})XM", build)
+    m = re.search(r"OS[34]\.\d+\.\d+(?:\.\d+)+\.[A-Z]{3}([A-Z]{2})[A-Z0-9]{2}", build)
     if m and m.group(1) in REGION_MAP:
         return REGION_MAP[m.group(1)]
     t = text.lower()
@@ -109,7 +165,6 @@ def detect_region(build: str, text: str = "") -> str:
 
 
 def extract_tg_blocks(page_html: str) -> list:
-    # Split on each Telegram web preview message wrapper
     parts = re.split(r'(?=<div class="tgme_widget_message_wrap)', page_html)
     items = []
     for chunk in parts:
@@ -150,21 +205,19 @@ def parse_miui_download(page_html: str) -> list:
 
         lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
         header = lines[0] if lines else text
-        # Typical format: "Xiaomi 13T - EEA - OS4.0.2.0.XMFEUXM (Android 17)"
         device = header.split(build)[0]
-        device = re.sub(r"\s*-\s*(Global|EEA|Europe|India|China|Russia|Indonesia|Turkey|Taiwan|Japan)\s*-?\s*$", "", device, flags=re.I)
-        device = re.sub(r"^(HyperOS Updates Download.*?|New update available!?)\s*", "", device, flags=re.I).strip(" -–|:•")
+        device = re.sub(r"^(HyperOS Updates Download.*?|New update available!?)\s*", "", device, flags=re.I)
+        device = clean_device_name(device)
         if not device or len(device) < 3:
             continue
 
-        codename_m = re.search(r"📱\s*#([a-z0-9_]+)|#([a-z0-9_]+_(?:global|eea_global|in_global|id_global|ru_global|tr_global|tw_global|jp_global))", text, re.I)
-        codename = (codename_m.group(1) or codename_m.group(2)) if codename_m else ""
+        codename_m = re.search(r"#([a-z0-9_]+(?:_(?:global|eea_global|in_global|id_global|ru_global|tr_global|tw_global|jp_global))?)", text, re.I)
+        codename = codename_m.group(1) if codename_m else ""
 
         android_m = re.search(r"\(Android\s*([0-9.]+)\)", text, re.I)
         android_ver = android_m.group(1) if android_m else ("17" if "4" in os_ver else "16")
 
-        patch_m = PATCH_RE.search(text)
-        sec_patch = normalize_patch(patch_m.group(1)) if patch_m else ""
+        sec_patch = extract_security_patch(text)
 
         date_m = re.search(r"(20\d{2})[/\-](\d{2})[/\-](\d{2})", text)
         date_str = f"{date_m.group(1)}-{date_m.group(2)}-{date_m.group(3)}" if date_m else (block["iso_date"] or datetime.now(timezone.utc).strftime("%Y-%m-%d"))
@@ -213,10 +266,10 @@ def parse_xm_tracker_tg(page_html: str) -> list:
             continue
 
         dev_m = re.search(r"Device:\s*([^\n]+)", text)
-        device = dev_m.group(1).strip() if dev_m else ""
+        raw_dev = dev_m.group(1).strip() if dev_m else ""
+        device = clean_device_name(raw_dev)
         if not device:
             continue
-        device = re.sub(r"\s+(Global|EEA|Europe|India|China|Russia|Indonesia|Turkey|Taiwan|Japan)$", "", device, flags=re.I).strip()
 
         cn_m = re.search(r"Codename:\s*#?([a-z0-9_]+)", text, re.I)
         codename = cn_m.group(1) if cn_m else ""
@@ -224,19 +277,12 @@ def parse_xm_tracker_tg(page_html: str) -> list:
         type_m = re.search(r"Type:\s*([^\n]+)", text)
         rom_type_raw = type_m.group(1).strip() if type_m else "Recovery"
         rom_type = "Fastboot" if "fastboot" in rom_type_raw.lower() else "Recovery"
-
-        low_t = rom_type_raw.lower()
-        if "beta" in low_t or "pilot" in low_t:
-            status = "Mi Pilot"
-        else:
-            status = "Stable"
+        status = "Mi Pilot" if ("beta" in rom_type_raw.lower() or "pilot" in rom_type_raw.lower()) else "Stable"
 
         size_m = re.search(r"Size:\s*([0-9.]+\s*(?:GB|MB))", text, re.I)
         size = size_m.group(1) if size_m else ""
 
-        patch_m = PATCH_RE.search(text)
-        sec_patch = normalize_patch(patch_m.group(1)) if patch_m else ""
-
+        sec_patch = extract_security_patch(text)
         md5_m = re.search(r"MD5:\s*([a-f0-9]{32})", text, re.I)
         md5 = md5_m.group(1) if md5_m else ""
 
@@ -248,7 +294,7 @@ def parse_xm_tracker_tg(page_html: str) -> list:
             "brand": detect_brand(device),
             "os": os_ver,
             "android": "17" if "4" in os_ver else "16",
-            "region": detect_region(build, dev_m.group(1) if dev_m else ""),
+            "region": detect_region(build, raw_dev),
             "build": build,
             "status": status,
             "type": rom_type,
@@ -264,7 +310,7 @@ def parse_xm_tracker_tg(page_html: str) -> list:
     return results
 
 
-def parse_latest_yml(yml_text: str) -> list:
+def parse_latest_yml(yml_text: str) -> tuple:
     """Zero-dependency parser for XiaomiFirmwareUpdater/miui-updates-tracker/data/latest.yml."""
     entries = []
     cur = {}
@@ -283,64 +329,182 @@ def parse_latest_yml(yml_text: str) -> list:
     if cur:
         entries.append(cur)
 
-    results = []
+    by_build = {}
+    code_to_info = {}
     for e in entries:
         build = e.get("version", "")
-        os_ver = detect_os(build)
-        if not os_ver:
-            continue
         raw_name = e.get("name", "")
-        if not raw_name:
+        device = clean_device_name(raw_name)
+        codename = e.get("codename", "")
+
+        m_code = re.search(r"OS\d+\.\d+\.\d+\.\d+\.([A-Z]{3})[A-Z]{4}", build)
+        if m_code and device:
+            code_to_info.setdefault(m_code.group(1), (device, codename))
+
+        os_ver = detect_os(build)
+        if not os_ver or not device:
             continue
-        device = re.sub(r"\s+(Global|EEA|Europe|India|China|Russia|Indonesia|Turkey|Taiwan|Japan)$", "", raw_name, flags=re.I).strip()
+
         branch = e.get("branch", "")
-        status = "Mi Pilot" if ("beta" in branch.lower() or "pilot" in branch.lower()) else "Stable"
-        results.append({
+        method = e.get("method", "Recovery")
+        if "OS4.0.100." in build:
+            status = "Internal Test"
+        elif "beta" in branch.lower() or "pilot" in branch.lower():
+            status = "Mi Pilot"
+        else:
+            status = "Stable"
+
+        rec = {
             "device": device,
-            "codename": e.get("codename", ""),
+            "codename": codename,
             "brand": detect_brand(device),
             "os": os_ver,
             "android": str(e.get("android", "")) or ("17" if "4" in os_ver else "16"),
             "region": detect_region(build, raw_name),
             "build": build,
             "status": status,
-            "type": e.get("method", "Recovery"),
+            "type": method,
             "size": e.get("size", ""),
             "md5": e.get("md5", ""),
             "securityPatch": "",
             "isSecurityPatch": False,
-            "date": e.get("date", "")[:10],
+            "date": normalize_date(e.get("date", "")),
             "changelog": "",
             "url": e.get("link", ""),
             "source": "miui-updates-tracker (GitHub)",
+        }
+
+        prev = by_build.get(build)
+        if prev is None or rec["date"] > prev["date"] or (
+            rec["date"] == prev["date"] and method == "Recovery" and prev.get("type") != "Recovery"
+        ):
+            by_build[build] = rec
+
+    return list(by_build.values()), code_to_info
+
+
+def parse_xfu_rss(xml_text: str) -> list:
+    root = parse_xml_lenient(xml_text)
+    results = []
+    for item in root.findall(".//item"):
+        title = (item.findtext("title") or "").strip()
+        pub_date = normalize_date(item.findtext("pubDate") or "")
+        link = (item.findtext("link") or "").strip()
+        bm = BUILD_RE.search(title)
+        if not bm:
+            continue
+        build = bm.group(1)
+        os_ver = detect_os(build)
+        if not os_ver:
+            continue
+        raw_dev = title.split(build)[0].strip(" -–|:")
+        device = clean_device_name(raw_dev) or raw_dev
+        status = "Internal Test" if "OS4.0.100." in build else ("Mi Pilot" if "/beta/" in link.lower() else "Stable")
+        results.append({
+            "device": device,
+            "codename": "",
+            "brand": detect_brand(device),
+            "os": os_ver,
+            "android": "17" if "4" in os_ver else "16",
+            "region": detect_region(build, raw_dev),
+            "build": build,
+            "status": status,
+            "type": "Recovery",
+            "size": "",
+            "securityPatch": "",
+            "isSecurityPatch": False,
+            "date": pub_date,
+            "changelog": "",
+            "url": link,
+            "source": "XiaomiFirmwareUpdater RSS",
         })
     return results
 
 
+def parse_xiaomitime_updates(xml_text: str, code_to_info: dict) -> list:
+    """Extract security patch builds and HyperOS 3/4/4.1 rollouts from XiaomiTime Updates RSS."""
+    root = parse_xml_lenient(xml_text)
+    results = []
+    for item in root.findall(".//item"):
+        title = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        pub_date = normalize_date(item.findtext("pubDate") or "")
+        body = (
+            (item.findtext("description") or "")
+            + "\n"
+            + (item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or "")
+        )
+        plain = strip_tags(f"{title}\n{body}")
+        sec_patch = extract_security_patch(plain)
+        is_pilot = bool(re.search(r"(?i)mi pilot|pilot release|stable beta|beta tester|hyperos 4\.1 beta", plain))
+
+        seen = set()
+        for m in BUILD_RE.finditer(plain):
+            build = m.group(1)
+            if build in seen:
+                continue
+            seen.add(build)
+            os_ver = detect_os(build)
+            if not os_ver:
+                continue
+            mc = re.search(r"OS[34]\.\d+\.\d+\.\d+\.([A-Z]{3})[A-Z0-9]{4}", build)
+            info = code_to_info.get(mc.group(1)) if mc else None
+            if not info:
+                continue
+            device, codename = info
+            if "OS4.0.100." in build:
+                status = "Internal Test"
+            elif is_pilot or re.match(r"^OS4\.0\.0\.[1-9]", build):
+                status = "Mi Pilot"
+            else:
+                status = "Stable"
+
+            results.append({
+                "device": device,
+                "codename": codename,
+                "brand": detect_brand(device),
+                "os": os_ver,
+                "android": "17" if "4" in os_ver else "16",
+                "region": detect_region(build, device),
+                "build": build,
+                "status": status,
+                "type": "Recovery",
+                "size": "",
+                "securityPatch": sec_patch,
+                "isSecurityPatch": bool(sec_patch),
+                "date": pub_date,
+                "changelog": (f"Updated security patch to {sec_patch}") if sec_patch else "",
+                "url": link,
+                "source": "XiaomiTime Updates",
+            })
+    return results
+
+
 def merge_record(existing: dict, incoming: dict) -> dict:
-    """Enrich existing record with non-empty fields from incoming record."""
-    for key in ("codename", "size", "md5", "securityPatch", "changelog", "url", "date"):
+    for key in ("codename", "size", "md5", "securityPatch", "changelog", "url"):
         if not existing.get(key) and incoming.get(key):
             existing[key] = incoming[key]
-    if incoming.get("isSecurityPatch"):
+    if incoming.get("date", "") > existing.get("date", ""):
+        existing["date"] = incoming["date"]
+    if incoming.get("isSecurityPatch") or incoming.get("securityPatch"):
         existing["isSecurityPatch"] = True
-    # Prefer direct Xiaomi CDN link over Telegram link if available
+        if incoming.get("securityPatch"):
+            existing["securityPatch"] = incoming["securityPatch"]
     if incoming.get("url") and "miui.com" in incoming["url"] and "miui.com" not in (existing.get("url") or ""):
         existing["url"] = incoming["url"]
     return existing
 
 
 def load_existing() -> dict:
-    if os.path.exists(OUTPUT_FILE):
+    if OUTPUT_FILE.exists():
         try:
-            with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                if isinstance(data, dict):
-                    return data
-                if isinstance(data, list):
-                    return {"lastUpdated": "", "devices": data}
+            data = json.loads(OUTPUT_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+            if isinstance(data, list):
+                return {"lastUpdated": "", "devices": data}
         except Exception as exc:
-            print(f"[update_tracker] Warning reading {OUTPUT_FILE}: {exc}")
+            print(f"[update_tracker] Warning reading {OUTPUT_FILE.name}: {exc}")
     return {"lastUpdated": "", "devices": []}
 
 
@@ -348,38 +512,54 @@ def main():
     store = load_existing()
     by_key = {}
     for d in store.get("devices", []):
-        build = d.get("build", "")
+        build = (d.get("build") or "").strip()
         if not build or not (detect_os(build) or d.get("isSecurityPatch")):
             continue
-        key = f"{build}|{d.get('device', '')}|{d.get('region', '')}"
+        key = build if build != "Security Patch" else f"PATCH|{d.get('device', '')}|{d.get('region', '')}|{d.get('securityPatch', '')}"
         by_key[key] = d
 
     collected = []
-    sources = [
+    code_to_info = {}
+
+    try:
+        raw_yml = fetch_text(LATEST_YML_URL, timeout=30)
+        yml_items, code_to_info = parse_latest_yml(raw_yml)
+        print(f"[update_tracker] latest.yml (GitHub): parsed {len(yml_items)} HyperOS 3/4/4.1 entries")
+        collected.extend(yml_items)
+    except Exception as exc:
+        print(f"[update_tracker] WARNING — latest.yml failed: {exc}")
+
+    for label, url, parser in [
+        ("xmfirmwareupdater.com RSS", XFU_RSS_URL, parse_xfu_rss),
         ("t.me/s/miui_download", TG_MIUI_DOWNLOAD, parse_miui_download),
         ("t.me/s/MIUIUpdatesTracker", TG_XM_TRACKER, parse_xm_tracker_tg),
-        ("latest.yml (GitHub)", LATEST_YML_URL, parse_latest_yml),
-    ]
-
-    for label, url, parser in sources:
+    ]:
         try:
-            raw = fetch_text(url)
+            raw = fetch_text(url, timeout=18)
             parsed = parser(raw)
             print(f"[update_tracker] {label}: parsed {len(parsed)} HyperOS 3/4/4.1 entries")
             collected.extend(parsed)
         except Exception as exc:
             print(f"[update_tracker] WARNING — {label} failed: {exc}")
 
+    try:
+        raw_xt = fetch_text(XIAOMITIME_UPDATES_URL, timeout=18)
+        xt_items = parse_xiaomitime_updates(raw_xt, code_to_info)
+        print(f"[update_tracker] XiaomiTime Updates RSS: parsed {len(xt_items)} HyperOS/security patch entries")
+        collected.extend(xt_items)
+    except Exception as exc:
+        print(f"[update_tracker] WARNING — XiaomiTime Updates failed: {exc}")
+
     added = 0
     for item in collected:
-        key = f"{item['build']}|{item['device']}|{item['region']}"
+        build = item["build"]
+        key = build if build != "Security Patch" else f"PATCH|{item['device']}|{item['region']}|{item.get('securityPatch', '')}"
         if key in by_key:
             by_key[key] = merge_record(by_key[key], item)
         else:
             by_key[key] = item
             added += 1
 
-    # Sort newest date first, then HyperOS 4.1 -> 4 -> 3
     os_rank = {"HyperOS 4.1": 3, "HyperOS 4": 2, "HyperOS 3": 1}
     merged = sorted(
         by_key.values(),
@@ -388,14 +568,16 @@ def main():
     )
 
     store["lastUpdated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    store["devices"] = merged[:600]
+    store["devices"] = merged[:850]
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(store, f, indent=2, ensure_ascii=False)
+    OUTPUT_FILE.write_text(json.dumps(store, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    print(f"[update_tracker] Done. Added {added} new builds. Total stored: {len(store['devices'])}.")
+    sec_total = sum(1 for x in store["devices"] if x.get("isSecurityPatch") or x.get("securityPatch"))
+    print(f"[update_tracker] Done. Added {added} new builds. Total stored: {len(store['devices'])} (Security patches: {sec_total}).")
 
     try:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
         from build_data_js import rebuild
         rebuild()
     except Exception:
