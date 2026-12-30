@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30 18:04 UTC",
+  "lastUpdated": "2026-12-30 23:35 UTC",
   "apps": [
     {
       "appName": "Gallery Editor",
@@ -21,6 +21,17 @@
       "size": "37.8 MB",
       "date": "2026-12-30",
       "url": "https://t.me/MiuiSystemUpdater/9914",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "Calendar",
+      "version": "18.0.13",
+      "fileName": "Calendar_G-18.0.13.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "21.2 MB",
+      "date": "2026-12-30",
+      "url": "https://t.me/MiuiSystemUpdater/9919",
       "source": "@MiuiSystemUpdater"
     },
     {
@@ -1638,17 +1649,6 @@
       "size": "",
       "date": "2026-01-13",
       "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-03-1943-01051706-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "POCO Launcher 2.0 - Customize,",
-      "version": "RELEASE-6.01.03.1942-12311430",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-01-12",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-03-1942-12311430-release/",
       "source": "APKMirror"
     }
   ]
