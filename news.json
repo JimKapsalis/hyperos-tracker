@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30 10:39 UTC",
+  "lastUpdated": "2026-12-30 18:04 UTC",
   "articles": [
     {
       "title": "HyperOS 4.1 Beta OS4.0.100.1 rolls out to 10 Xiaomi devices—full changelog",
@@ -41,19 +41,6 @@
       "category": "Beta"
     },
     {
-      "title": "POCO X8 Pro Lagging Badly? Fix Most UI Lag In 10 Minutes — Updates And Heat Need Longer",
-      "summary": "POCO X8 Pro lagging badly? Fix most UI lag in 10 minutes, no factory reset, no ADB. Post-update lag needs 1-3 days overnight charging. Heat, storage over 85%, Battery Saver, one runaway app, and Game Turbo...",
-      "highlights": [
-        "Feel the phone: Warm to hot on the back, especially near the camera, means throttling. Xiaomi’s own support says high or low temperatures can limit processor performance, and...",
-        "Check storage: Settings > About phone > Storage. Note the percentage. Over 85% full is the line where Android has almost no room to cache.",
-        "Check Battery Saver: Settings > Battery. Note if Battery Saver is on. It caps CPU, caps refresh rate, and caps background work."
-      ],
-      "source": "XiaomiUI",
-      "publishedDate": "2026-12-07",
-      "url": "https://xiaomiui.net/poco-x8-pro-lagging-badly-fix-75535/",
-      "category": "Rollout"
-    },
-    {
       "title": "Xiaomi adds 7 phones to EOL list after REDMI Note 12 gets November update",
       "summary": "On November 26, Xiaomi added seven phones to its End of Support (EOS) list, including the Xiaomi 12S, Xiaomi MIX Fold 2 and several REDMI Note 12 models. In an unusual twist, a global Recovery ROM for three...",
       "highlights": [
@@ -64,32 +51,6 @@
       "publishedDate": "2026-11-27",
       "url": "https://ximitimes.com/xiaomi-adds-7-phones-to-eol-list-after-redmi-note-12-gets-november-update-101935/",
       "category": "Rollout"
-    },
-    {
-      "title": "Xiaomi November 2026 Security Update — Only 1 Phone Has It, 216 Bugs Fixed, Zero-Click RCE (Check Your Patch)",
-      "summary": "Google’s November 2026 Android Security Bulletin fixes 216 vulnerabilities, 23 of them rated critical. Full protection requires patch level 2026-11-05, not just 2026-11-01. As of Nov 16, 2026, 05:00 UTC...",
-      "highlights": [
-        "What “Zero-Click RCE” Actually Means — Without The Alarm",
-        "Why Two Trackers Gave Two Different Numbers — And Why Both Can Be Honest",
-        "The One Phone That Had It — And Why It Was The Budget Phone"
-      ],
-      "source": "XiaomiUI",
-      "publishedDate": "2026-11-16",
-      "url": "https://xiaomiui.net/xiaomi-november-2026-security-update-hyperos-4-patch-75238/",
-      "category": "Security"
-    },
-    {
-      "title": "HyperOS 4 Is Here: 82 Devices, Android 17, Soft Light Glass, HyperAI, Apple Sync, And Why It’s A Free New Phone (Full List)",
-      "summary": "Xiaomi HyperOS 4 global rollout Nov 4-Dec 2026, 82 devices, Android 17, Soft Light Glass, HyperAI, Super XiaoAi 2.0 / Gemini, Apple Sync, 8.9GB update, performance 8.7% faster, full device list, China vs...",
-      "highlights": [
-        "Translucent panels: Control Center, Quick Settings, Volume Slider, Search Bar, Notifications — all frosted glass, you can see your wallpaper blurred behind them. Not solid...",
-        "Light rims: Icons gain subtle light rims for depth. Folders glow when you hold them. When you drag a widget, it casts a shadow. It feels 3D, not flat.",
-        "Adaptive color: Interface adapts to your wallpaper colors. If your wallpaper is sunset orange, your UI glows orange. If it’s ocean blue, UI glows blue. It is not a theme. It..."
-      ],
-      "source": "XiaomiUI",
-      "publishedDate": "2026-11-16",
-      "url": "https://xiaomiui.net/xiaomi-hyperos-4-android-17-82-devices-list-75213/",
-      "category": "Changelog"
     },
     {
       "title": "Xiaomi releases October 2026 security update for 15 devices",
