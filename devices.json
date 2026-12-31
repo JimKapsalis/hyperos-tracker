@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31 12:15 UTC",
+  "lastUpdated": "2026-12-31 20:13 UTC",
   "xiaomiOtaScan": {
     "queried": 120,
     "responded": 110,
@@ -2285,8 +2285,8 @@
       "android": "17.0",
       "region": "EEA",
       "build": "OS4.0.1.0.XPQEUXM",
-      "status": "Mi Pilot",
-      "type": "Recovery",
+      "status": "Stable Public",
+      "type": "Recovery + Fastboot",
       "size": "5.8 GB",
       "md5": "822543dddc2fd8f10abc07c6b8602e94",
       "securityPatch": "Dec 2026",
@@ -2295,8 +2295,8 @@
       "changelog": "[Basic experience]\nReduced system load and memory use for lasting smooth performance\nNew: Precision workload scheduling helps optimize system-wide performance\nOptimization: System workload scheduling handles tasks more efficiently, while redundant instructions have been removed to improve performance and reduce power consumption\nOptimization: CPU processing and GPU rendering workloads consume less power\nOptimization: Graphics rendering reduces UI power consumption and stuttering\nOptimization: Game frequency scaling delivers more stable frame rates in demanding scenarios such as team battles\nNew: Memory preloading helps apps respond faster\nOptimization: Memory reservation and allocation reduce resource use and memory usage after startup\nOptimization: Background resource scheduling loads resources only when needed and staggers background tasks to reduce memory use and improve performance\n[Alive Design Philosophy]\n[Interconnectivity]",
       "url": "https://cdnorg.d.miui.com/OS4.0.1.0.XPQEUXM/kunzite_eea_global-ota_full-OS4.0.1.0.XPQEUXM-user-17.0-822543dddc.zip",
       "source": "XiaomiFirmwareUpdater",
-      "hasFastboot": false,
-      "testingStage": "Finishing Testing"
+      "hasFastboot": true,
+      "testingStage": "Testing Finished"
     },
     {
       "device": "Xiaomi Pad 7 Pro",
@@ -13844,27 +13844,6 @@
       "date": "2026-10-12",
       "changelog": "",
       "url": "https://cdnorg.d.miui.com/OS3.0.304.0.WOZIDXM/uke_id_global-ota_full-OS3.0.304.0.WOZIDXM-user-16.0-f36d2381fa.zip",
-      "source": "XiaomiFirmwareUpdater",
-      "hasFastboot": true,
-      "testingStage": "Testing Finished"
-    },
-    {
-      "device": "Redmi Note 15 5G / POCO M8 5G",
-      "codename": "kunzite_eea_global",
-      "brand": "Redmi",
-      "os": "HyperOS 3",
-      "android": "16.0",
-      "region": "EEA",
-      "build": "OS3.0.303.0.WPQEUXM",
-      "status": "Stable Public",
-      "type": "Fastboot",
-      "size": "8.0 GB",
-      "md5": "c788ec9424809f3274231deaa30086a3",
-      "securityPatch": "",
-      "isSecurityPatch": false,
-      "date": "2026-10-12",
-      "changelog": "",
-      "url": "https://cdnorg.d.miui.com/OS3.0.303.0.WPQEUXM/kunzite_eea_global_images_OS3.0.303.0.WPQEUXM_20261012.0000.00_16.0_eea_c788ec9424.tgz",
       "source": "XiaomiFirmwareUpdater",
       "hasFastboot": true,
       "testingStage": "Testing Finished"

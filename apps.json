@@ -1,6 +1,61 @@
 {
-  "lastUpdated": "2026-12-31 12:16 UTC",
+  "lastUpdated": "2026-12-31 20:14 UTC",
   "apps": [
+    {
+      "appName": "Xiaomi Security",
+      "version": "27.0",
+      "fileName": "",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-12-31",
+      "url": "https://www.apkmirror.com/apk/xiaomi-inc/xiaomi-security/xiaomi-security-27-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Recorder",
+      "version": "8.2.10-f450a45a3",
+      "fileName": "",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-12-31",
+      "url": "https://www.apkmirror.com/apk/xiaomi-inc/recorder-xiaomi/xiaomi-recorder-8-2-10-f450a45a3-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Joyose",
+      "version": "2.5.52",
+      "fileName": "",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-12-31",
+      "url": "https://www.apkmirror.com/apk/xiaomi-inc/joyose/xiaomi-joyose-2-5-52-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery Editor",
+      "version": "2.12.31.0.2",
+      "fileName": "",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-12-31",
+      "url": "https://www.apkmirror.com/apk/xiaomi-inc/gallery-editor/xiaomi-gallery-editor-2-12-31-0-2-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi App vault",
+      "version": "13.78.2",
+      "fileName": "",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-12-31",
+      "url": "https://www.apkmirror.com/apk/xiaomi-inc/xiaomi-app-vault/xiaomi-app-vault-13-78-2-release/",
+      "source": "APKMirror"
+    },
     {
       "appName": "System Service Plugin",
       "version": "9.12.17-261216.1.1",
@@ -44,6 +99,17 @@
       "date": "2026-12-30",
       "url": "https://t.me/MiuiSystemUpdater/9919",
       "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "Xiaomi Gallery Editor",
+      "version": "2.10.43.4.3-global",
+      "fileName": "",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-12-29",
+      "url": "https://www.apkmirror.com/apk/xiaomi-inc/gallery-editor/xiaomi-gallery-editor-2-10-43-4-3-global-release/",
+      "source": "APKMirror"
     },
     {
       "appName": "Smart App Assistant",
@@ -90,6 +156,17 @@
       "source": "@MiuiSystemUpdater"
     },
     {
+      "appName": "Xiaomi App vault",
+      "version": "13.77.2",
+      "fileName": "",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-12-28",
+      "url": "https://www.apkmirror.com/apk/xiaomi-inc/xiaomi-app-vault/xiaomi-app-vault-13-77-2-release/",
+      "source": "APKMirror"
+    },
+    {
       "appName": "Screenshot",
       "version": "1_6_3_60_12151552",
       "fileName": "Screenshot_RELEASE_1_6_3_60_12151552.apk",
@@ -120,6 +197,17 @@
       "size": "",
       "date": "2026-12-27",
       "url": "https://www.apkmirror.com/apk/xiaomi-inc/xiaomi-security/xiaomi-security-25-0-release/",
+      "source": "APKMirror"
+    },
+    {
+      "appName": "Xiaomi Gallery Editor",
+      "version": "2.12.31.0.1",
+      "fileName": "",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "",
+      "date": "2026-12-27",
+      "url": "https://www.apkmirror.com/apk/xiaomi-inc/gallery-editor/xiaomi-gallery-editor-2-12-31-0-1-release/",
       "source": "APKMirror"
     },
     {
@@ -1561,94 +1649,6 @@
       "size": "",
       "date": "2026-04-07",
       "url": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-33-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Xiaomi Gallery",
-      "version": "4.3.1.8-global",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-03-31",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-8-global-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Xiaomi Gallery",
-      "version": "4.3.1.7-global",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-03-19",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-7-global-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Xiaomi Gallery",
-      "version": "4.2.3.7-global",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-03-13",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-2-3-7-global-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Xiaomi Gallery",
-      "version": "4.3.1.6-global",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-03-12",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-6-global-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "POCO Launcher 2.0 - Customize,",
-      "version": "RELEASE-6.01.05.1993-02021709",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-02-11",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-05-1993-02021709-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Xiaomi Community",
-      "version": "5.4.32",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-02-02",
-      "url": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-32-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Xiaomi Community",
-      "version": "5.4.31",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-01-26",
-      "url": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-31-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Xiaomi Community",
-      "version": "5.4.30",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-01-18",
-      "url": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-30-release/",
       "source": "APKMirror"
     }
   ]
