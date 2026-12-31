@@ -1,6 +1,17 @@
 {
-  "lastUpdated": "2026-12-31 03:53 UTC",
+  "lastUpdated": "2026-12-31 12:16 UTC",
   "apps": [
+    {
+      "appName": "System Service Plugin",
+      "version": "9.12.17-261216.1.1",
+      "fileName": "System service plugin_9.12.17-261216.1.1.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "26 MB",
+      "date": "2026-12-31",
+      "url": "https://t.me/MiuiSystemUpdater/9921",
+      "source": "@MiuiSystemUpdater"
+    },
     {
       "appName": "Gallery Editor",
       "version": "2.10.43.4.3-global",
@@ -1638,17 +1649,6 @@
       "size": "",
       "date": "2026-01-18",
       "url": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-30-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "POCO Launcher 2.0 - Customize,",
-      "version": "RELEASE-6.01.03.1943-01051706",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-01-13",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/poco-launcher/poco-launcher-2-0-customize-release-6-01-03-1943-01051706-release/",
       "source": "APKMirror"
     }
   ]
