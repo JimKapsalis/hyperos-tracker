@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2027-01-01 01:40 UTC",
+  "lastUpdated": "2027-01-01 08:55 UTC",
   "xiaomiOtaScan": {
     "queried": 120,
-    "responded": 110,
+    "responded": 106,
     "newBuilds": 0,
     "servers": [
       "update.intl.miui.com",

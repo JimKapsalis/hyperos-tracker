@@ -1,6 +1,17 @@
 {
-  "lastUpdated": "2027-01-01 01:40 UTC",
+  "lastUpdated": "2027-01-01 08:55 UTC",
   "apps": [
+    {
+      "appName": "Joyose",
+      "version": "2.5.52",
+      "fileName": "Joyose_2.5.52.apk",
+      "osTarget": "HyperOS 4",
+      "branch": "Global",
+      "size": "2.3 MB",
+      "date": "2027-01-01",
+      "url": "https://t.me/MiuiSystemUpdater/9922",
+      "source": "@MiuiSystemUpdater"
+    },
     {
       "appName": "Xiaomi Security",
       "version": "27.0",
@@ -1638,17 +1649,6 @@
       "size": "",
       "date": "2026-04-09",
       "url": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-5-0-456-10-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Xiaomi Community",
-      "version": "5.4.33",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-04-07",
-      "url": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-33-release/",
       "source": "APKMirror"
     }
   ]
