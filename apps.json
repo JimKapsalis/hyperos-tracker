@@ -1,6 +1,28 @@
 {
-  "lastUpdated": "2027-01-02 03:27 UTC",
+  "lastUpdated": "2027-01-02 10:50 UTC",
   "apps": [
+    {
+      "appName": "App Vault",
+      "version": "13.78.2",
+      "fileName": "App vault_13.78.2.apk",
+      "osTarget": "HyperOS",
+      "branch": "Global",
+      "size": "54.8 MB",
+      "date": "2027-01-02",
+      "url": "https://t.me/MiuiSystemUpdater/9923",
+      "source": "@MiuiSystemUpdater"
+    },
+    {
+      "appName": "App Finder",
+      "version": "1.35.0",
+      "fileName": "App finder_1.35.0.apk",
+      "osTarget": "HyperOS",
+      "branch": "Global",
+      "size": "52.2 MB",
+      "date": "2027-01-02",
+      "url": "https://t.me/MiuiSystemUpdater/9924",
+      "source": "@MiuiSystemUpdater"
+    },
     {
       "appName": "Joyose",
       "version": "2.5.52",
@@ -1627,28 +1649,6 @@
       "size": "",
       "date": "2026-04-24",
       "url": "https://www.apkmirror.com/apk/xiaomi/mi-community/xiaomi-community-5-4-34-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Xiaomi Gallery",
-      "version": "4.3.1.9-global",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-04-13",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/miui-gallery/xiaomi-gallery-4-3-1-9-global-release/",
-      "source": "APKMirror"
-    },
-    {
-      "appName": "Mi Connect",
-      "version": "5.0.456.10",
-      "fileName": "",
-      "osTarget": "HyperOS",
-      "branch": "Global",
-      "size": "",
-      "date": "2026-04-09",
-      "url": "https://www.apkmirror.com/apk/xiaomi-inc/mi-connect-service/mi-connect-5-0-456-10-release/",
       "source": "APKMirror"
     }
   ]
