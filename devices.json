@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2027-01-01 22:53 UTC",
+  "lastUpdated": "2027-01-02 03:26 UTC",
   "xiaomiOtaScan": {
     "queried": 120,
-    "responded": 108,
+    "responded": 109,
     "newBuilds": 0,
     "servers": [
       "update.intl.miui.com",
@@ -1029,8 +1029,8 @@
       "type": "Recovery",
       "size": "5.4 GB",
       "md5": "8b1db72305974844dfc00b435164b2ae",
-      "securityPatch": "",
-      "isSecurityPatch": false,
+      "securityPatch": "Nov 2026",
+      "isSecurityPatch": true,
       "date": "2026-12-28",
       "changelog": "[System]\nUpdated the security patch to November 2026. Increased system security.",
       "url": "https://cdnorg.d.miui.com/OS3.0.311.0.WPOINXM/tornado_in_global-ota_full-OS3.0.311.0.WPOINXM-user-16.0-8b1db72305.zip",
